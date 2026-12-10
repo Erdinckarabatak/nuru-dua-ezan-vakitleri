@@ -1,0 +1,2482 @@
+{
+  "jobName": "batches/mmtu5q4sdnepunoh84fx9kc27l1l3chgokzt",
+  "scope": "duas-tr",
+  "model": "gemini-3.8-flash-tts",
+  "createdAt": "2026-12-09T02:14:37.357Z",
+  "displayName": "nuru-dua-ludo-duas-tr-1796782472467",
+  "totalRequests": 309,
+  "logicalJobs": {
+    "tr-human-vakur/qd-10": {
+      "profile": "tr-human-vakur",
+      "id": "qd-10",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 44,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-53": {
+      "profile": "tr-human-vakur",
+      "id": "qd-53",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-56": {
+      "profile": "tr-human-vakur",
+      "id": "qd-56",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-57": {
+      "profile": "tr-human-vakur",
+      "id": "qd-57",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-5": {
+      "profile": "tr-human-vakur",
+      "id": "ks-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-8": {
+      "profile": "tr-human-vakur",
+      "id": "ks-8",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-9": {
+      "profile": "tr-human-vakur",
+      "id": "ks-9",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-10": {
+      "profile": "tr-human-vakur",
+      "id": "ks-10",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-11": {
+      "profile": "tr-human-vakur",
+      "id": "ks-11",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-12": {
+      "profile": "tr-human-vakur",
+      "id": "ks-12",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-13": {
+      "profile": "tr-human-vakur",
+      "id": "ks-13",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 28,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-15": {
+      "profile": "tr-human-vakur",
+      "id": "ks-15",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-7": {
+      "profile": "tr-human-vakur",
+      "id": "hd-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-12": {
+      "profile": "tr-human-vakur",
+      "id": "hd-12",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-13": {
+      "profile": "tr-human-vakur",
+      "id": "hd-13",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-4": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-sabah-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-sabah-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-sabah-2": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-sabah-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-sabah-3": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-sabah-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-sabah-4": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-sabah-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 30,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-sabah-5": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-sabah-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-ogle-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-ogle-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-aksam-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-aksam-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-aksam-2": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-aksam-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-seher-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-seher-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-cuma-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-cuma-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 35,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-ramazan-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-ramazan-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-ramazan-2": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-ramazan-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-salli": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-salli",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 30,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-barik": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-barik",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 32,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-nevevi-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-nevevi-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-sahabe-ebubekir": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-sahabe-ebubekir",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 31,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-kolaylik-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-kolaylik-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-mazlum-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-mazlum-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-8": {
+      "profile": "tr-human-vakur",
+      "id": "qd-8",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-9": {
+      "profile": "tr-human-vakur",
+      "id": "qd-9",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-12": {
+      "profile": "tr-human-vakur",
+      "id": "qd-12",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-13": {
+      "profile": "tr-human-vakur",
+      "id": "qd-13",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-15": {
+      "profile": "tr-human-vakur",
+      "id": "qd-15",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-16": {
+      "profile": "tr-human-vakur",
+      "id": "qd-16",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-18": {
+      "profile": "tr-human-vakur",
+      "id": "qd-18",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-19": {
+      "profile": "tr-human-vakur",
+      "id": "qd-19",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-20": {
+      "profile": "tr-human-vakur",
+      "id": "qd-20",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 24,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-21": {
+      "profile": "tr-human-vakur",
+      "id": "qd-21",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-22": {
+      "profile": "tr-human-vakur",
+      "id": "qd-22",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-24": {
+      "profile": "tr-human-vakur",
+      "id": "qd-24",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 6,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-27": {
+      "profile": "tr-human-vakur",
+      "id": "qd-27",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-32": {
+      "profile": "tr-human-vakur",
+      "id": "qd-32",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-34": {
+      "profile": "tr-human-vakur",
+      "id": "qd-34",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-43": {
+      "profile": "tr-human-vakur",
+      "id": "qd-43",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-44": {
+      "profile": "tr-human-vakur",
+      "id": "qd-44",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-45": {
+      "profile": "tr-human-vakur",
+      "id": "qd-45",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-49": {
+      "profile": "tr-human-vakur",
+      "id": "qd-49",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-50": {
+      "profile": "tr-human-vakur",
+      "id": "qd-50",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 29,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-51": {
+      "profile": "tr-human-vakur",
+      "id": "qd-51",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-54": {
+      "profile": "tr-human-vakur",
+      "id": "qd-54",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-58": {
+      "profile": "tr-human-vakur",
+      "id": "qd-58",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 7,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-59": {
+      "profile": "tr-human-vakur",
+      "id": "qd-59",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-60": {
+      "profile": "tr-human-vakur",
+      "id": "qd-60",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-61": {
+      "profile": "tr-human-vakur",
+      "id": "qd-61",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-62": {
+      "profile": "tr-human-vakur",
+      "id": "qd-62",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-63": {
+      "profile": "tr-human-vakur",
+      "id": "qd-63",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-64": {
+      "profile": "tr-human-vakur",
+      "id": "qd-64",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-65": {
+      "profile": "tr-human-vakur",
+      "id": "qd-65",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-66": {
+      "profile": "tr-human-vakur",
+      "id": "qd-66",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-67": {
+      "profile": "tr-human-vakur",
+      "id": "qd-67",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 64,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-68": {
+      "profile": "tr-human-vakur",
+      "id": "qd-68",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-69": {
+      "profile": "tr-human-vakur",
+      "id": "qd-69",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-70": {
+      "profile": "tr-human-vakur",
+      "id": "qd-70",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-71": {
+      "profile": "tr-human-vakur",
+      "id": "qd-71",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-1": {
+      "profile": "tr-human-vakur",
+      "id": "ks-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-2": {
+      "profile": "tr-human-vakur",
+      "id": "ks-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-3": {
+      "profile": "tr-human-vakur",
+      "id": "ks-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-4": {
+      "profile": "tr-human-vakur",
+      "id": "ks-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-6": {
+      "profile": "tr-human-vakur",
+      "id": "ks-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-7": {
+      "profile": "tr-human-vakur",
+      "id": "ks-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-14": {
+      "profile": "tr-human-vakur",
+      "id": "ks-14",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-16": {
+      "profile": "tr-human-vakur",
+      "id": "ks-16",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-17": {
+      "profile": "tr-human-vakur",
+      "id": "ks-17",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-18": {
+      "profile": "tr-human-vakur",
+      "id": "ks-18",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-19": {
+      "profile": "tr-human-vakur",
+      "id": "ks-19",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-20": {
+      "profile": "tr-human-vakur",
+      "id": "ks-20",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-21": {
+      "profile": "tr-human-vakur",
+      "id": "ks-21",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-22": {
+      "profile": "tr-human-vakur",
+      "id": "ks-22",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-23": {
+      "profile": "tr-human-vakur",
+      "id": "ks-23",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-24": {
+      "profile": "tr-human-vakur",
+      "id": "ks-24",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-25": {
+      "profile": "tr-human-vakur",
+      "id": "ks-25",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-26": {
+      "profile": "tr-human-vakur",
+      "id": "ks-26",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-27": {
+      "profile": "tr-human-vakur",
+      "id": "ks-27",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-28": {
+      "profile": "tr-human-vakur",
+      "id": "ks-28",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-29": {
+      "profile": "tr-human-vakur",
+      "id": "ks-29",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-30": {
+      "profile": "tr-human-vakur",
+      "id": "ks-30",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-31": {
+      "profile": "tr-human-vakur",
+      "id": "ks-31",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-32": {
+      "profile": "tr-human-vakur",
+      "id": "ks-32",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-33": {
+      "profile": "tr-human-vakur",
+      "id": "ks-33",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-34": {
+      "profile": "tr-human-vakur",
+      "id": "ks-34",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-35": {
+      "profile": "tr-human-vakur",
+      "id": "ks-35",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 7,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-36": {
+      "profile": "tr-human-vakur",
+      "id": "ks-36",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-37": {
+      "profile": "tr-human-vakur",
+      "id": "ks-37",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-38": {
+      "profile": "tr-human-vakur",
+      "id": "ks-38",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-39": {
+      "profile": "tr-human-vakur",
+      "id": "ks-39",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/ks-40": {
+      "profile": "tr-human-vakur",
+      "id": "ks-40",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-1": {
+      "profile": "tr-human-vakur",
+      "id": "hd-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-2": {
+      "profile": "tr-human-vakur",
+      "id": "hd-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-3": {
+      "profile": "tr-human-vakur",
+      "id": "hd-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-4": {
+      "profile": "tr-human-vakur",
+      "id": "hd-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 28,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-5": {
+      "profile": "tr-human-vakur",
+      "id": "hd-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-6": {
+      "profile": "tr-human-vakur",
+      "id": "hd-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-8": {
+      "profile": "tr-human-vakur",
+      "id": "hd-8",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-9": {
+      "profile": "tr-human-vakur",
+      "id": "hd-9",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-10": {
+      "profile": "tr-human-vakur",
+      "id": "hd-10",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-11": {
+      "profile": "tr-human-vakur",
+      "id": "hd-11",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-11": {
+      "profile": "tr-human-vakur",
+      "id": "enc-11",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-12": {
+      "profile": "tr-human-vakur",
+      "id": "enc-12",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-14": {
+      "profile": "tr-human-vakur",
+      "id": "hd-14",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-15": {
+      "profile": "tr-human-vakur",
+      "id": "hd-15",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-16": {
+      "profile": "tr-human-vakur",
+      "id": "hd-16",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 24,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-17": {
+      "profile": "tr-human-vakur",
+      "id": "hd-17",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-18": {
+      "profile": "tr-human-vakur",
+      "id": "hd-18",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-19": {
+      "profile": "tr-human-vakur",
+      "id": "hd-19",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-20": {
+      "profile": "tr-human-vakur",
+      "id": "hd-20",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-21": {
+      "profile": "tr-human-vakur",
+      "id": "hd-21",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-22": {
+      "profile": "tr-human-vakur",
+      "id": "hd-22",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-23": {
+      "profile": "tr-human-vakur",
+      "id": "hd-23",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-24": {
+      "profile": "tr-human-vakur",
+      "id": "hd-24",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-25": {
+      "profile": "tr-human-vakur",
+      "id": "hd-25",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-26": {
+      "profile": "tr-human-vakur",
+      "id": "hd-26",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-27": {
+      "profile": "tr-human-vakur",
+      "id": "hd-27",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-28": {
+      "profile": "tr-human-vakur",
+      "id": "hd-28",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-29": {
+      "profile": "tr-human-vakur",
+      "id": "hd-29",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-30": {
+      "profile": "tr-human-vakur",
+      "id": "hd-30",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-31": {
+      "profile": "tr-human-vakur",
+      "id": "hd-31",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/hd-32": {
+      "profile": "tr-human-vakur",
+      "id": "hd-32",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-2": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-3": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-5": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-6": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-7": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-8": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-8",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-9": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-9",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-10": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-10",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-11": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-11",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-12": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-12",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 8,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-13": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-13",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 5,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-14": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-14",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 6,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-15": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-15",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-16": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-16",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hisn-17": {
+      "profile": "tr-human-vakur",
+      "id": "hisn-17",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 8,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-subhaneke": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-subhaneke",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 30,
+      "partCount": 1
+    },
+    "tr-human-vakur/ibadet-veccehtu": {
+      "profile": "tr-human-vakur",
+      "id": "ibadet-veccehtu",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 29,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-ettehiyyatu": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-ettehiyyatu",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 45,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-kunut-1": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-kunut-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 38,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-kunut-2": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-kunut-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 34,
+      "partCount": 1
+    },
+    "tr-human-vakur/ibadet-kunut-hidayet": {
+      "profile": "tr-human-vakur",
+      "id": "ibadet-kunut-hidayet",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 49,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-namaz-selam": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-namaz-selam",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-abdest-sonra": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-abdest-sonra",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 32,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-cenaze": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-cenaze",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/hanefi-telbiye": {
+      "profile": "tr-human-vakur",
+      "id": "hanefi-telbiye",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-borc-halal": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-borc-halal",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-nazar-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-nazar-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-yolculuk-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-yolculuk-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 33,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-ezan-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-ezan-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-ev-giris": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-ev-giris",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-cami-giris": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-cami-giris",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-yagmur-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-yagmur-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 8,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-evlilik-tebrik": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-evlilik-tebrik",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-vefat-taziye": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-vefat-taziye",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-ticaret-1": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-ticaret-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 30,
+      "partCount": 1
+    },
+    "tr-human-vakur/rehber-sukur-kıyafet": {
+      "profile": "tr-human-vakur",
+      "id": "rehber-sukur-kıyafet",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/cocuk-yemek-sunnet": {
+      "profile": "tr-human-vakur",
+      "id": "cocuk-yemek-sunnet",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 8,
+      "partCount": 1
+    },
+    "tr-human-vakur/cocuk-ders-kolaylik": {
+      "profile": "tr-human-vakur",
+      "id": "cocuk-ders-kolaylik",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/cocuk-ilim-anlayis": {
+      "profile": "tr-human-vakur",
+      "id": "cocuk-ilim-anlayis",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/cocuk-sofra-manzum": {
+      "profile": "tr-human-vakur",
+      "id": "cocuk-sofra-manzum",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 26,
+      "partCount": 1
+    },
+    "tr-human-vakur/cocuk-anne-baba-gece": {
+      "profile": "tr-human-vakur",
+      "id": "cocuk-anne-baba-gece",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 28,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-borc-1": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-borc-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 39,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-borc-2": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-borc-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 27,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-borc-3": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-borc-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-borc-5": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-borc-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-borc-6": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-borc-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-borc-7": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-borc-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 34,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-borc-8": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-borc-8",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sifa-1": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sifa-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sifa-2": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sifa-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sifa-3": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sifa-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 26,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sifa-5": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sifa-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 8,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sifa-7": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sifa-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sifa-8": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sifa-8",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-nazar-1": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-nazar-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-nazar-2": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-nazar-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 24,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-nazar-3": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-nazar-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-nazar-4": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-nazar-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-nazar-6": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-nazar-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 26,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sinav-2": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sinav-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sinav-3": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sinav-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 6,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sinav-6": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sinav-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sinav-7": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sinav-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-yolculuk-2": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-yolculuk-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-yolculuk-3": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-yolculuk-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-yolculuk-4": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-yolculuk-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-yolculuk-5": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-yolculuk-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-yolculuk-6": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-yolculuk-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-yolculuk-7": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-yolculuk-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sikinti-1": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sikinti-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 27,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-sikinti-4": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-sikinti-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-rizik-1": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-rizik-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-rizik-2": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-rizik-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 24,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-aile-2": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-aile-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-aile-4": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-aile-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-tovbe-3": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-tovbe-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/hacet-tovbe-4": {
+      "profile": "tr-human-vakur",
+      "id": "hacet-tovbe-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-umre-niyeti": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-umre-niyeti",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-kabe-ilk-gorus": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-kabe-ilk-gorus",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-hacerul-esved": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-hacerul-esved",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 27,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-zemzem": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-zemzem",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-safa-merve-giris": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-safa-merve-giris",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-say-yesil-direk": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-say-yesil-direk",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-ibrahim-kabe": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-ibrahim-kabe",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 42,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-mekke-emniyet": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-mekke-emniyet",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-muzdalife": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-muzdalife",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 28,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-seytan-taslama": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-seytan-taslama",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-ravza-selam": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-ravza-selam",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 39,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-veda-tavafi": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-veda-tavafi",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-hac-donus-sukur": {
+      "profile": "tr-human-vakur",
+      "id": "exp-hac-donus-sukur",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-vefat-cenaze-genel": {
+      "profile": "tr-human-vakur",
+      "id": "exp-vefat-cenaze-genel",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-vefat-kabir-ziyareti": {
+      "profile": "tr-human-vakur",
+      "id": "exp-vefat-kabir-ziyareti",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 26,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-vefat-kabir-genislik": {
+      "profile": "tr-human-vakur",
+      "id": "exp-vefat-kabir-genislik",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 33,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-vefat-taziye": {
+      "profile": "tr-human-vakur",
+      "id": "exp-vefat-taziye",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-vefat-anne-baba-ibrahim": {
+      "profile": "tr-human-vakur",
+      "id": "exp-vefat-anne-baba-ibrahim",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-vefat-husni-hatime": {
+      "profile": "tr-human-vakur",
+      "id": "exp-vefat-husni-hatime",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 28,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-yolculuk-gemi-ucak": {
+      "profile": "tr-human-vakur",
+      "id": "exp-yolculuk-gemi-ucak",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-yolculuk-yeni-sehir": {
+      "profile": "tr-human-vakur",
+      "id": "exp-yolculuk-yeni-sehir",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 31,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-evlat-namaz-nesil": {
+      "profile": "tr-human-vakur",
+      "id": "exp-evlat-namaz-nesil",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-aile-eve-bereket": {
+      "profile": "tr-human-vakur",
+      "id": "exp-aile-eve-bereket",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-aile-meveddet": {
+      "profile": "tr-human-vakur",
+      "id": "exp-aile-meveddet",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-sifa-eyyub": {
+      "profile": "tr-human-vakur",
+      "id": "exp-sifa-eyyub",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-sifa-agriyan-yer": {
+      "profile": "tr-human-vakur",
+      "id": "exp-sifa-agriyan-yer",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-ummet-birlik": {
+      "profile": "tr-human-vakur",
+      "id": "exp-ummet-birlik",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-ummet-kudus-aksa": {
+      "profile": "tr-human-vakur",
+      "id": "exp-ummet-kudus-aksa",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 24,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-ummet-zalim-fitne": {
+      "profile": "tr-human-vakur",
+      "id": "exp-ummet-zalim-fitne",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-korku-omer-kalp": {
+      "profile": "tr-human-vakur",
+      "id": "exp-korku-omer-kalp",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/exp-huzur-gazali-tevekkul": {
+      "profile": "tr-human-vakur",
+      "id": "exp-huzur-gazali-tevekkul",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-5": {
+      "profile": "tr-human-vakur",
+      "id": "enc-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-hanife-2": {
+      "profile": "tr-human-vakur",
+      "id": "imam-hanife-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-6": {
+      "profile": "tr-human-vakur",
+      "id": "enc-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-safii-2": {
+      "profile": "tr-human-vakur",
+      "id": "imam-safii-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-malik-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-malik-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-hanbel-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-hanbel-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-gazali-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-gazali-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-nevevi-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-nevevi-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-maturidi-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-maturidi-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-zeynel-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-zeynel-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-cafer-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-cafer-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-7": {
+      "profile": "tr-human-vakur",
+      "id": "enc-7",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-8": {
+      "profile": "tr-human-vakur",
+      "id": "enc-8",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-10": {
+      "profile": "tr-human-vakur",
+      "id": "enc-10",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-veysel-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-veysel-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-cuneyd-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-cuneyd-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-naksibend-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-naksibend-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-edhem-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-edhem-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-ataullah-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-ataullah-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-birgivi-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-birgivi-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-mevlana-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-mevlana-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-9": {
+      "profile": "tr-human-vakur",
+      "id": "enc-9",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 31,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-1": {
+      "profile": "tr-human-vakur",
+      "id": "enc-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-2": {
+      "profile": "tr-human-vakur",
+      "id": "enc-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 12,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-osman-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-osman-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 18,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-3": {
+      "profile": "tr-human-vakur",
+      "id": "enc-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 27,
+      "partCount": 1
+    },
+    "tr-human-vakur/enc-4": {
+      "profile": "tr-human-vakur",
+      "id": "enc-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-ibnmesud-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-ibnmesud-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/imam-fatima-1": {
+      "profile": "tr-human-vakur",
+      "id": "imam-fatima-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 16,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-2": {
+      "profile": "tr-human-vakur",
+      "id": "qd-2",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 4,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-4": {
+      "profile": "tr-human-vakur",
+      "id": "qd-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-5": {
+      "profile": "tr-human-vakur",
+      "id": "qd-5",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 32,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-6": {
+      "profile": "tr-human-vakur",
+      "id": "qd-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 23,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-11": {
+      "profile": "tr-human-vakur",
+      "id": "qd-11",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 6,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-25": {
+      "profile": "tr-human-vakur",
+      "id": "qd-25",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-26": {
+      "profile": "tr-human-vakur",
+      "id": "qd-26",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-28": {
+      "profile": "tr-human-vakur",
+      "id": "qd-28",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-29": {
+      "profile": "tr-human-vakur",
+      "id": "qd-29",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-31": {
+      "profile": "tr-human-vakur",
+      "id": "qd-31",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 25,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-35": {
+      "profile": "tr-human-vakur",
+      "id": "qd-35",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 19,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-36": {
+      "profile": "tr-human-vakur",
+      "id": "qd-36",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-39": {
+      "profile": "tr-human-vakur",
+      "id": "qd-39",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 15,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-40": {
+      "profile": "tr-human-vakur",
+      "id": "qd-40",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 8,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-42": {
+      "profile": "tr-human-vakur",
+      "id": "qd-42",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-46": {
+      "profile": "tr-human-vakur",
+      "id": "qd-46",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-52": {
+      "profile": "tr-human-vakur",
+      "id": "qd-52",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 31,
+      "partCount": 1
+    },
+    "tr-human-vakur/qd-55": {
+      "profile": "tr-human-vakur",
+      "id": "qd-55",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-3": {
+      "profile": "tr-human-vakur",
+      "id": "pd-3",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 13,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-4": {
+      "profile": "tr-human-vakur",
+      "id": "pd-4",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-6": {
+      "profile": "tr-human-vakur",
+      "id": "pd-6",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-11": {
+      "profile": "tr-human-vakur",
+      "id": "pd-11",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 20,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-13": {
+      "profile": "tr-human-vakur",
+      "id": "pd-13",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 7,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-14": {
+      "profile": "tr-human-vakur",
+      "id": "pd-14",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-15": {
+      "profile": "tr-human-vakur",
+      "id": "pd-15",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 30,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-16": {
+      "profile": "tr-human-vakur",
+      "id": "pd-16",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 7,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-17": {
+      "profile": "tr-human-vakur",
+      "id": "pd-17",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-18": {
+      "profile": "tr-human-vakur",
+      "id": "pd-18",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 10,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-19": {
+      "profile": "tr-human-vakur",
+      "id": "pd-19",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 17,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-20": {
+      "profile": "tr-human-vakur",
+      "id": "pd-20",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 8,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-21": {
+      "profile": "tr-human-vakur",
+      "id": "pd-21",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 5,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-22": {
+      "profile": "tr-human-vakur",
+      "id": "pd-22",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 9,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-23": {
+      "profile": "tr-human-vakur",
+      "id": "pd-23",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-24": {
+      "profile": "tr-human-vakur",
+      "id": "pd-24",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 22,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-25": {
+      "profile": "tr-human-vakur",
+      "id": "pd-25",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-26": {
+      "profile": "tr-human-vakur",
+      "id": "pd-26",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 11,
+      "partCount": 1
+    },
+    "tr-human-vakur/pd-27": {
+      "profile": "tr-human-vakur",
+      "id": "pd-27",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    },
+    "tr-human-vakur/miracle-1": {
+      "profile": "tr-human-vakur",
+      "id": "miracle-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 34,
+      "partCount": 1
+    },
+    "tr-human-vakur/friday-1": {
+      "profile": "tr-human-vakur",
+      "id": "friday-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 21,
+      "partCount": 1
+    }
+  }
+}

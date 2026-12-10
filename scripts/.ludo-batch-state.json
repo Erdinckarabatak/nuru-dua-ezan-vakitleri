@@ -1,0 +1,33 @@
+{
+  "jobName": "batches/bl0owd0mpn2hueyrrfnxaoslweb6ziyqkein",
+  "model": "gemini-3.8-flash-tts",
+  "createdAt": "2026-12-09T01:59:54.240Z",
+  "displayName": "nuru-dua-ludo-mini-test-1796781590482",
+  "totalRequests": 3,
+  "logicalJobs": {
+    "tr-human-vakur/qd-1": {
+      "profile": "tr-human-vakur",
+      "id": "qd-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 41,
+      "partCount": 1
+    },
+    "ar-human-vakur/qd-1": {
+      "profile": "ar-human-vakur",
+      "id": "qd-1",
+      "lang": "ar",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/ar-human-vakur",
+      "wordCount": 35,
+      "partCount": 1
+    },
+    "tr-human-vakur/had-1": {
+      "profile": "tr-human-vakur",
+      "id": "had-1",
+      "lang": "tr",
+      "dir": "/Users/call4painters/Desktop/Antigravity Projelerim/Nur-u Dua/public/audio/human/tr-human-vakur",
+      "wordCount": 14,
+      "partCount": 1
+    }
+  }
+}

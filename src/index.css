@@ -1,0 +1,593 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme-mode="dark"], [data-theme-mode="dark"] *));
+
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-arabic: "Amiri", "Geeza Pro", "Traditional Arabic", serif;
+  --bg-app: #F5F2EA;
+  --bg-card: #FCFBF7;
+  --bg-subtle: #EFECE3;
+  --bg-sidebar: #12372A;
+  --bg-sidebar-deep: #0E2C22;
+  --bg-header: #FCFBF7;
+  --border-main: #DDD6C7;
+  --border-sidebar: #1E4D3C;
+  --text-main: #162D24;
+  --text-muted: #51665C;
+  --text-sidebar: #E6ECE8;
+  --accent: #12372A;
+  --accent-text: #FCFBF7;
+  --accent-soft: #E8F3EC;
+  --arabic-bg: #EFF5F0;
+  --nur-menu-gold: #E4C477;
+  --arabic-border: #D3E3D8;
+  --arabic-text: #12372A;
+  --hero-bg: #12372A;
+  --hero-text: #FCFBF7;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.app-themed-root {
+  font-family: var(--font-ui);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Dinamik 12 Tema Yardımcı Sınıfları — tüm kart ve panellerde kusursuz renk uyumu */
+.t-app {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.t-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-main);
+  color: var(--text-main);
+}
+
+.t-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-main);
+  color: var(--text-main);
+}
+
+.t-sidebar {
+  background-color: var(--bg-sidebar);
+  border-color: var(--border-sidebar);
+  color: var(--text-sidebar);
+}
+
+.t-sidebar-deep {
+  background-color: var(--bg-sidebar-deep);
+  border-color: var(--border-sidebar);
+}
+
+.t-header {
+  background-color: var(--bg-header);
+  border-color: var(--border-main);
+  color: var(--text-main);
+}
+
+.t-arabic-box {
+  background-color: var(--arabic-bg);
+  border-color: var(--arabic-border);
+  color: var(--arabic-text);
+}
+
+.t-accent-btn {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.t-accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--text-main);
+}
+
+.t-hero {
+  background-color: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.t-muted {
+  color: var(--text-muted);
+}
+
+/* Tema değişkenlerini mevcut serin/koyu kartlara da yansıtan override katmanı */
+.app-themed-root [class*="bg-[#FCFBF7]"],
+.app-themed-root [class*="bg-[#1e1f20]"] {
+  background-color: var(--bg-card) !important;
+}
+
+.app-themed-root [class*="bg-[#F5F2EA]"],
+.app-themed-root [class*="bg-[#131314]"] {
+  background-color: var(--bg-app) !important;
+}
+
+.app-themed-root [class*="bg-[#EFF5F0]"] {
+  background-color: var(--arabic-bg) !important;
+  border-color: var(--arabic-border) !important;
+  color: var(--arabic-text) !important;
+}
+
+.app-themed-root [class*="border-[#DDD6C7]"],
+.app-themed-root [class*="border-[#333538]"] {
+  border-color: var(--border-main) !important;
+}
+
+.app-themed-root [class*="bg-[#12372A]"] {
+  background-color: var(--hero-bg) !important;
+  color: var(--hero-text) !important;
+}
+
+.app-themed-root [class*="text-[#12372A]"],
+.app-themed-root [class*="text-[#1A2E25]"] {
+  color: var(--text-main) !important;
+}
+
+.app-themed-root [class*="bg-[#EFECE3]"],
+.app-themed-root [class*="bg-[#F4F1E8]"],
+.app-themed-root [class*="bg-[#282a2c]"] {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-main) !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
+
+
+/* Optional accessible mode; normal layout and stored preferences stay unchanged. */
+.nur-simple-mode .simple-hide { display:none !important; }
+.nur-simple-mode main button { min-height:40px; }
+.nur-simple-mode .nur-layout-strip button,
+.nur-simple-mode .nur-wallpaper-strip button { min-height:32px; }
+.nur-simple-mode .nur-prayer-bell { min-height:28px !important; min-width:28px !important; }
+.nur-simple-mode aside button { min-height:48px; font-size:16px; }
+.nur-simple-mode .nur-simple-nav button { font-size:14px; line-height:1.25; }
+.nur-simple-mode main > div:not(.nur-simple-nav) .text-xs { font-size:13px; line-height:1.45; }
+.nur-simple-mode main > div:not(.nur-simple-nav) .text-sm { font-size:15px; line-height:1.45; }
+.nur-simple-mode main > div:not(.nur-simple-nav) .text-xl { font-size:22px; }
+.nur-simple-mode .nur-prayer-grid .shrink-0 { max-width:100%; }
+
+/* v1.3.10: compact prayer home, independently scrollable detail pages. */
+html, body, #root { width: 100%; height: 100%; margin: 0; background-color: var(--bg-app, #DAD4C5); }
+.app-themed-root { height: 100%; height: 100dvh; box-sizing: border-box; background-color: var(--bg-app); padding: 0; }
+.nur-app-sidebar {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.nur-app-main {
+  min-width: 0;
+  min-height: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.nur-ezan-panel.nur-ezan-today { display: flex; flex-direction: column; gap: 14px; }
+.nur-sidebar-backdrop, .nur-tab-scroll { display: none; }
+.nur-app-content { min-height: 0; overscroll-behavior-y: contain; }
+.nur-ezan-actions { flex-shrink: 0; }
+.nur-ezan-tabs { flex-shrink: 0; }
+@media (max-width: 899px) {
+  .nur-app-main { padding-left: env(safe-area-inset-left, 0px); }
+  .nur-app-sidebar { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 80; max-width: min(88vw, 288px); visibility: hidden; }
+  .nur-app-sidebar.nur-sidebar-open { visibility: visible; box-shadow: 0 12px 36px #0005; }
+  .nur-sidebar-backdrop { display: block; position: absolute; inset: 0; z-index: 75; background: #0006; }
+  .nur-app-header { height: 52px; padding-inline: 8px; gap: 4px; }
+  .nur-app-header > div:first-child { flex: 1; }
+  .nur-app-header > div:first-child > button { padding: 7px; }
+  .nur-app-header > div:last-child { gap: 3px; }
+  .nur-app-header > div:last-child > button { margin-inline: 0; }
+  .nur-app-header > div:first-child > div { margin-inline-start: 4px; }
+  .nur-app-header .nur-lang-name { display: none; }
+  .nur-app-header .nur-lang-code { display: inline; }
+  .nur-simple-nav { flex-wrap: nowrap; padding-block: 3px; gap: 4px; }
+  .nur-simple-nav button { padding-block: 5px; }
+  .nur-simple-mode .nur-simple-nav button { font-size: 12px; min-height: 44px; }
+  .nur-simple-nav button > svg { width: 16px; height: 16px; }
+  .nur-ezan-content:has(.nur-ezan-today) { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 6px 10px 6px; }
+  .nur-ezan-panel.nur-ezan-today { flex: 1 1 0%; height: 100%; min-height: 0; gap: clamp(5px, 0.85dvh, 9px); max-width: 100%; padding-bottom: 0; }
+  .nur-ezan-today .nur-layout-strip { gap: 4px; }
+  .nur-ezan-today .nur-layout-strip button { padding: 4px 8px; font-size: 10.5px; }
+  .nur-ezan-today .nur-ezan-banner { flex: 0 0 auto; padding: clamp(9px, 1.35dvh, 14px) clamp(12px, 3vw, 16px); border-radius: 18px; }
+  .nur-ezan-today .nur-ezan-date { gap: 2px 6px; }
+  .nur-ezan-today .nur-ezan-city { flex: 1 1 100%; min-width: 0; }
+  .nur-ezan-today .nur-city-button { font-size: clamp(12px, 3.5vw, 15px); min-width: 0; overflow-wrap: anywhere; }
+  .nur-ezan-today .nur-ezan-date p { font-size: 10.5px; margin: 0; }
+  .nur-ezan-today .nur-ezan-countdown { padding: clamp(6px, 1.8vw, 10px); gap: 4px; border-radius: 12px; }
+  .nur-ezan-today .nur-countdown-digits { font-size: clamp(26px, 7.8vw, 38px); letter-spacing: .035em; font-variant-numeric: tabular-nums; }
+  .nur-ezan-today .nur-countdown-caption { font-size: 11.5px; line-height: 1.25; }
+  .nur-ezan-today .nur-listen-button { padding: 8px 12px; min-height: 38px; max-width: 44%; white-space: normal; line-height: 1.15; font-size: 11.5px; }
+  .nur-ezan-today .nur-gokyuzu-listen { flex: 0 0 auto; min-height: 36px; padding-block: 7px; border-radius: 14px; font-size: 12px; }
+  .nur-ezan-today .nur-prayer-grid,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-grid {
+    flex: 1 1 0%; min-height: 0; max-height: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, minmax(56px, 1fr));
+    align-content: stretch;
+    gap: clamp(5px, 0.8dvh, 9px);
+  }
+  .nur-ezan-today .nur-prayer-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    height: 100%;
+    min-height: 56px;
+    padding: clamp(5px, 0.9dvh, 10px) 8px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+  }
+  .nur-ezan-today .nur-prayer-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    max-width: 100%;
+  }
+  .nur-ezan-today .nur-prayer-title > svg { flex-shrink: 0; width: 13px; height: 13px; }
+  .nur-ezan-today .nur-prayer-name,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-name {
+    font-size: clamp(11.5px, 3.1vw, 13.5px);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nur-ezan-today .nur-prayer-time-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+  }
+  .nur-ezan-today .nur-prayer-time,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-time {
+    font-size: clamp(19px, 5.2vw, 24px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .nur-ezan-today .nur-prayer-status {
+    font-size: 9px;
+    line-height: 1;
+    padding: 2.5px 7px;
+    white-space: nowrap;
+    max-width: calc(100% - 58px);
+  }
+  .nur-ezan-today .nur-prayer-bell,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-bell {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+  .nur-ezan-today .nur-prayer-bell svg { width: 13px; height: 13px; }
+  .nur-ezan-today .nur-prayer-card[data-prayer-state="current"] { border-color: #b79552; }
+  .nur-ezan-today .nur-ezan-actions { margin: 0; gap: 5px; flex-wrap: nowrap; }
+  .nur-ezan-today .nur-ezan-actions > div { gap: 5px; flex-shrink: 0; }
+  .nur-ezan-today .nur-ezan-actions button { font-size: 10.5px; line-height: 1.15; min-height: 34px; padding: 5px 8px; white-space: nowrap; }
+  .nur-ezan-today .nur-ezan-actions button svg { width: 13px; height: 13px; }
+  .nur-ezan-today .nur-quick-settings { min-width: 0; padding-inline: 9px; overflow: hidden; text-overflow: ellipsis; }
+  .nur-ezan-tabs { display: flex; align-items: stretch; gap: 6px; min-width: 0; }
+  .nur-ezan-today .nur-ezan-tabs { margin-top: 0; }
+  .nur-ezan-tab-rail { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block: 0; gap: 6px; }
+  .nur-ezan-tab { flex: 0 0 auto; max-width: 200px; min-height: 38px; padding: 7px 10px; font-size: 12px; white-space: nowrap; border-radius: 14px; }
+  .nur-ezan-tab > span { overflow: hidden; text-overflow: ellipsis; }
+  .nur-tab-scroll { display: grid; place-items: center; flex: 0 0 34px; min-height: 36px; margin-block: 0; }
+  .nur-simple-mode .nur-ezan-today .nur-countdown-caption { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .nur-ezan-today .nur-prayer-card { padding: 9px 6px; min-height: 82px; gap: 3px; }
+  .nur-ezan-today .nur-prayer-bell { width: 26px; height: 26px; min-width: 26px; min-height: 26px; right: 6px; bottom: 6px; }
+  .nur-ezan-today .nur-prayer-time, .nur-simple-mode .nur-ezan-today .nur-prayer-time { font-size: 19px; }
+  .nur-ezan-today .nur-prayer-status { font-size: 8.5px; }
+  .nur-app-header .simple-hide[title] { padding-inline: 6px; }
+}
+@media (max-width: 899px) and (max-height: 750px) {
+  .nur-app-header { height: 44px; padding-inline: 6px; }
+  .nur-ezan-content:has(.nur-ezan-today) { padding: 6px 8px 8px; }
+  .nur-ezan-panel.nur-ezan-today { gap: 6px; min-height: 100%; }
+  .nur-ezan-today .nur-layout-strip { gap: 4px; }
+  .nur-ezan-today .nur-layout-strip button { padding: 4px 7px; font-size: 10px; }
+  .nur-ezan-today .nur-ezan-banner { padding: 10px 12px; border-radius: 18px; }
+  .nur-ezan-today .nur-countdown-digits { font-size: clamp(26px, 7vw, 34px); }
+  .nur-ezan-today .nur-countdown-caption { font-size: 11px; }
+  .nur-ezan-today .nur-listen-button { padding: 7px 10px; min-height: 36px; font-size: 11px; }
+  .nur-ezan-today .nur-prayer-grid,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-grid {
+    grid-template-rows: repeat(3, minmax(74px, 1fr));
+    gap: 6px;
+  }
+  .nur-ezan-today .nur-prayer-card { min-height: 74px; padding: 8px 6px; border-radius: 14px; gap: 2px; }
+  .nur-ezan-today .nur-prayer-title > svg { width: 13px; height: 13px; }
+  .nur-ezan-today .nur-prayer-name,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-name { font-size: 11.5px; }
+  .nur-ezan-today .nur-prayer-time,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-time { font-size: 20px; }
+  .nur-ezan-today .nur-prayer-status { font-size: 8.5px; padding: 2px 7px; }
+  .nur-ezan-today .nur-prayer-bell,
+  .nur-simple-mode .nur-ezan-today .nur-prayer-bell { width: 25px; height: 25px; min-width: 25px; min-height: 25px; right: 6px; bottom: 6px; }
+  .nur-ezan-today .nur-prayer-bell svg { width: 12px; height: 12px; }
+  .nur-ezan-today .nur-ezan-actions { flex-wrap: nowrap; gap: 4px; }
+  .nur-ezan-today .nur-ezan-actions > div { gap: 4px; flex-shrink: 0; }
+  .nur-ezan-today .nur-ezan-actions button { min-height: 32px; font-size: 9.5px; padding: 4px 7px; white-space: nowrap; }
+  .nur-ezan-today .nur-ezan-actions button svg { width: 12px; height: 12px; }
+  .nur-ezan-today .nur-quick-settings { padding-inline: 7px; overflow: hidden; text-overflow: ellipsis; }
+  .nur-ezan-today .nur-ezan-tab { min-height: 38px; padding: 6px 8px; font-size: 11.5px; }
+}
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 480px) {
+  .nur-ezan-today .nur-ezan-banner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); align-items: center; gap: 7px; }
+  .nur-ezan-today .nur-ezan-banner > * { margin: 0; }
+  .nur-ezan-today .nur-ezan-city .hidden { display: none; }
+  .nur-ezan-today .nur-prayer-grid, .nur-simple-mode .nur-ezan-today .nur-prayer-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; grid-template-rows: auto; gap: 6px; }
+  .nur-ezan-today .nur-prayer-card { padding: 8px 6px; min-height: 74px; }
+  .nur-ezan-today .nur-prayer-name { font-size: 11px; }
+  .nur-ezan-today .nur-prayer-time, .nur-simple-mode .nur-ezan-today .nur-prayer-time { font-size: 18px; }
+}
+
+/* Keep the top bar legible on compact phones and avoid translucent WebView layers. */
+.nur-ezan-countdown { background-color: color-mix(in srgb, var(--hero-bg) 82%, #000); border-color: color-mix(in srgb, var(--hero-bg) 82%, #fff); overflow: hidden; }
+.nur-ezan-countdown .nur-listen-button { position: relative; }
+@media (max-width: 480px) {
+  .nur-app-header .nur-header-palette { display: none; }
+  .nur-app-header .nur-lang-name { display: none; }
+  .nur-app-header .nur-lang-code { display: inline; }
+  .nur-app-header > div:first-child > div { gap: 4px; }
+  .nur-app-header > div:first-child > div > span { margin-inline-start: 0; }
+  .nur-app-header > div:last-child > div > button { padding-inline: 7px; }
+  .nur-app-header .nur-lang-code { margin-inline-start: 2px; }
+}
+@media (max-width: 360px) {
+  .nur-app-header .nur-header-share { display: none; }
+}
+
+@media (max-width: 899px) {
+  .nur-simple-mode .nur-simple-nav { flex: 0 0 auto; height: 48px; align-items: center; overflow-x: auto; overflow-y: hidden; padding: 2px 6px; }
+  .nur-simple-mode .nur-simple-nav button { flex: 0 0 auto; flex-direction: row; white-space: nowrap; min-height: 40px; max-height: 44px; padding: 5px 8px; font-size: 12px; gap: 4px; }
+  .nur-simple-mode .nur-simple-nav button span { white-space: nowrap; }
+}
+
+/* Matte theme surfaces: avoid pure white panels, without darkening the entire screen. */
+.app-themed-root[data-theme-mode="light"] .nur-app-main [class~="bg-white"],
+.app-themed-root[data-theme-mode="light"] .nur-app-main [class~="bg-[#E9F3EC]"],
+.app-themed-root[data-theme-mode="light"] .nur-app-main [class~="bg-[#E5F2EA]"] {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main);
+}
+.app-themed-root[data-theme-mode="light"] .nur-prayer-card[data-prayer-state="next"] {
+  background-color: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--text-main) !important;
+}
+.app-themed-root[data-theme-mode="light"] .nur-ezan-banner:not(.nur-sky-banner) {
+  background: var(--hero-bg) !important;
+  color: var(--hero-text) !important;
+}
+.app-themed-root[data-theme-mode="dark"] .nur-ezan-banner:not(.nur-sky-banner) {
+  background: var(--hero-bg) !important;
+  color: var(--hero-text) !important;
+}
+.app-themed-root[data-theme-mode="dark"] .nur-prayer-card {
+  color: var(--text-main) !important;
+}
+.app-themed-root[data-theme-mode="dark"] .nur-prayer-card[data-prayer-state="next"] {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+}
+.app-themed-root[data-theme-mode="dark"] .nur-ezan-tab[aria-current="page"] {
+  background: var(--accent) !important;
+  color: var(--accent-text) !important;
+}
+.app-themed-root .nur-countdown-digits { color: #D8B467; }
+.app-themed-root[data-theme-mode="dark"] .nur-countdown-digits { color: var(--accent); }
+
+/* Keep original drawer palette and keep the drawer above (not beside) phone content. */
+@media (max-width: 899px) {
+  .app-themed-root { position: relative; }
+  .nur-app-sidebar { position: absolute; inset-block: 0; inset-inline-start: 0; flex: none; }
+  .nur-app-sidebar.nur-sidebar-open { width: min(82vw, 288px); }
+  .nur-app-main { flex: 1 1 0%; width: 100%; }
+}
+
+/* Approved v1.3.15 theme and compact title. */
+.nur-brand-icon {width:23px;height:23px;color:var(--nur-clock-ink)}
+.nur-brand-title {font-size:clamp(11px,3.1vw,16px);line-height:1.12;color:var(--nur-clock-ink);overflow-wrap:normal;white-space:normal}
+.nur-app-sidebar {background:var(--hero-bg)!important;color:var(--text-sidebar)}
+.nur-app-sidebar [data-nav-id] {color:var(--text-sidebar)!important;background:transparent!important}
+.nur-app-sidebar [data-nav-id] svg,.nur-app-sidebar .uppercase {color:var(--nur-menu-gold)!important}
+.nur-app-sidebar [data-nav-id][aria-current="page"] {color:#182024!important;background:var(--nur-menu-gold, #E4C477)!important;background-color:var(--nur-menu-gold, #E4C477)!important}
+.nur-app-sidebar [data-nav-id][aria-current="page"] svg,.nur-app-sidebar [data-nav-id][aria-current="page"] span {color:#182024!important}
+.nur-app-sidebar [data-nav-id]:hover:not([aria-current="page"]) {background:#ffffff14!important}
+.nur-prayer-time,.nur-prayer-name {opacity:1!important;font-weight:900!important;color:var(--nur-clock-ink)!important}
+.nur-prayer-time {letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.nur-prayer-title svg,.nur-ezan-tab:not([aria-current="page"]) {color:var(--nur-clock-ink)!important}
+.app-themed-root .nur-prayer-bell[aria-pressed="true"] {background:var(--hero-bg, #12372A)!important;color:var(--nur-menu-gold, #E4C477)!important}
+.app-themed-root .nur-prayer-bell[aria-pressed="true"] svg {color:var(--nur-menu-gold, #E4C477)!important}
+.nur-countdown-digits {color:var(--nur-menu-gold)!important;font-weight:900!important}
+.nur-ezan-date p,.nur-countdown-caption {opacity:1!important}
+.nur-ezan-today .nur-ezan-tab-rail:has(>button:nth-child(3):last-child) + .nur-tab-scroll {display:none}
+.nur-ezan-today .nur-ezan-tab-rail:has(>button:nth-child(3):last-child) .nur-ezan-tab {flex:1 1 auto}
+@media(max-width:480px){.nur-brand-icon{width:19px;height:19px}.nur-brand-title{font-size:12px}.nur-app-header .nur-header-share{display:none}}
+
+.nur-brand-icon {width:27px;height:27px;border-radius:6px;object-fit:contain;outline:1px solid var(--nur-clock-ink);outline-offset:1px}
+@media(max-width:480px){.nur-brand-icon{width:23px;height:23px}}
+
+.nur-brand-icon {width:32px;height:32px;outline:0;border-radius:7px}
+@media(max-width:480px){.nur-brand-icon{width:26px;height:26px}}
+
+/* v1.3.20: lock only prayer home to the real visible viewport. */
+html.nur-home-locked,html.nur-home-locked body,html.nur-home-locked #root {
+  overflow:hidden;overscroll-behavior-y:none;
+}
+.app-themed-root:has(.nur-ezan-today) {
+  height:100%;height:100dvh;
+  max-height:100dvh;
+  overflow:hidden;
+}
+.nur-ezan-content:has(.nur-ezan-today) {
+  display:flex;flex-direction:column;flex:1 1 0%;min-height:0;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior-y:contain;align-items:stretch;gap:10px;
+}
+.nur-ezan-panel.nur-ezan-today {
+  flex:1 0 auto;width:100%;height:auto;min-height:100%;box-sizing:border-box;
+  display:flex;flex-direction:column;gap:clamp(10px,1.5dvh,18px);
+}
+.nur-ezan-today .nur-ezan-banner,.nur-ezan-today .nur-ezan-actions,.nur-ezan-today .nur-ezan-tabs {flex:0 0 auto}
+.nur-ezan-today .nur-prayer-grid {flex:1 1 auto;min-height:0;align-content:stretch}
+.nur-ezan-today .nur-siradaki-list {flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
+.nur-ezan-today .nur-kadran-card {flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+.nur-ezan-today .nur-prayer-card {min-width:0;height:100%;isolation:isolate;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.nur-ezan-today .nur-ezan-tabs {margin-top:0}
+@media (min-width:900px) {
+  .nur-ezan-content:has(.nur-ezan-today) {
+    overflow-y:auto;
+    align-items:stretch;
+    padding:clamp(16px,2.2dvh,28px) clamp(20px,2.5vw,32px) clamp(18px,2.2dvh,28px);
+  }
+  .nur-ezan-panel.nur-ezan-today {
+    flex:1 0 auto;
+    min-height:100%;
+    height:auto;
+    max-width:1200px;
+    margin-inline:auto;
+    gap:clamp(14px,1.8dvh,22px);
+  }
+  .nur-ezan-today .nur-layout-strip button {
+    padding:8px 14px;
+    font-size:13px;
+  }
+  .nur-ezan-today .nur-ezan-banner {
+    padding:clamp(22px,3.2dvh,38px) clamp(24px,3vw,36px);
+    border-radius:26px;
+  }
+  .nur-ezan-today .nur-countdown-digits {
+    font-size:clamp(44px,5dvh,64px);
+    line-height:1.05;
+  }
+  .nur-ezan-today .nur-listen-button {
+    padding:14px 22px;
+    min-width:124px;
+    font-size:14px;
+    border-radius:18px;
+  }
+  .nur-ezan-today .nur-prayer-grid {
+    flex:1 1 auto;
+    grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows:repeat(2, minmax(135px, 1fr));
+    gap:clamp(14px,1.8dvh,22px);
+    align-content:stretch;
+  }
+  .nur-ezan-today .nur-prayer-card {
+    height:100%;
+    min-height:135px;
+    padding:clamp(18px,2.4dvh,28px) 18px;
+    border-radius:22px;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:8px;
+  }
+  .nur-ezan-today .nur-prayer-title > svg {
+    width:18px;
+    height:18px;
+  }
+  .nur-ezan-today .nur-prayer-name {
+    font-size:clamp(15px,1.6vw,19px);
+    white-space:nowrap;
+    overflow:visible;
+    text-overflow:clip;
+  }
+  .nur-ezan-today .nur-prayer-time {
+    font-size:clamp(32px,3.6vw,46px);
+    letter-spacing:-0.02em;
+  }
+  .nur-ezan-today .nur-prayer-status {
+    font-size:12px;
+    padding:4px 12px;
+  }
+  .nur-ezan-today .nur-prayer-bell {
+    right:14px;
+    bottom:14px;
+    width:38px;
+    height:38px;
+    border-radius:11px;
+  }
+  .nur-ezan-today .nur-prayer-bell svg {
+    width:17px;
+    height:17px;
+  }
+  .nur-ezan-today .nur-ezan-actions button {
+    min-height:46px;
+    font-size:13.5px;
+    padding-inline:16px;
+  }
+  .nur-ezan-today .nur-ezan-tab {
+    min-height:52px;
+    font-size:14.5px;
+  }
+}
+@media (min-width:900px) and (orientation:portrait) {
+  .nur-ezan-today .nur-prayer-grid {
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows:repeat(3, minmax(150px, 1fr));
+  }
+}
+@media (max-width:899px) {
+  .nur-ezan-content:has(.nur-ezan-today) {padding:6px 10px 6px}
+  .nur-ezan-panel.nur-ezan-today {flex:1 1 0%;height:100%;min-height:0;gap:clamp(5px,0.85dvh,9px)}
+  .nur-ezan-today .nur-prayer-grid {flex:1 1 0%;min-height:0}
+  .nur-ezan-today .nur-ezan-date {flex-wrap:wrap}
+  .nur-ezan-today .nur-city-button {max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nur-ezan-today .nur-ezan-tab-rail {display:flex}
+  .nur-ezan-today .nur-ezan-tab {min-width:0;flex:1 1 0%;justify-content:center;padding-inline:6px}
+  .nur-ezan-today .nur-ezan-tab>svg {flex-shrink:0}
+  .nur-ezan-today .nur-ezan-tab-rail:has(>button:nth-child(3):last-child) .nur-ezan-tab {flex:1 1 0%}
+}
+
+/* v1.3.23: understated theme-aware application title and creator credit. */
+.nur-brand-title {font-size:clamp(11px,1.7vw,14px);font-weight:600;color:var(--nur-clock-ink);line-height:1.18}
+.nur-creator-credit {color:var(--text-sidebar);opacity:.8;background:none;border:0;box-shadow:none;letter-spacing:.08em;font-weight:500}
+@media(max-width:480px){.nur-brand-title{font-size:11px}}

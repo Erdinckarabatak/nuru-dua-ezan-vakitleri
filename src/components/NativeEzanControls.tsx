@@ -1,0 +1,47 @@
+import React,{useEffect,useState} from 'react';
+import { BellRing } from 'lucide-react';
+import { NativePrayer, runNativePrayerTest, type NativeStatus } from '../utils/nativePrayerAlarm';
+import type {LanguageCode} from '../data/translations';
+
+export function NativeEzanControls({lang,enabled}:{lang:LanguageCode;enabled:boolean}){
+  const tr=lang==='tr';
+  const [status,setStatus]=useState<NativeStatus|null>(null);
+  const [message,setMessage]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [asked,setAsked]=useState(false);
+  const refresh=()=>NativePrayer.status().then(setStatus).catch(()=>{});
+  useEffect(()=>{
+    void refresh();
+    const timer=window.setInterval(refresh,3000);
+    window.addEventListener('focus',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    return()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
+  },[]);
+  const test=async()=>{
+    setBusy(true);setMessage('');
+    try {
+      await runNativePrayerTest();
+      setMessage(tr?'Test 15 saniye sonra çalışacak. Seçili ses modu kullanılır. Ekranı kilitleyebilirsiniz.':'Test scheduled in 15 seconds. You can lock the screen.');
+    }catch{
+      setMessage(tr?'Test başlatılamadı. Android izinlerini kontrol edin.':'Test could not be scheduled. Check Android permissions.');
+    }finally{setBusy(false);void refresh();}
+  };
+  if(!status)return null;
+  const ready=status.notifications&&status.exact;
+  return <div className="rounded-xl border t-card px-3 py-2 text-[11px] space-y-2">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span className="font-bold">{tr?'Android ezan bildirimleri':'Android prayer alerts'}: {enabled?(ready?(tr?'Hazır':'Ready'):(tr?'İzin gerekli':'Permission required')):(tr?'Kapalı':'Off')}</span>
+      {!status.notifications?<button type="button" className="rounded-lg border px-2.5 py-1.5 font-bold cursor-pointer" onClick={async()=>{if(asked)await NativePrayer.openNotificationSettings();else {setAsked(true);setStatus(await NativePrayer.requestNotifications());}}}>{tr?(asked?'Bildirim ayarları':'Bildirim izni ver'):(asked?'Notification settings':'Allow notifications')}</button>:
+       !status.exact?<button type="button" className="rounded-lg border px-2.5 py-1.5 font-bold cursor-pointer" onClick={()=>NativePrayer.openExactSettings()}>{tr?'Kesin alarm izni ver':'Allow exact alarms'}</button>:
+       <button type="button" disabled={busy} className="inline-flex gap-1 items-center rounded-lg px-2.5 py-1.5 bg-emerald-700 text-white font-bold cursor-pointer" onClick={test}><BellRing className="w-3.5 h-3.5"/>{tr?'Ezan Alarmını Test Et (15 sn)':'Test alert (15s)'}</button>}
+    </div>
+    {!ready&&enabled&&<p className="opacity-80">{tr?'Ekran kapalıyken zamanında ezan için iki izin de gereklidir.':'Both permissions are needed for timely alerts while the screen is locked.'}</p>}
+    {ready&&enabled&&<p className="opacity-75">{tr?'60 günlük vakitler planlanır; uygulamayı düzenli açarak yenileyin. Ezan, alarm ses seviyesini kullanır. Sessiz mod ve Rahatsız Etmeyin ayarı korunur.':'60 days scheduled; open the app regularly to refresh. Uses alarm volume; silent mode and Do Not Disturb are respected.'}</p>}
+    <div className="flex flex-wrap items-center gap-3">
+      <button type="button" className="text-xs underline underline-offset-2 font-semibold cursor-pointer" onClick={async()=>{try{const r=await NativePrayer.pinWidget({kind:'prayer'});setMessage(r.requested?(tr?'Vakit widget’ı ekleme isteğini onaylayın.':'Confirm the prayer widget request.'):(tr?'Ana ekrana uzun basın, Widget’lar bölümünden Nur-u Dua’yı seçin.':'Long press the home screen, open Widgets and choose Nur-u Dua.'));}catch{setMessage(tr?'Widget’lar menüsünden Nur-u Dua’yı ekleyin.':'Add Nur-u Dua from the Widgets menu.');}}}>{tr?'Vakit widget’ını ana ekrana ekle':'Add prayer widget'}</button>
+      <button type="button" className="text-xs underline underline-offset-2 font-semibold cursor-pointer" onClick={async()=>{try{const r=await NativePrayer.pinWidget({kind:'verse'});setMessage(r.requested?(tr?'Gönül Ayeti widget’ı ekleme isteğini onaylayın.':'Confirm the verse widget request.'):(tr?'Ana ekrana uzun basın, Widget’lar bölümünden Nur-u Dua — Gönül Ayeti’ni seçin.':'Long press the home screen and choose Nur-u Dua — Daily Verse.'));}catch{setMessage(tr?'Widget’lar menüsünden Gönül Ayeti widget’ını ekleyin.':'Add the Daily Verse widget from the Widgets menu.');}}}>{tr?'Gönül Ayeti widget’ını ekle':'Add daily verse widget'}</button>
+    </div>
+    {message&&<p role="status" className="font-semibold">{message}</p>}
+    {status.lastTitle==='Ezan bildirim testi'&&status.lastFired>0&&<p className="opacity-80">{tr?'Son test bildirimi':'Last test notification'}: {new Date(status.lastFired).toLocaleTimeString()} · {status.lastAudio.startsWith('started')||status.lastAudio==='playback finished'||status.lastAudio==='completed'?(tr?'Ses başlatıldı':'Audio started'):status.lastAudio==='notification only'?(tr?'Yalnızca bildirim':'Notification only'):(tr?'Ses durumunu kontrol edin':'Check audio status')}</p>}
+  </div>;
+}

@@ -1,0 +1,30 @@
+======================================================================
+   NUR-U DUA & EZAN VAKİTLERİ — WINDOWS 10 / 11 KURULUM REHBERİ
+   %100 Ücretsiz • Reklamsız • 683 Çevrimdışı Ses Dosyası Dahil
+======================================================================
+
+1) ZİPTEN ÇIKARIN:
+   İndirdiğiniz ZIP dosyasına sağ tıklayıp "Tümünü Ayıkla (Extract All)"
+   diyerek bilgisayarınızda istediğiniz bir klasöre çıkarın
+   (Örneğin: Belgelerim\Nur-u Dua).
+
+2) UYGULAMAYI BAŞLATIN:
+   Klasörün içindeki "Nur-u-Dua-Baslat.bat" dosyasına çift tıklayın.
+   - Hiçbir npm kurulumu veya ayar gerekmez!
+   - Bilgisayarınızda Node.js yoksa otomatik olarak ücretsiz Node.js
+     kurulumunu başlatır.
+   - Uygulama kendi ayrı masaüstü penceresinde açılır ve arka planda
+     sessizce çalışarak namaz vakti bildirimlerini ve ezanları çalar.
+
+3) MASAÜSTÜ KISAYOLU (İSTEĞE BAĞLI):
+   "Masaustune-Kisayol-Olustur.bat" dosyasına bir kez çift tıklayın;
+   Masaüstünüzde ve Başlat Menüsü'nde "Nur-u Dua & Ezan Vakitleri"
+   kısayolu otomatik olarak oluşturulur.
+
+4) ARKA PLANI KAPATMAK İSTERSENİZ:
+   "Nur-u-Dua-Durdur.bat" dosyasına çift tıklamanız yeterlidir.
+
+======================================================================
+Güncellemeler ve yeni sürümler:
+https://github.com/Erdinckarabatak/nuru-dua-ezan-vakitleri/releases
+======================================================================
