@@ -1,13 +1,20 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Coordinates, PrayerTimes, Qibla } from 'adhan';
-import { ADHAN_TRACKS, detectInitialCityFromTimezone, distanceToKaabaKm, type CityLocation } from '../data/adhanData';
+import { ADHAN_TRACKS, activeAdhanId, availablePrayerTracks, detectInitialCityFromTimezone, distanceToKaabaKm, type CityLocation } from '../data/adhanData';
 import { loadEzanSharedSettings, EZAN_SETTINGS_EVENT, type EzanSoundMode } from './ezanSettings';
 import { buildAdhanParams, DEFAULT_OFFSETS, type PrayerKey } from './prayerParams';
 import { getUi } from '../data/uiI18n';
-import type { LanguageCode } from '../data/translations';
+import { readAppLanguage, type LanguageCode } from '../data/translations';
 import { getHijriDateString, prayerCalendarDate, timezoneForCoordinates } from './prayerDate';
 
-export type NativeStatus = { notifications: boolean; exact: boolean; enabled: boolean; lastFired: number; lastTitle: string; lastAudio: string };
+export type AlertStatus = {
+  notifications: boolean;
+  exact: boolean;
+  nextAt: number;
+  canRequest?: boolean;
+  sounds?: boolean;
+};
+export type NativeStatus = AlertStatus & { enabled: boolean; lastFired: number; lastTitle: string; lastAudio: string };
 export interface WidgetQuote {
   arabic: string;
   text: string;
@@ -111,7 +118,21 @@ export function formatWidgetHijri(now: Date, lang: LanguageCode, zone: string): 
   const locale = lang === 'tr' ? 'tr-TR' : lang === 'ar' ? 'ar-SA' : lang === 'de' ? 'de-DE' : 'en-US';
   return getHijriDateString(now, locale, zone);
 }
-const IOSWidget=registerPlugin<{update(options:{payload:string}):Promise<void>}>('NurWidget');
+const IOSWidget = registerPlugin<{
+  update(options: {payload: string}): Promise<void>;
+  allowPrayerAlerts(): Promise<{granted: boolean}>;
+  schedulePrayerAlerts(options: {events: Event[]}): Promise<void>;
+  prayerStatus(): Promise<AlertStatus>;
+  openPrayerSettings(): Promise<void>;
+  testPrayerAlert(options: {mode: EzanSoundMode; asset: string; body: string}): Promise<void>;
+}>('NurWidget');
+export const PRAYER_SYNC_FINISHED = 'nur-prayer-sync-finished';
+export const isIOSPrayerAlarm = () => Capacitor.getPlatform() === 'ios' && Capacitor.isPluginAvailable('NurWidget');
+export const nativeAlertStatus = (): Promise<AlertStatus> =>
+  isIOSPrayerAlarm() ? IOSWidget.prayerStatus() : NativePrayer.status();
+export const openPrayerSettings = () =>
+  isIOSPrayerAlarm() ? IOSWidget.openPrayerSettings() : NativePrayer.openNotificationSettings();
+
 export const NativePrayer = registerPlugin<PrayerAlarmPlugin>('PrayerAlarm');
 export function isNativePrayerAlarm(){return Capacitor.getPlatform()==='android' && Capacitor.isPluginAvailable('PrayerAlarm');}
 function read<T>(key:string,fallback:T):T {
@@ -119,25 +140,42 @@ function read<T>(key:string,fallback:T):T {
 }
 function settings() {
   let city=read<CityLocation>('nur_ezan_city',detectInitialCityFromTimezone());
+  if (!city || typeof city.id !== 'string' || !Number.isFinite(city.lat) || !Number.isFinite(city.lng)) {
+    city = detectInitialCityFromTimezone();
+  }
   if(city.id.startsWith('gps-')||city.id.startsWith('osm-')) {
     try {city={...city,timeZone:timezoneForCoordinates(city.lat,city.lng)};} catch {}
   }
   const cfg=loadEzanSharedSettings(city.recommendedMethod);
   const offsets={...DEFAULT_OFFSETS,...read('nur_ezan_offsets',{})};
-  const alerts=read<Partial<Record<PrayerKey,boolean>>>('nur_ezan_alerts',{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true});
-  const per=read<Partial<Record<PrayerKey,string>>>('nur_ezan_per_prayer_tracks',{});
-  const track=localStorage.getItem('nur_ezan_track')||'tr-muhsin-kara';
+  const alerts = {fajr:true, dhuhr:true, asr:true, maghrib:true, isha:true,
+    ...read<Partial<Record<PrayerKey,boolean>>>('nur_ezan_alerts', {})};
+  const per: Partial<Record<PrayerKey, string>>=availablePrayerTracks(read('nur_ezan_per_prayer_tracks',{}));
+  const track=activeAdhanId(localStorage.getItem('nur_ezan_track'));
   return {city,cfg,offsets,alerts,per,track};
 }
-function assetFor(track:string){return (ADHAN_TRACKS.find(t=>t.id===track)||ADHAN_TRACKS[0]).url.replace(/^\//,'');}
+function assetFor(track:string){
+  const selected = ADHAN_TRACKS.find(t=>t.id===track) || ADHAN_TRACKS[0];
+  return 'audio/adhan/' + selected.url.split('/').pop();
+}
 export async function runNativePrayerTest(){
   const {cfg,track}=settings();
-  return NativePrayer.test({mode:cfg.soundMode,asset:assetFor(track)});
+  const options = {mode: cfg.soundMode, asset: assetFor(track)};
+  if (isIOSPrayerAlarm()) {
+    return IOSWidget.testPrayerAlert({...options, body: readAppLanguage() === 'tr' ? 'Ezan bildirim testi' : 'Prayer alert test'});
+  }
+  return NativePrayer.test(options);
 }
 export async function requestPrayerNotificationPermission(){
   try {
-    if(isNativePrayerAlarm()) await NativePrayer.requestNotifications();
-    else if(typeof Notification!=='undefined') await Notification.requestPermission();
+    if(isNativePrayerAlarm()) {
+      await NativePrayer.requestNotifications();
+      window.dispatchEvent(new window.Event('focus'));
+    }
+    else if(Capacitor.getPlatform()==='ios' && Capacitor.isPluginAvailable('NurWidget')) {
+      const result = await IOSWidget.allowPrayerAlerts();
+      if (result.granted) window.dispatchEvent(new window.Event('focus'));
+    } else if(typeof Notification!=='undefined') await Notification.requestPermission();
   } catch {}
 }
 export async function stopNativePrayerPlayback(){if(isNativePrayerAlarm()) await NativePrayer.stop().catch(()=>{});}
@@ -180,7 +218,7 @@ export function createNativePrayerEvents(now:Date, s:ReturnType<typeof settings>
   return events.sort((a,b)=>a.at-b.at);
 }
 export function startNativePrayerSync(){
-  const android=isNativePrayerAlarm(),ios=Capacitor.getPlatform()==='ios'&&Capacitor.isPluginAvailable('NurWidget');
+  const android=isNativePrayerAlarm(),ios=isIOSPrayerAlarm();
   if(!android&&!ios)return;
   let timer:number|undefined, fingerprint='', previousMode:EzanSoundMode|undefined, active=true;
   let queue=Promise.resolve();
@@ -188,7 +226,7 @@ export function startNativePrayerSync(){
     if(!active)return;
     queue=queue.then(async()=>{
       const s=settings(),now=new Date(), day=prayerCalendarDate(now,s.city.timeZone);
-      const lang=(localStorage.getItem('nur_app_lang')||'tr') as LanguageCode;
+      const lang=readAppLanguage();
       const hijri=formatWidgetHijri(now,lang,s.city.timeZone);
       const quote=readWidgetQuote(lang,now);
       const qiblaDeg=Math.round(Qibla(new Coordinates(s.city.lat,s.city.lng))*10)/10;
@@ -201,10 +239,13 @@ export function startNativePrayerSync(){
         await NativePrayer.replaceSchedule({events,enabled:s.cfg.bgNotificationsEnabled,stopPlayback});
         await NativePrayer.updateWidget({events:createWidgetEvents(now,s,lang,60,true),city:s.city.name,zone:s.city.timeZone,lang,hijri,quote});
       }else if(ios){
+        await IOSWidget.schedulePrayerAlerts({events:createNativePrayerEvents(now,s).filter(e=>e.kind==='prayer').slice(0,64)});
         await IOSWidget.update({payload:JSON.stringify({events:createWidgetEvents(now,s,lang,14,true),city:s.city.name,zone:s.city.timeZone,lang,hijri,quote,qiblaDeg,kaabaKm})});
       }
       previousMode=s.cfg.soundMode;fingerprint=key;
-    }).catch(e=>console.warn('Prayer schedule sync failed',e));
+    }).catch(e=>console.warn('Prayer schedule sync failed',e)).finally(() => {
+      if (active) window.dispatchEvent(new window.Event(PRAYER_SYNC_FINISHED));
+    });
   };
   const changed=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>refresh(),180);};
   const resume=()=>{if(document.visibilityState==='visible')refresh(true);};
@@ -213,13 +254,13 @@ export function startNativePrayerSync(){
   window.addEventListener('focus',resume);
   document.addEventListener('visibilitychange',resume);
   const interval=window.setInterval(()=>refresh(),60000);
-  changed();
+  refresh();
   return ()=>{active=false;window.clearTimeout(timer);window.clearInterval(interval);window.removeEventListener(CONFIG_CHANGED,changed);window.removeEventListener(EZAN_SETTINGS_EVENT,changed);window.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',resume);};
 }
 
 // The mini panel is read-only: it never starts a second alarm scheduler.
 export function readPrayerWidgetSnapshot(now = new Date()){
- const s=settings(),lang=(localStorage.getItem('nur_app_lang')||'tr') as LanguageCode;
+ const s=settings(),lang=readAppLanguage();
  const qiblaDeg=Math.round(Qibla(new Coordinates(s.city.lat,s.city.lng))*10)/10;
  const kaabaKm=Math.round(distanceToKaabaKm(s.city.lat,s.city.lng));
  return {

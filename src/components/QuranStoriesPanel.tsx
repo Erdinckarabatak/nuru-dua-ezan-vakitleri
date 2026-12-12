@@ -42,6 +42,78 @@ const STORIES_UI: Record<
     categories: Record<'all' | StoryCategory, string>;
   }
 > = {
+
+  "ku": {
+    "badge": "Rêbera Quranê",
+    "title": "Çîrokên Quranê",
+    "subtitle": "Çîrok, ayet û dersên wan.",
+    "openQuran": "Quranê veke",
+    "searchPlaceholder": "Li çîrokekê an pêxemberekî bigere",
+    "empty": "Çîrok nehat dîtin.",
+    "categories": {
+      "all": "Hemû",
+      "peygamberler": "Pêxember",
+      "salihler": "Kesên çak",
+      "ibretler": "Îbret"
+    }
+  },
+  "ru": {
+    "badge": "Путеводитель по Корану",
+    "title": "Истории из Корана",
+    "subtitle": "Истории пророков и праведников, аяты и уроки.",
+    "openQuran": "Открыть Коран",
+    "searchPlaceholder": "Найти историю или пророка",
+    "empty": "Истории не найдены.",
+    "categories": {
+      "all": "Все",
+      "peygamberler": "Пророки",
+      "salihler": "Праведники",
+      "ibretler": "Назидательные истории"
+    }
+  },
+  "ms": {
+    "badge": "Panduan al-Quran",
+    "title": "Kisah dalam al-Quran",
+    "subtitle": "Kisah para nabi dan orang soleh, ayat dan pengajaran.",
+    "openQuran": "Buka al-Quran",
+    "searchPlaceholder": "Cari kisah atau nabi",
+    "empty": "Tiada kisah ditemui.",
+    "categories": {
+      "all": "Semua",
+      "peygamberler": "Para nabi",
+      "salihler": "Orang soleh",
+      "ibretler": "Pengajaran"
+    }
+  },
+  "id": {
+    "badge": "Panduan Al-Qur’an",
+    "title": "Kisah dalam Al-Qur’an",
+    "subtitle": "Kisah para nabi dan orang saleh, ayat serta hikmahnya.",
+    "openQuran": "Buka Al-Qur’an",
+    "searchPlaceholder": "Cari kisah atau nabi",
+    "empty": "Kisah tidak ditemukan.",
+    "categories": {
+      "all": "Semua",
+      "peygamberler": "Para nabi",
+      "salihler": "Orang saleh",
+      "ibretler": "Pelajaran"
+    }
+  },
+  "ur": {
+    "badge": "رہنمائے قرآن",
+    "title": "قرآنی قصے",
+    "subtitle": "انبیا اور صالحین کے واقعات، آیات اور ان سے حاصل ہونے والے اسباق۔",
+    "openQuran": "قرآن کھولیں",
+    "searchPlaceholder": "قصہ یا نبی تلاش کریں",
+    "empty": "کوئی قصہ نہیں ملا۔",
+    "categories": {
+      "all": "سب",
+      "peygamberler": "انبیا",
+      "salihler": "صالحین",
+      "ibretler": "عبرت آموز واقعات"
+    }
+  }
+,
   tr: {
     badge: 'Kur’an-ı Kerim Rehberi',
     title: 'Kur’an-ı Kerim’de Geçen Kıssalar',
@@ -129,12 +201,102 @@ const STORIES_UI: Record<
   },
 };
 
+const storyControls: Record<string,{verse:string;lessons:string;stop:string;turkish:string;arabic:string}> = {
+  "tr": {
+    "verse": "Kilit ayet",
+    "lessons": "Kıssadan dersler",
+    "stop": "Durdur",
+    "turkish": "Türkçe dinle",
+    "arabic": "Arapça dinle"
+  },
+  "en": {
+    "verse": "Key verse",
+    "lessons": "Lessons from the story",
+    "stop": "Stop",
+    "turkish": "Listen in Turkish",
+    "arabic": "Listen in Arabic"
+  },
+  "ar": {
+    "verse": "الآية المحورية",
+    "lessons": "العبر المستفادة",
+    "stop": "إيقاف",
+    "turkish": "استمع بالتركية",
+    "arabic": "استمع بالعربية"
+  },
+  "ku": {
+    "verse": "Ayeta sereke",
+    "lessons": "Dersên çîrokê",
+    "stop": "Rawestîne",
+    "turkish": "Bi tirkî guhdarî bike",
+    "arabic": "Bi erebî guhdarî bike"
+  },
+  "de": {
+    "verse": "Schlüsselvers",
+    "lessons": "Lehren aus der Geschichte",
+    "stop": "Stoppen",
+    "turkish": "Auf Türkisch anhören",
+    "arabic": "Auf Arabisch anhören"
+  },
+  "fr": {
+    "verse": "Verset clé",
+    "lessons": "Leçons du récit",
+    "stop": "Arrêter",
+    "turkish": "Écouter en turc",
+    "arabic": "Écouter en arabe"
+  },
+  "es": {
+    "verse": "Aleya clave",
+    "lessons": "Enseñanzas del relato",
+    "stop": "Detener",
+    "turkish": "Escuchar en turco",
+    "arabic": "Escuchar en árabe"
+  },
+  "ms": {
+    "verse": "Ayat utama",
+    "lessons": "Pengajaran kisah",
+    "stop": "Hentikan",
+    "turkish": "Dengar dalam bahasa Turki",
+    "arabic": "Dengar dalam bahasa Arab"
+  },
+  "id": {
+    "verse": "Ayat utama",
+    "lessons": "Pelajaran dari kisah",
+    "stop": "Hentikan",
+    "turkish": "Dengarkan dalam bahasa Turki",
+    "arabic": "Dengarkan dalam bahasa Arab"
+  },
+  "ur": {
+    "verse": "مرکزی آیت",
+    "lessons": "قصے سے سبق",
+    "stop": "روکیں",
+    "turkish": "ترکی میں سنیں",
+    "arabic": "عربی میں سنیں"
+  },
+  "ru": {
+    "verse": "Ключевой аят",
+    "lessons": "Уроки истории",
+    "stop": "Остановить",
+    "turkish": "Слушать по-турецки",
+    "arabic": "Слушать по-арабски"
+  }
+};
+
+type StoryText = Pick<QuranStory, 'title' | 'subtitle' | 'summary' | 'narrative' | 'keyVerseTranslation' | 'lessons'> & {
+  duaTitle?: string;
+  duaTranslation?: string;
+};
+
+const storyLocales = import.meta.glob<Record<string,StoryText>>('../data/storyLocales/*.json', {
+  eager:true, import:'default',
+});
+
 export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
   lang = 'tr',
   turkishVoice,
   arabicDuaVoice,
   onOpenQuranReader,
 }) => {
+  const controls = storyControls[lang] || storyControls.en;
   const ui = STORIES_UI[lang] || STORIES_UI.en;
   const [category, setCategory] = useState<'all' | StoryCategory>('all');
   const [query, setQuery] = useState('');
@@ -142,17 +304,28 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
 
+  const stories = useMemo(() => QURAN_STORIES.map(story => {
+    const translation = storyLocales[`../data/storyLocales/${story.id}.json`]?.[lang];
+    if (!translation) return story;
+    const {duaTitle, duaTranslation, ...fields} = translation;
+    const storyDua = story.storyDua && duaTitle && duaTranslation
+      ? {...story.storyDua, title:duaTitle, translation:duaTranslation} : story.storyDua;
+    return {...story, ...fields, storyDua};
+  }), [lang]);
   const filteredStories = useMemo(() => {
     const q = normalizeTurkish(query.trim());
-    return QURAN_STORIES.filter((s) => {
+    return stories.filter((s) => {
       if (category !== 'all' && s.category !== category) return false;
       if (!q) return true;
       const hay = normalizeTurkish(
-        `${s.title} ${s.subtitle} ${s.surahRef} ${s.summary} ${s.narrative.join(' ')} ${s.lessons.join(' ')}`
+        [s.title, s.subtitle, s.surahRef, s.summary, ...s.narrative, ...s.lessons,
+         s.keyVerseRef, s.keyVerseArabic, s.keyVerseTranslit, s.keyVerseTranslation,
+         s.storyDua?.title, s.storyDua?.source, s.storyDua?.arabicText,
+         s.storyDua?.transliteration, s.storyDua?.translation].join(' ')
       );
       return hay.includes(q);
     });
-  }, [category, query]);
+  }, [category, query, stories]);
 
   const handleToggleAudio = (
     key: string,
@@ -259,12 +432,7 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
             const storyAudioKey = `story-tr-${story.id}`;
             const duaArKey = `story-dua-ar-${story.id}`;
             const duaTrKey = `story-dua-tr-${story.id}`;
-            const categoryBadge =
-              story.category === 'peygamberler'
-                ? 'Peygamber Kıssası'
-                : story.category === 'salihler'
-                ? 'Salih Kullar'
-                : 'İbretlik Kıssa';
+            const categoryBadge = ui.categories[story.category];
 
             return (
               <div
@@ -319,16 +487,16 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
                         }`}
                       >
                         {loadingKey === storyAudioKey ? (
-                          <span>⏳ Ses Hazırlanıyor...</span>
+                          <span aria-busy="true">⏳</span>
                         ) : playingKey === storyAudioKey ? (
                           <>
                             <Square className="w-3.5 h-3.5" />
-                            <span>Kıssayı Durdur</span>
+                            <span>{controls.stop}</span>
                           </>
                         ) : (
                           <>
                             <Volume2 className="w-3.5 h-3.5" />
-                            <span>🎙️ Kıssayı Dinle (İnsan Sesi)</span>
+                            <span>🎙️ {controls.turkish}</span>
                           </>
                         )}
                       </button>
@@ -340,13 +508,14 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
                           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold t-subtle border hover:border-emerald-500/50 cursor-pointer"
                         >
                           <BookOpen className="w-3.5 h-3.5" />
-                          <span>Sure #{story.surahNumber} • Kur’an’da Oku</span>
+                          <span>{ui.openQuran} · {story.surahNumber}</span>
                         </button>
                       )}
                     </div>
 
                     {/* Kıssa Anlatımı */}
                     <div className="space-y-3 text-sm leading-relaxed opacity-95">
+                      <h4 className="font-semibold">{story.subtitle}</h4>
                       {story.narrative.map((para, pIdx) => (
                         <p key={pIdx}>{para}</p>
                       ))}
@@ -355,7 +524,7 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
                     {/* Kıssanın Kilit Ayeti */}
                     <div className="rounded-2xl p-4 sm:p-5 border border-amber-500/30 bg-amber-500/5 space-y-2.5">
                       <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">
-                        ✨ Kıssanın Kilit Ayeti — {story.keyVerseRef}
+                        ✨ {controls.verse} — {story.keyVerseRef}
                       </div>
                       <p
                         dir="rtl"
@@ -373,7 +542,7 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
                     <div className="rounded-2xl p-4 border t-subtle space-y-2">
                       <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
                         <Heart className="w-3.5 h-3.5" />
-                        <span>Bu Kıssadan Alınacak İbretler &amp; Hikmetler</span>
+                        <span>{controls.lessons}</span>
                       </div>
                       <ul className="space-y-1.5 text-xs sm:text-sm opacity-90 list-disc pl-5">
                         {story.lessons.map((lesson, lIdx) => (
@@ -407,8 +576,8 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
                               {loadingKey === duaArKey
                                 ? '⏳...'
                                 : playingKey === duaArKey
-                                ? '⏹ Durdur'
-                                : '🔊 Arapça Dinle'}
+                                ? controls.stop
+                                : controls.arabic}
                             </button>
                             <button
                               type="button"
@@ -424,8 +593,8 @@ export const QuranStoriesPanel: React.FC<QuranStoriesPanelProps> = ({
                               {loadingKey === duaTrKey
                                 ? '⏳...'
                                 : playingKey === duaTrKey
-                                ? '⏹ Durdur'
-                                : '🔊 Türkçe Dinle'}
+                                ? controls.stop
+                                : controls.turkish}
                             </button>
                           </div>
                         </div>

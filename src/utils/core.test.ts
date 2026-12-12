@@ -7,14 +7,20 @@ import {
   isValidAudioResponse,
   resolvePublicAssetUrl,
 } from './audioEngine';
-import { ADHAN_TRACKS } from '../data/adhanData';
+import { ADHAN_TRACKS, WORLD_CITIES, activeAdhanId, availablePrayerTracks } from '../data/adhanData';
 import { sacredDays } from '../data/calendarData';
-import { WORK_ALARM_TONES, haversineDistanceKm } from './ezanSettings';
+import { WORK_ALARM_TONES, haversineDistanceKm, loadEzanSharedSettings } from './ezanSettings';
 import { calculatePrayerStreak } from './ibadetTracker';
 import { parseBackupPayload } from './backupRestore';
-import { composeOfflineCustomDuaCard } from './duaHub';
+import { buildUnifiedDeduplicatedCatalog, composeOfflineCustomDuaCard, normalizeArabicKey, smartSearchUnifiedDuas } from './duaHub';
+import { allProphetDuasCatalog } from '../data/allProphetDuasData';
+import { greatImamsDuasCatalog } from '../data/greatImamsDuasData';
+import { quranDuasCatalog } from '../data/quranDuasData';
 import { getLocalizedSurahName, QURAN_SURAHS_114 } from '../data/quranSurahMeta';
-import { formatWidgetHijri, readWidgetQuote } from './nativePrayerAlarm';
+import { DEFAULT_OFFSETS } from './prayerParams';
+import { hadithDuasCatalog } from '../data/hadithDuasData';
+import { kutubSitteDuasCatalog } from '../data/kutubSitteDuasData';
+import { createNativePrayerEvents, formatWidgetHijri, readWidgetQuote } from './nativePrayerAlarm';
 
 test('BUNDLED_HUMAN_AUDIO_KEYS entries all exist on disk in public/audio/human', () => {
   const root = process.cwd();
@@ -43,7 +49,12 @@ test('resolvePublicAssetUrl normalizes leading slashes cleanly', () => {
 
 test('ADHAN_TRACKS all point to existing MP3 files in public/audio/adhan', () => {
   const root = process.cwd();
-  assert.ok(ADHAN_TRACKS.length >= 8);
+  assert.equal(ADHAN_TRACKS.length, 6);
+  assert.deepEqual([...new Set(ADHAN_TRACKS.map(t => t.countryCode))].sort(), ['EG', 'TR']);
+  assert.deepEqual(fs.readdirSync('public/audio/adhan').filter(s => s.endsWith('.mp3')).sort(),
+    ADHAN_TRACKS.map(t => t.url.split('/').pop()).sort());
+  assert.equal(activeAdhanId('removed-voice'), ADHAN_TRACKS[0].id);
+  assert.deepEqual(availablePrayerTracks({fajr:'removed-voice', isha:ADHAN_TRACKS[2].id}), {isha:ADHAN_TRACKS[2].id});
   for (const track of ADHAN_TRACKS) {
     const rel = track.url.replace(/^\/+/, '');
     const filePath = path.join(root, 'public', rel);
@@ -122,4 +133,95 @@ test('widget helpers return valid Hijri string and daily quote fallback', () => 
   assert.ok(quoteTr.arabic.length > 0 && quoteTr.text.length > 5 && quoteTr.source.length > 3);
   const quoteEn = readWidgetQuote('en', sampleDate);
   assert.ok(quoteEn.text.length > 5 && quoteEn.source.length > 3);
+});
+
+
+test('Native schedule keeps five daily prayers across Toronto clock changes and uses bundled audio', () => {
+  const city = WORLD_CITIES.find(c => c.id === 'ca-tor')!;
+  const now = new Date('2026-03-07T00:00:00-05:00');
+  const settings = {
+    city, cfg: { ...loadEzanSharedSettings(city.recommendedMethod), soundMode: 'adhan' as const, bgNotificationsEnabled: true },
+    offsets: DEFAULT_OFFSETS, track: 'retired-track', per: {},
+    alerts: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true },
+  };
+  const prayers = createNativePrayerEvents(now, settings, 3).filter(e => e.kind === 'prayer');
+  assert.equal(prayers.length, 15);
+  const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: city.timeZone, day: '2-digit' });
+  for (const day of ['07','08','09']) {
+    assert.equal(prayers.filter(e => formatter.format(e.at) === day).length, 5);
+  }
+  prayers.forEach((e, i) => {
+    assert.ok(e.at > (i ? prayers[i - 1].at : now.getTime()));
+    assert.equal(e.mode, 'adhan');
+    assert.ok(fs.existsSync(path.join('public', e.asset!)));
+  });
+  const muted = createNativePrayerEvents(now, {
+    ...settings, cfg: { ...settings.cfg, soundMode: 'silent' },
+    alerts: { ...settings.alerts, fajr: false },
+  }, 1).filter(e => e.kind === 'prayer');
+  assert.deepEqual(muted.map(e => e.at), prayers.slice(1, 5).map(e => e.at));
+  assert.ok(muted.every(e => e.mode === 'silent'));
+  assert.deepEqual(createNativePrayerEvents(now, {
+    ...settings, cfg: { ...settings.cfg, bgNotificationsEnabled: false },
+  }), []);
+});
+
+test('All 34 hadith cards have eight titles, meanings and explanations', () => {
+  assert.equal(hadithDuasCatalog.length, 34);
+  assert.equal(new Set(hadithDuasCatalog.map(row => row.id)).size, 34);
+  for (const row of hadithDuasCatalog) {
+    assert.ok(row.arabicText && row.transliteration && row.sourceHadith);
+    for (const lang of ['tr','en','ar','de','fr','es','ru','ur'] as const) {
+      for (const field of ['title','translation','virtueOrOccasion'] as const) {
+        assert.ok(row[field][lang]?.trim(), [row.id, field, lang].join(' '));
+      }
+    }
+  }
+});
+
+test('Kutub-i Sitte keeps 40 unique cards and all eight locales for ks-1 through ks-40', () => {
+  assert.equal(kutubSitteDuasCatalog.length, 40);
+  assert.equal(new Set(kutubSitteDuasCatalog.map(row => row.id)).size, 40);
+  for (const [index, row] of kutubSitteDuasCatalog.entries()) {
+    assert.equal(row.id, 'ks-' + (index + 1));
+    assert.ok(row.arabicText && row.transliteration && row.reference && row.sourceBook);
+    for (const lang of ['tr','en','ar','de','fr','es','ru','ur'] as const) {
+      for (const field of ['title','translation','virtueOrContext'] as const) {
+        assert.ok(row[field][lang]?.trim(), [row.id, field, lang].join(' '));
+      }
+    }
+  }
+});
+
+test('42 Quran, 48 prophet and 30 imam cards have all eight localized fields', () => {
+  const ids = new Set<string>();
+  for (const [catalog, count] of [[quranDuasCatalog, 42], [allProphetDuasCatalog, 48], [greatImamsDuasCatalog, 30]] as const) {
+    assert.equal(catalog.length, count);
+    for (const row of catalog) {
+      assert.ok(row.id && !ids.has(row.id), row.id);
+      ids.add(row.id);
+      const note = 'lesson' in row ? row.lesson : 'context' in row ? row.context : row.reflection;
+      const source = 'authorOrSource' in row ? row.authorOrSource : row.surahAyah;
+      assert.ok(row.arabicText && row.transliteration && source, row.id);
+      for (const lang of ['tr','en','ar','de','fr','es','ru','ur'] as const) {
+        assert.ok([row.title, row.translation, note].every(field => field[lang]?.trim()), row.id + ' ' + lang);
+      }
+    }
+  }
+});
+
+test('Library finds alternate titles and preserves different endings without duplicate results', () => {
+  for (const lang of ['tr','en','ar','de','fr','es','ru','ur'] as const) {
+    const { rawById } = buildUnifiedDeduplicatedCatalog(lang);
+    const catalog = Object.values(rawById);
+    for (const id of ['qd-3', 'qd-14', 'qd-47', 'imam-ibnabbas-1']) {
+      const row = rawById[id];
+      const matches = smartSearchUnifiedDuas(catalog, row.title);
+      assert.ok(matches.some(m => m.title === row.title && m.arabicText === row.arabicText), lang + ' ' + id);
+      assert.equal(matches.filter(m => normalizeArabicKey(m.arabicText) === normalizeArabicKey(row.arabicText)).length, 1);
+    }
+    const quran = smartSearchUnifiedDuas(catalog, '', 'quran');
+    assert.ok(quran.every(m => m.sourceKind === 'quran'));
+    assert.ok(['qd-47', 'qd-50'].every(id => quran.some(m => m.id === id)));
+  }
 });

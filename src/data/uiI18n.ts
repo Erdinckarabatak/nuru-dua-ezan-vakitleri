@@ -25,6 +25,7 @@ export interface AppUiStrings {
   newChat: string;
   shareApp: string;
   themesBtn: string;
+  nextTheme: string;
   langLabel: string;
   freeBgFooter: string;
 
@@ -191,6 +192,7 @@ const TR: AppUiStrings = {
   newChat: 'AI Dua Asistanı',
   shareApp: 'Programı Paylaş',
   themesBtn: '12 Tema & Yazı Tipi',
+  nextTheme: 'Sonraki tema',
   langLabel: 'Dil / Language',
   freeBgFooter: 'Ücretsiz • Arka Plan Aktif',
 
@@ -254,7 +256,7 @@ const TR: AppUiStrings = {
   sahurCountdown: 'Sahura (İmsak Vaktine) Kalan Süre',
   fastingDuration: 'Günlük Oruç Süresi',
   tabToday: 'Bugünün Vakitleri & Ayarlar',
-  tabAdhans: '8 Ezan & Vakte Özel Müezzin',
+  tabAdhans: '6 Ezan & Vakte Özel Müezzin',
   tabMosques: 'Yakındaki Camiler',
   tabImsakiye: '30 Günlük İmsakiye',
   tabQibla: 'Kıble Pusulası',
@@ -350,6 +352,7 @@ const EN: AppUiStrings = {
   newChat: 'AI Prayer Assistant',
   shareApp: 'Share App',
   themesBtn: '12 Themes & Fonts',
+  nextTheme: 'Next theme',
   langLabel: 'Language',
   freeBgFooter: '100% Free • Background Active',
 
@@ -413,7 +416,7 @@ const EN: AppUiStrings = {
   sahurCountdown: 'Time Remaining Until Suhoor (Fajr)',
   fastingDuration: 'Daily Fasting Duration',
   tabToday: 'Today’s Times & Settings',
-  tabAdhans: '8 Adhans & Per-Prayer Voice',
+  tabAdhans: '6 Adhans & Per-Prayer Voice',
   tabMosques: 'Nearby Mosques',
   tabImsakiye: '30-Day Schedule',
   tabQibla: 'Qibla Compass',
@@ -509,6 +512,7 @@ const AR: AppUiStrings = {
   newChat: 'مساعد الدعاء الذكي',
   shareApp: 'مشاركة التطبيق',
   themesBtn: '١٢ ثيم وخطوط',
+  nextTheme: 'السمة التالية',
   langLabel: 'اللغة',
   freeBgFooter: 'مجاني ١٠٠٪ • يعمل بالخلفية',
 
@@ -572,7 +576,7 @@ const AR: AppUiStrings = {
   sahurCountdown: 'المتبقي على السحور (الفجر)',
   fastingDuration: 'مدة الصيام اليوم',
   tabToday: 'مواقيت اليوم والإعدادات',
-  tabAdhans: '٨ أصوات أذان وتخصيص لكل صلاة',
+  tabAdhans: '٦ أصوات أذان وتخصيص لكل صلاة',
   tabMosques: 'المساجد القريبة',
   tabImsakiye: 'إمساكية ٣٠ يوماً',
   tabQibla: 'بوصلة القبلة',
@@ -731,7 +735,7 @@ const KU: AppUiStrings = {
   sahurCountdown: 'Dema Mayî heta Paşîvê (Îmsak)',
   fastingDuration: 'Dirêjahiya Rojiyê',
   tabToday: 'Demên Îro & Mîheng',
-  tabAdhans: '8 Dengên Bangê',
+  tabAdhans: '6 Dengên Bangê',
   tabMosques: 'Mizgeftên Nêzîk',
   tabImsakiye: 'Îmsakiyeya 30 Rojî',
   tabQibla: 'Qîblenûma',
@@ -794,6 +798,7 @@ const DE: AppUiStrings = {
   newChat: 'AI-Gebetsassistent',
   shareApp: 'App teilen',
   themesBtn: '12 Themen & Schrift',
+  nextTheme: 'Nächstes Farbschema',
   langLabel: 'Sprache',
   freeBgFooter: '100% Kostenlos • Hintergrund aktiv',
 
@@ -856,7 +861,7 @@ const DE: AppUiStrings = {
   sahurCountdown: 'Zeit bis zum Sahur (Fadschr)',
   fastingDuration: 'Tägliche Fastendauer',
   tabToday: 'Heutige Zeiten & Optionen',
-  tabAdhans: '8 Adhans & Gebets-Muezzin',
+  tabAdhans: '6 Adhans & Gebets-Muezzin',
   tabMosques: 'Moscheen in der Nähe',
   tabImsakiye: '30-Tage-Plan',
   tabQibla: 'Qibla-Kompass',
@@ -953,6 +958,7 @@ const FR: AppUiStrings = {
   newChat: 'Assistant Dua IA',
   shareApp: 'Partager',
   themesBtn: '12 Thèmes & Polices',
+  nextTheme: 'Thème suivant',
   langLabel: 'Langue',
   freeBgFooter: '100% Gratuit • Arrière-plan actif',
 
@@ -984,7 +990,7 @@ const FR: AppUiStrings = {
   listenAdhan: 'Écouter l’Adhan',
   stopAdhan: 'Arrêter',
   tabToday: 'Horaires & Réglages',
-  tabAdhans: '8 Adhans & Muezzin par Prière',
+  tabAdhans: '6 Adhans & Muezzin par Prière',
   tabMosques: 'Mosquées à Proximité',
   tabImsakiye: 'Calendrier 30 Jours',
   tabQibla: 'Boussole Qibla',
@@ -1024,6 +1030,7 @@ const ES: AppUiStrings = {
   newChat: 'Asistente Dua IA',
   shareApp: 'Compartir',
   themesBtn: '12 Temas y Fuentes',
+  nextTheme: 'Tema siguiente',
   langLabel: 'Idioma',
   freeBgFooter: '100% Gratis • Segundo plano activo',
 
@@ -1118,6 +1125,7 @@ const RU: AppUiStrings = {
   newChat: 'AI-помощник Дуа',
   shareApp: 'Поделиться',
   themesBtn: '12 Тем и Шрифты',
+  nextTheme: 'Следующая тема',
   langLabel: 'Язык',
   freeBgFooter: '100% Бесплатно • Фон активен',
 
@@ -1165,6 +1173,7 @@ const UR: AppUiStrings = {
   newChat: 'AI دعا اسسٹنٹ',
   shareApp: 'ایپ شیئر کریں',
   themesBtn: '۱۲ تھیمز اور فونٹس',
+  nextTheme: 'اگلی تھیم',
   langLabel: 'زبان',
   freeBgFooter: '۱۰۰٪ مفت • پس منظر فعال',
 

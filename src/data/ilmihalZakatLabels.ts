@@ -1,0 +1,93 @@
+export const zakatLabels: Record<string, Record<string, string>> = {
+  "en": {
+    "Kolay Zekât Hesaplayıcı (%2,5 — Kırkta Bir)": "Zakat calculator (2.5%, one fortieth)",
+    "Nakit, altın ve ticari varlıklarınızdan borçlarınızı düşerek 80,18 gr altın nisabına göre zekât hesabınızı anında görün.": "Deduct debts from cash, gold and trading assets to calculate zakat against the threshold of 80.18 g of gold.",
+    "Nakit / Banka / Döviz Toplamı": "Cash, bank balances and foreign currency",
+    "Altın Miktarı (Gram)": "Gold weight (grams)",
+    "Güncel 1 Gram Altın Fiyatı": "Current price per gram of gold",
+    "Ticaret Malı / Alacaklar": "Trade goods and receivables",
+    "Ödenecek Borçlar (Düşülür)": "Debts payable (deducted)",
+    "Net Zekâta Tabi Varlık": "Net zakatable assets",
+    "Nisap Eşiği (80,18 gr Altın)": "Nisab threshold (80.18 g of gold)",
+    "Verilecek Zekât (%2,5)": "Zakat due (2.5%)",
+    "Nisap Altında (0)": "Below nisab (0)"
+  },
+  "ar": {
+    "Kolay Zekât Hesaplayıcı (%2,5 — Kırkta Bir)": "حاسبة الزكاة (٢٫٥٪، ربع العشر)",
+    "Nakit, altın ve ticari varlıklarınızdan borçlarınızı düşerek 80,18 gr altın nisabına göre zekât hesabınızı anında görün.": "احسب زكاتك بطرح الديون من النقود والذهب وعروض التجارة ومقارنة الباقي بنصاب ٨٠٫١٨ غرامًا من الذهب.",
+    "Nakit / Banka / Döviz Toplamı": "إجمالي النقد والأرصدة المصرفية والعملات الأجنبية",
+    "Altın Miktarı (Gram)": "وزن الذهب (غرام)",
+    "Güncel 1 Gram Altın Fiyatı": "السعر الحالي لغرام الذهب",
+    "Ticaret Malı / Alacaklar": "عروض التجارة والديون المستحقة لك",
+    "Ödenecek Borçlar (Düşülür)": "الديون المطلوب سدادها (تُخصم)",
+    "Net Zekâta Tabi Varlık": "صافي المال الزكوي",
+    "Nisap Eşiği (80,18 gr Altın)": "النصاب (٨٠٫١٨ غرامًا من الذهب)",
+    "Verilecek Zekât (%2,5)": "الزكاة الواجبة (٢٫٥٪)",
+    "Nisap Altında (0)": "دون النصاب (٠)"
+  },
+  "de": {
+    "Kolay Zekât Hesaplayıcı (%2,5 — Kırkta Bir)": "Zakatrechner (2,5 %, ein Vierzigstel)",
+    "Nakit, altın ve ticari varlıklarınızdan borçlarınızı düşerek 80,18 gr altın nisabına göre zekât hesabınızı anında görün.": "Schulden von Bargeld, Gold und Handelsvermögen abziehen und die Zakat anhand des Nisab von 80,18 g Gold berechnen.",
+    "Nakit / Banka / Döviz Toplamı": "Bargeld, Bankguthaben und Devisen",
+    "Altın Miktarı (Gram)": "Goldgewicht (Gramm)",
+    "Güncel 1 Gram Altın Fiyatı": "Aktueller Preis je Gramm Gold",
+    "Ticaret Malı / Alacaklar": "Handelswaren und Forderungen",
+    "Ödenecek Borçlar (Düşülür)": "Zu zahlende Schulden (Abzug)",
+    "Net Zekâta Tabi Varlık": "Nettovermögen für die Zakat",
+    "Nisap Eşiği (80,18 gr Altın)": "Nisab (80,18 g Gold)",
+    "Verilecek Zekât (%2,5)": "Zu zahlende Zakat (2,5 %)",
+    "Nisap Altında (0)": "Unter dem Nisab (0)"
+  },
+  "fr": {
+    "Kolay Zekât Hesaplayıcı (%2,5 — Kırkta Bir)": "Calculateur de zakat (2,5 %, un quarantième)",
+    "Nakit, altın ve ticari varlıklarınızdan borçlarınızı düşerek 80,18 gr altın nisabına göre zekât hesabınızı anında görün.": "Déduisez les dettes des espèces, de l’or et des biens commerciaux pour calculer la zakat selon le seuil de 80,18 g d’or.",
+    "Nakit / Banka / Döviz Toplamı": "Total des espèces, dépôts bancaires et devises",
+    "Altın Miktarı (Gram)": "Poids d’or (grammes)",
+    "Güncel 1 Gram Altın Fiyatı": "Prix actuel du gramme d’or",
+    "Ticaret Malı / Alacaklar": "Marchandises et créances",
+    "Ödenecek Borçlar (Düşülür)": "Dettes à payer (à déduire)",
+    "Net Zekâta Tabi Varlık": "Biens nets soumis à la zakat",
+    "Nisap Eşiği (80,18 gr Altın)": "Seuil du nisab (80,18 g d’or)",
+    "Verilecek Zekât (%2,5)": "Zakat à verser (2,5 %)",
+    "Nisap Altında (0)": "Sous le nisab (0)"
+  },
+  "es": {
+    "Kolay Zekât Hesaplayıcı (%2,5 — Kırkta Bir)": "Calculadora de zakat (2,5 %, una cuadragésima parte)",
+    "Nakit, altın ve ticari varlıklarınızdan borçlarınızı düşerek 80,18 gr altın nisabına göre zekât hesabınızı anında görün.": "Resta las deudas del efectivo, el oro y los bienes comerciales para calcular el zakat según el umbral de 80,18 g de oro.",
+    "Nakit / Banka / Döviz Toplamı": "Total de efectivo, saldos bancarios y divisas",
+    "Altın Miktarı (Gram)": "Peso del oro (gramos)",
+    "Güncel 1 Gram Altın Fiyatı": "Precio actual del gramo de oro",
+    "Ticaret Malı / Alacaklar": "Mercancías y cuentas por cobrar",
+    "Ödenecek Borçlar (Düşülür)": "Deudas pendientes (se deducen)",
+    "Net Zekâta Tabi Varlık": "Bienes netos sujetos al zakat",
+    "Nisap Eşiği (80,18 gr Altın)": "Umbral del nisab (80,18 g de oro)",
+    "Verilecek Zekât (%2,5)": "Zakat a pagar (2,5 %)",
+    "Nisap Altında (0)": "Por debajo del nisab (0)"
+  },
+  "ru": {
+    "Kolay Zekât Hesaplayıcı (%2,5 — Kırkta Bir)": "Расчёт закята (2,5 %, одна сороковая)",
+    "Nakit, altın ve ticari varlıklarınızdan borçlarınızı düşerek 80,18 gr altın nisabına göre zekât hesabınızı anında görün.": "Вычтите долги из денежных средств, золота и торговых активов и рассчитайте закят по нисабу в 80,18 г золота.",
+    "Nakit / Banka / Döviz Toplamı": "Наличные, банковские вклады и валюта",
+    "Altın Miktarı (Gram)": "Вес золота (граммы)",
+    "Güncel 1 Gram Altın Fiyatı": "Текущая цена грамма золота",
+    "Ticaret Malı / Alacaklar": "Товары и долги к получению",
+    "Ödenecek Borçlar (Düşülür)": "Долги к уплате (вычитаются)",
+    "Net Zekâta Tabi Varlık": "Чистое имущество для закята",
+    "Nisap Eşiği (80,18 gr Altın)": "Нисаб (80,18 г золота)",
+    "Verilecek Zekât (%2,5)": "Закят к уплате (2,5 %)",
+    "Nisap Altında (0)": "Ниже нисаба (0)"
+  },
+  "ur": {
+    "Kolay Zekât Hesaplayıcı (%2,5 — Kırkta Bir)": "زکوٰۃ کا حساب (ڈھائی فی صد یعنی چالیسواں حصہ)",
+    "Nakit, altın ve ticari varlıklarınızdan borçlarınızı düşerek 80,18 gr altın nisabına göre zekât hesabınızı anında görün.": "نقد رقم، سونے اور تجارتی اثاثوں سے قرض نکال کر ۸۰٫۱۸ گرام سونے کے نصاب کے مطابق زکوٰۃ معلوم کریں۔",
+    "Nakit / Banka / Döviz Toplamı": "نقدی، بینک بیلنس اور غیر ملکی کرنسی کا مجموعہ",
+    "Altın Miktarı (Gram)": "سونے کا وزن (گرام)",
+    "Güncel 1 Gram Altın Fiyatı": "ایک گرام سونے کی موجودہ قیمت",
+    "Ticaret Malı / Alacaklar": "سامانِ تجارت اور قابلِ وصول رقم",
+    "Ödenecek Borçlar (Düşülür)": "واجب الادا قرض (منہا ہوگا)",
+    "Net Zekâta Tabi Varlık": "خالص قابلِ زکوٰۃ مال",
+    "Nisap Eşiği (80,18 gr Altın)": "حدِ نصاب (۸۰٫۱۸ گرام سونا)",
+    "Verilecek Zekât (%2,5)": "واجب الادا زکوٰۃ (ڈھائی فی صد)",
+    "Nisap Altında (0)": "نصاب سے کم (۰)"
+  }
+};

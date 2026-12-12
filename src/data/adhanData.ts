@@ -1,4 +1,4 @@
-// Dünya Geneli Ezan Programı — 8 Gerçek Ezan Kaydı (Hafız Muhsin Kara 2 Makam Dahil), Tüm Mezhepler, Tüm Hesaplama Metotları ve Şehir Rehberi
+// Dünya Geneli Ezan Programı — 6 Gerçek Ezan Kaydı (Hafız Muhsin Kara 2 Makam Dahil), Tüm Mezhepler, Tüm Hesaplama Metotları ve Şehir Rehberi
 
 export type CalcMethodId =
   | 'Turkey'
@@ -21,8 +21,8 @@ export type HighLatRuleId = 'Auto' | 'MiddleOfTheNight' | 'SeventhOfTheNight' | 
 
 export interface AdhanTrack {
   id: string;
-  country: 'Türkiye' | 'Suudi Arabistan' | 'Mısır';
-  countryCode: 'TR' | 'SA' | 'EG';
+  country: 'Türkiye' | 'Mısır';
+  countryCode: 'TR' | 'EG';
   muezzin: string;
   style: string;
   location: string;
@@ -42,7 +42,7 @@ export interface CityLocation {
 
 const ADHAN_BASE = ((import.meta as any)?.env?.BASE_URL || '/').replace(/\/+$/, '');
 
-// 3 Ülkeden (Türkiye, Suudi Arabistan, Mısır) toplam 8 gerçek ezan kaydı (Hafız Muhsin Kara'nın 2 farklı makamı dahil)
+// 2 ülkeden (Türkiye ve Mısır) toplam 6 gerçek ezan kaydı (Hafız Muhsin Kara'nın 2 farklı makamı dahil)
 export const ADHAN_TRACKS: AdhanTrack[] = [
   {
     id: 'tr-muhsin-kara',
@@ -81,24 +81,6 @@ export const ADHAN_TRACKS: AdhanTrack[] = [
     url: `${ADHAN_BASE}/audio/adhan/tr-2-ozcan-gunesdogdu.mp3`,
   },
   {
-    id: 'sa-1',
-    country: 'Suudi Arabistan',
-    countryCode: 'SA',
-    muezzin: 'Şeyh İsam Ali Han',
-    style: 'Mescid-i Harâm Ezanı',
-    location: 'Mekke-i Mükerreme, Suudi Arabistan',
-    url: `${ADHAN_BASE}/audio/adhan/sa-1-mekke-esam.mp3`,
-  },
-  {
-    id: 'sa-2',
-    country: 'Suudi Arabistan',
-    countryCode: 'SA',
-    muezzin: 'Şeyh Abdülmecid es-Süreyhî',
-    style: 'Mescid-i Nebevî Ezanı',
-    location: 'Medine-i Münevvere, Suudi Arabistan',
-    url: `${ADHAN_BASE}/audio/adhan/sa-2-medine-sureyhi.mp3`,
-  },
-  {
     id: 'eg-1',
     country: 'Mısır',
     countryCode: 'EG',
@@ -117,6 +99,18 @@ export const ADHAN_TRACKS: AdhanTrack[] = [
     url: `${ADHAN_BASE}/audio/adhan/eg-2-kahire.mp3`,
   },
 ];
+
+export function activeAdhanId(value: unknown): string {
+  return ADHAN_TRACKS.find(t => t.id === value)?.id ?? ADHAN_TRACKS[0].id;
+}
+
+export function availablePrayerTracks(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([key, id]) =>
+    ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].includes(key) && ADHAN_TRACKS.some(t => t.id === id)
+  ));
+}
+
 
 export const CALC_METHODS: { id: CalcMethodId; name: string; region: string; note?: string }[] = [
   { id: 'Turkey', name: 'Diyanet İşleri Başkanlığı', region: 'Türkiye ve Balkanlar (Resmî)', note: '18° İmsak / 17° Yatsı • Diyanet resmî temkinleri' },

@@ -1,3 +1,7 @@
+import { libraryLabel } from './data/duaLibraryLabels';
+import { getShareLabels } from './data/shareMessages';
+import { LanguageContext } from './data/languageContext';
+import { Capacitor } from '@capacitor/core';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -62,7 +66,7 @@ import {
   playGentleWorkChime,
   saveEzanSharedSettings,
 } from './utils/ezanSettings';
-import { languages, LanguageCode, t } from './data/translations';
+import { languages, LanguageCode, readAppLanguage, t } from './data/translations';
 import { getUi, RTL_LANGUAGES } from './data/uiI18n';
 import { getMissionNote } from './data/missionNote';
 import { esmaulHusnaData } from './data/esmaData';
@@ -72,7 +76,7 @@ import { hadithDuasCatalog } from './data/hadithDuasData';
 import { hisnDuasCatalog } from './data/hisnData';
 import { allProphetDuasCatalog } from './data/allProphetDuasData';
 import { greatImamsDuasCatalog } from './data/greatImamsDuasData';
-import { kutubSitteDuasCatalog } from './data/kutubSitteDuasData';
+import { kutubSitteDuasCatalog, kutubSource } from './data/kutubSitteDuasData';
 import { virtuousSurahs, esmaRecipes } from './data/surahData';
 import {
   APP_ETHICS_PRINCIPLES,
@@ -83,6 +87,7 @@ import {
   buildUnifiedDeduplicatedCatalog,
   composeOfflineCustomDuaCard,
   getAppShareText,
+  copyTextSafe,
   normalizeTurkish,
   openWhatsAppShare,
   shareAppNative,
@@ -93,7 +98,7 @@ import {
 import { isNativePrayerAlarm, startNativePrayerSync, requestPrayerNotificationPermission } from './utils/nativePrayerAlarm';
 import { EzanProgramPanel } from './components/EzanProgramPanel';
 import { KaabaLivePanel } from './components/KaabaLivePanel';
-import { ADHAN_TRACKS, detectInitialCityFromTimezone } from './data/adhanData';
+import { ADHAN_TRACKS, availablePrayerTracks, detectInitialCityFromTimezone } from './data/adhanData';
 import {
   APP_THEMES,
   AppThemeId,
@@ -193,14 +198,9 @@ const TASBIH_PRESETS = [
 ];
 
 export default function App() {
-  const [lang, setLang] = useState<LanguageCode>(() => {
-    try {
-      const saved = localStorage.getItem('nur_app_lang') as LanguageCode | null;
-      if (saved && languages.some((l) => l.code === saved)) return saved;
-    } catch {}
-    return 'tr';
-  });
+  const [lang, setLang] = useState<LanguageCode>(readAppLanguage);
   const ui = getUi(lang);
+  const shareLabels = getShareLabels(lang);
 
   useEffect(() => {
     try {
@@ -217,6 +217,12 @@ export default function App() {
     typeof window !== 'undefined' ? window.innerWidth >= 900 : true
   );
   const [themeId, setThemeId] = useState<AppThemeId>('serene');
+  function cycleTheme() {
+    setThemeId(current => {
+      const index = APP_THEMES.findIndex(theme => theme.id === current);
+      return APP_THEMES[(index + 1) % APP_THEMES.length].id;
+    });
+  }
   const [uiFont, setUiFont] = useState<UiFontId>('jakarta');
   const [arabicFont, setArabicFont] = useState<ArabicFontId>('amiri');
   const [normalFontScale, setFontScale] = useState<FontScale>('md');
@@ -444,7 +450,8 @@ export default function App() {
               new Notification(title, { body });
             }
             if (sharedCfg.soundMode === 'adhan') {
-              const trackId = localStorage.getItem('nur_ezan_track') || 'tr-muhsin-kara';
+              const perPrayer = availablePrayerTracks(JSON.parse(localStorage.getItem('nur_ezan_per_prayer_tracks') || '{}'));
+              const trackId = perPrayer[item.key] || localStorage.getItem('nur_ezan_track') || ADHAN_TRACKS[0].id;
               const track = ADHAN_TRACKS.find((tr) => tr.id === trackId) || ADHAN_TRACKS[0];
               new Audio(track.url).play().catch(() => {});
             } else if (sharedCfg.soundMode === 'chime') {
@@ -547,18 +554,19 @@ export default function App() {
     setFontScale(FONT_SCALES[nextIdx]);
   };
 
+  const searchCatalog = useMemo(() => Object.values(rawById), [rawById]);
   const searchResults = useMemo(
-    () => smartSearchUnifiedDuas(allUnifiedDuas, searchQuery, searchSourceFilter),
-    [allUnifiedDuas, searchQuery, searchSourceFilter]
+    () => smartSearchUnifiedDuas(searchCatalog, searchQuery, searchSourceFilter),
+    [searchCatalog, searchQuery, searchSourceFilter]
   );
 
   const searchTopicCounts = useMemo(() => {
     const map: Record<string, number> = {};
     for (const tag of ['sıkıntı', 'şifa', 'borç', 'rızık', 'sabah', 'nazar', 'aile', 'tövbe', 'sınav', 'yolculuk']) {
-      map[tag] = smartSearchUnifiedDuas(allUnifiedDuas, tag, 'all').length;
+      map[tag] = smartSearchUnifiedDuas(searchCatalog, tag, 'all').length;
     }
     return map;
-  }, [allUnifiedDuas]);
+  }, [searchCatalog]);
 
   const favoriteDuas = useMemo(() => {
     const seen = new Set<string>();
@@ -801,6 +809,27 @@ export default function App() {
     }
   };
 
+  const homeLabels = {tr:'Ana menüye dön',en:'Back to main menu',ar:'العودة إلى القائمة الرئيسية',ku:'Vegere menuya sereke',de:'Zum Hauptmenü',fr:'Menu principal',es:'Volver al menú principal',id:'Kembali ke menu utama',ru:'В главное меню',ur:'مرکزی مینو پر واپس جائیں',ms:'Kembali ke menu utama'};
+  const homeAction = useRef(goHomeAndCloseAll);
+  homeAction.current = goHomeAndCloseAll;
+  useEffect(() => {
+    const back = (event: Event) => {
+      const nested = document.querySelector('.nur-ezan-panel:not([data-view="today"])');
+      if (activeTab === 'ezan' && !nested && !(sidebarOpen && window.innerWidth < 900) && !showSettingsModal && !showHelpModal && !showLangMenu && !showShareAppModal) return;
+      event.preventDefault();
+      homeAction.current();
+    };
+    window.addEventListener('nur-device-back', back);
+    return () => window.removeEventListener('nur-device-back', back);
+  }, [activeTab, sidebarOpen, showSettingsModal, showHelpModal, showLangMenu, showShareAppModal]);
+
+  useEffect(() => {
+    if (activeTab !== 'ezan' && !history.state?.nurSection) history.pushState({nurSection:true}, '');
+    const returnHome = () => homeAction.current();
+    window.addEventListener('popstate', returnHome);
+    return () => window.removeEventListener('popstate', returnHome);
+  }, [activeTab]);
+
   const handleNavClick = (id: string) => {
     if (id === 'dualar') {
       if (!isDuaHubActive) setActiveTab('categories20');
@@ -841,8 +870,9 @@ export default function App() {
   };
 
   return (
-    <div
+    <LanguageContext.Provider value={lang}><div
       data-theme-id={activeThemeDef.id}
+      data-platform={Capacitor.getPlatform()}
       data-theme-mode={activeThemeDef.isDark ? "dark" : "light"}
       className={`app-themed-root ${activeTab === "ezan" ? "nur-ezan-root" : ""} ${simpleMode?'nur-simple-mode':''} t-app h-screen w-screen overflow-hidden flex transition-colors ${
         isRtl ? 'rtl' : 'ltr'
@@ -986,7 +1016,7 @@ export default function App() {
               }`}
             >
               <Share2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{ui.shareApp}</span>
+              <span className="truncate">{shareLabels.dialog}</span>
             </button>
             <button
               type="button"
@@ -1093,20 +1123,20 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowShareAppModal(true)}
-              title={ui.shareApp}
+              title={shareLabels.dialog}
               className="simple-hide nur-header-share inline-flex items-center space-x-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all cursor-pointer whitespace-nowrap"
             >
               <Share2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden 2xl:inline">{ui.shareApp}</span>
+              <span className="hidden 2xl:inline">{shareLabels.dialog}</span>
             </button>
             <button
               type="button"
-              onClick={() => setShowSettingsModal(true)}
-              title={ui.themesBtn}
-              className="simple-hide nur-header-palette t-accent-btn inline-flex items-center space-x-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap"
+              onClick={cycleTheme}
+              title={ui.nextTheme}
+              aria-label={ui.nextTheme}
+              className="nur-header-palette t-accent-btn inline-grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-colors cursor-pointer"
             >
-              <Palette className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden xl:inline">{ui.themesBtn}</span>
+              <Palette aria-hidden="true" className="h-5 w-5" />
             </button>
 
             <div
@@ -1162,6 +1192,11 @@ export default function App() {
           {visibleNavGroups[0].items.slice(0,3).map(item=>{const Icon=item.icon;return <button key={item.id} onClick={()=>handleNavClick(item.id)} className={`flex-1 min-w-0 rounded-xl px-2 py-3 flex flex-col items-center gap-1 font-bold ${activeTab===item.id?'t-accent-btn':'t-subtle'}`}><Icon className="w-5 h-5"/><span>{item.label}</span></button>;})}
           <button onClick={toggleSimpleMode} className="rounded-xl border px-2 py-3 text-xs font-bold">{lang==='tr'?'Tüm menü':'Full menu'}</button>
         </div>}
+        {activeTab !== 'ezan' && <nav className="nur-section-back t-header border-b px-3 py-1 shrink-0">
+          <button type="button" onClick={goHomeAndCloseAll} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-bold">
+            <Home size={17}/>{homeLabels[lang]}
+          </button>
+        </nav>}
         {/* Dynamic Content Area */}
         <div
           ref={contentScrollRef}
@@ -1284,7 +1319,7 @@ export default function App() {
 
           {/* NEW TAB: 20 DUA KATEGORİSİ */}
           {activeTab === 'categories20' && (
-            <Categories20Panel
+            <Categories20Panel lang={lang}
               allDuas={allUnifiedDuas}
               rawById={rawById}
               favorites={favorites}
@@ -1341,12 +1376,12 @@ export default function App() {
               {/* Hızlı Kısayol Kartları */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
                 {[
-                  { tab: 'ezan' as ActiveTab, title: 'Ezan Vakitleri', sub: '6 Ezan & Kıble', icon: Clock },
-                  { tab: 'kaaba' as ActiveTab, title: 'Canlı Kâbe', sub: '24/7 Kur’an TV', icon: Tv },
-                  { tab: 'daily' as ActiveTab, title: 'Sabah & Akşam', sub: '365 Gün Program', icon: Sun },
-                  { tab: 'personal' as ActiveTab, title: 'Kişisel Duam', sub: 'Süre & Niyet Seç', icon: Compass },
-                  { tab: 'guided' as ActiveTab, title: 'Rehberli Dua', sub: '9 Adımda Dua', icon: ListChecks },
-                  { tab: 'categories20' as ActiveTab, title: '20 Kategori', sub: `${allUnifiedDuas.length} Dua`, icon: Grid },
+                  { tab: 'ezan' as ActiveTab, title: lang === 'tr' ? 'Ezan Vakitleri' : ui.navEzan, sub: '6 Ezan & Kıble', icon: Clock },
+                  { tab: 'kaaba' as ActiveTab, title: lang === 'tr' ? 'Canlı Kâbe' : ui.navKaaba, sub: '24/7 Kur’an TV', icon: Tv },
+                  { tab: 'daily' as ActiveTab, title: lang === 'tr' ? 'Sabah & Akşam' : ui.navDaily, sub: '365 Gün Program', icon: Sun },
+                  { tab: 'personal' as ActiveTab, title: lang === 'tr' ? 'Kişisel Duam' : ui.navPersonal, sub: 'Süre & Niyet Seç', icon: Compass },
+                  { tab: 'guided' as ActiveTab, title: lang === 'tr' ? 'Rehberli Dua' : ui.navGuided, sub: '9 Adımda Dua', icon: ListChecks },
+                  { tab: 'categories20' as ActiveTab, title: lang === 'tr' ? '20 Kategori' : ui.navCategories20, sub: `${allUnifiedDuas.length} Dua`, icon: Grid },
                 ].map((card) => {
                   const Icon = card.icon;
                   return (
@@ -1533,14 +1568,14 @@ export default function App() {
                                     arabicText: msg.duaCard.arabicText,
                                     transliteration: msg.duaCard.transliteration,
                                     translation:
-                                      msg.duaCard.originalTurkishPrayer || msg.duaCard.translation,
+                                      (lang === 'tr' && msg.duaCard.originalTurkishPrayer) || msg.duaCard.translation,
                                     source: msg.duaCard.verifiedSource,
                                   })
                                 }
                                 className="text-xs font-semibold text-emerald-500 flex items-center space-x-1 cursor-pointer"
                               >
                                 <Share2 className="w-3.5 h-3.5" />
-                                <span>{lang === 'tr' ? 'Paylaş' : 'Share'}</span>
+                                <span>{shareLabels.share}</span>
                               </button>
                               <button
                                 type="button"
@@ -1840,17 +1875,17 @@ export default function App() {
                         type="button"
                         onClick={() =>
                           openWhatsAppShare({
-                            title: `Esmaül Hüsna #${esma.number}: ${esma.name}`,
+                            title: `${shareLabels.names} #${esma.number}: ${esma.name}`,
                             arabicText: esma.arabic,
                             translation: esma.meaning[lang] || esma.meaning['tr'] || esma.meaning['en'],
-                            source: `Tavsiye edilen zikir adedi: ${esma.dhikrCount}`,
+                            source: `${shareLabels.count}: ${esma.dhikrCount}`,
                           })
                         }
-                        title="WhatsApp ile Paylaş"
+                        title={shareLabels.whatsapp}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 cursor-pointer"
                       >
                         <Share2 className="w-3.5 h-3.5" />
-                        <span>Paylaş</span>
+                        <span>{shareLabels.share}</span>
                       </button>
                     </div>
                   </div>
@@ -1865,24 +1900,24 @@ export default function App() {
               <div className="border-b border-current/10 pb-4 flex flex-wrap gap-3 items-center justify-between">
                 <div>
                   <h2 className={`text-2xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-                    Dua Kütüphanesi
+                    {libraryLabel(lang, 'Dua Kütüphanesi')}
                   </h2>
                   <p className="text-xs opacity-75">
-                    Surelerde Geçen Kur’an Duaları, Peygamber Duaları, Sahih Hadisler, Kütüb-ü Sitte, Büyük İmamlar &amp; Mezhep İmamları, Hısnü’l-Müslim ve el-Ezkâr — tamamı benzersiz ve tekrarsız.
+                    {libraryLabel(lang, 'Kur’an, hadis, âlimler ve günlük dualar. Her kartın kaynak ve açıklama bölümünü inceleyebilirsiniz.')}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {(
                     [
-                      { id: 'quran', label: `Sure Duaları (${quranDuasCatalog.length})` },
-                      { id: 'prophets', label: `Peygamber Duaları (${allProphetDuasCatalog.length})` },
-                      { id: 'hadith', label: `Hadisler (${hadithDuasCatalog.length})` },
-                      { id: 'kutub', label: `Kütüb-ü Sitte (${kutubSitteDuasCatalog.length})` },
-                      { id: 'imams', label: `Büyük İmamlar & Sahabe (${greatImamsDuasCatalog.length})` },
-                      { id: 'hisn', label: `Hısnü'l-Müslim (${hisnDuasCatalog.length})` },
-                      { id: 'ezkar', label: `el-Ezkâr & Yeni (${VERIFIED_NEW_DUAS.length})` },
-                      { id: 'surahs', label: `Faziletli Sureler (${virtuousSurahs.length})` },
-                      { id: 'recipes', label: `Esma Reçeteleri (${esmaRecipes.length})` },
+                      { id: 'quran', label: `${libraryLabel(lang, "Sure Duaları")} (${quranDuasCatalog.length})` },
+                      { id: 'prophets', label: `${libraryLabel(lang, "Peygamber Duaları")} (${allProphetDuasCatalog.length})` },
+                      { id: 'hadith', label: `${libraryLabel(lang, "Hadisler")} (${hadithDuasCatalog.length})` },
+                      { id: 'kutub', label: `${libraryLabel(lang, "Kütüb-ü Sitte")} (${kutubSitteDuasCatalog.length})` },
+                      { id: 'imams', label: `${libraryLabel(lang, "Büyük İmamlar & Sahabe")} (${greatImamsDuasCatalog.length})` },
+                      { id: 'hisn', label: `${libraryLabel(lang, "Hısnü'l-Müslim")} (${hisnDuasCatalog.length})` },
+                      { id: 'ezkar', label: `${libraryLabel(lang, "el-Ezkâr & Yeni")} (${VERIFIED_NEW_DUAS.length})` },
+                      { id: 'surahs', label: `${libraryLabel(lang, "Faziletli Sureler")} (${virtuousSurahs.length})` },
+                      { id: 'recipes', label: `${libraryLabel(lang, "Esma Reçeteleri")} (${esmaRecipes.length})` },
                     ] as const
                   ).map((tab) => (
                     <button
@@ -1985,7 +2020,7 @@ export default function App() {
                       arabicText={item.arabicText}
                       transliteration={item.transliteration}
                       translation={item.translation[lang] || item.translation['tr'] || item.translation['en']}
-                      source={`${item.sourceBook} • ${item.reference}`}
+                      source={kutubSource(item, lang)}
                       sourceKind="hadith"
                       note={item.virtueOrContext[lang] || item.virtueOrContext['tr']}
                       isFavorite={favorites.includes(item.id)}
@@ -2419,7 +2454,7 @@ export default function App() {
       {/* MODAL 0: 11 DİL SEÇİM MENÜSÜ (ÜST KATMAN — MOBİL MENÜ ÜZERİNDE HER ZAMAN GÖRÜNÜR) */}
       {showLangMenu && (
         <div
-          className="fixed inset-0 bg-black/45 z-[130] flex items-start justify-end rtl:justify-start p-4 pt-[max(4rem,calc(env(safe-area-inset-top,0px)+3.25rem))] pb-[max(1rem,env(safe-area-inset-bottom,0px))]"
+          className="fixed inset-0 bg-black/45 z-[130] flex items-start justify-end rtl:justify-start p-4 pt-[max(4rem,calc(var(--nur-inset-top)+3.25rem))] pb-[max(1rem,var(--nur-inset-bottom))]"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowLangMenu(false);
           }}
@@ -2427,13 +2462,13 @@ export default function App() {
           <div className="t-card w-64 max-w-[90vw] rounded-2xl border shadow-2xl p-2 max-h-[78vh] overflow-y-auto space-y-1">
             <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-current/10 mb-1">
               <span className="text-[11px] font-extrabold uppercase tracking-wider t-muted">
-                {ui.langLabel} (11)
+                {ui.langLabel} ({languages.length})
               </span>
               <button
                 type="button"
                 onClick={() => setShowLangMenu(false)}
                 className="p-1 rounded-lg hover:bg-current/10 cursor-pointer"
-                aria-label="Kapat"
+                aria-label={shareLabels.close}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -2469,22 +2504,24 @@ export default function App() {
       {/* MODAL 3: PROGRAMI PAYLAŞ */}
       {showShareAppModal && (
         <div
-          className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))]"
+          className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4 pt-[max(1rem,var(--nur-inset-top))] pb-[max(1rem,var(--nur-inset-bottom))]"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowShareAppModal(false);
           }}
         >
           <div
-            className={`max-w-md w-full rounded-3xl p-6 border space-y-5 ${
+            role="dialog" aria-label={shareLabels.dialog} dir={lang === 'ur' || lang === 'ar' ? 'rtl' : 'ltr'}
+            className={`max-w-md w-full max-h-full overflow-y-auto rounded-3xl p-6 border space-y-5 ${
               isSerene
                 ? 'bg-[#FCFBF7] border-[#DDD6C7] text-[#1A2E25]'
                 : 'bg-[#1e1f20] border-[#333538] text-[#e3e3e3]'
             }`}
           >
             <div className="flex items-center justify-between border-b border-current/10 pb-3">
-              <h3 className="text-lg font-extrabold">Nur-u Dua Programını Paylaş</h3>
+              <h3 className="text-lg font-extrabold">{shareLabels.dialog}</h3>
               <button
                 type="button"
+                aria-label={shareLabels.close}
                 onClick={() => setShowShareAppModal(false)}
                 className="p-1.5 rounded-xl hover:bg-current/10 cursor-pointer"
               >
@@ -2493,8 +2530,7 @@ export default function App() {
             </div>
 
             <p className="text-xs leading-relaxed opacity-85">
-              Ücretsiz ve reklamsız dua &amp; ezan rehberimizi ailenizle, dostlarınızla ve WhatsApp
-              gruplarınızla paylaşarak onların da faydalanmasına vesile olabilirsiniz.
+              {shareLabels.intro}
             </p>
 
             <div
@@ -2502,23 +2538,23 @@ export default function App() {
                 isSerene ? 'bg-[#F4F1E8] border-[#DFD8C8]' : 'bg-[#131314] border-[#333538]'
               }`}
             >
-              {getAppShareText()}
+              {getAppShareText(lang)}
             </div>
 
             <div className="flex flex-col gap-2.5">
               <button
                 type="button"
-                onClick={() => shareAppOnWhatsApp()}
+                onClick={() => shareAppOnWhatsApp(lang)}
                 className="w-full py-3 rounded-2xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <Share2 className="w-4 h-4" />
-                <span>WhatsApp ile Hemen Paylaş</span>
+                <span>{shareLabels.whatsapp}</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => {
-                  navigator.clipboard.writeText(getAppShareText());
+                onClick={async () => {
+                  if (!(await copyTextSafe(getAppShareText(lang)))) return;
                   setAppLinkCopied(true);
                   setTimeout(() => setAppLinkCopied(false), 2500);
                 }}
@@ -2529,21 +2565,21 @@ export default function App() {
                 }`}
               >
                 {appLinkCopied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                <span>{appLinkCopied ? 'Mesaj ve Bağlantı Kopyalandı!' : 'Mesajı ve Bağlantıyı Kopyala'}</span>
+                <span>{appLinkCopied ? shareLabels.copied : shareLabels.copy}</span>
               </button>
 
               <button
                 type="button"
                 onClick={async () => {
-                  const ok = await shareAppNative();
-                  if (!ok) {
+                  const result = await shareAppNative(lang);
+                  if (result === 'copied') {
                     setAppLinkCopied(true);
                     setTimeout(() => setAppLinkCopied(false), 2500);
                   }
                 }}
                 className="t-accent-btn w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer"
               >
-                Diğer Uygulamalarla Paylaş
+                {shareLabels.other}
               </button>
             </div>
           </div>
@@ -2553,7 +2589,7 @@ export default function App() {
       {/* MODAL 1: KAYNAKLARIMIZ & İLKELERİMİZ (PDF BÖLÜM 04, 09, 10, 16) */}
       {showHelpModal && (
         <div
-          className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))]"
+          className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4 pt-[max(1rem,var(--nur-inset-top))] pb-[max(1rem,var(--nur-inset-bottom))]"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowHelpModal(false);
           }}
@@ -2651,7 +2687,7 @@ export default function App() {
       {/* MODAL 2: AYARLAR — 12 ÜCRETSİZ TEMA, 6 TÜRKÇE YAZI TİPİ, 4 ARAPÇA HAT & SESLER */}
       {showSettingsModal && (
         <div
-          className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))]"
+          className="fixed inset-0 bg-black/60 z-[120] flex items-center justify-center p-4 pt-[max(1rem,var(--nur-inset-top))] pb-[max(1rem,var(--nur-inset-bottom))]"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowSettingsModal(false);
           }}
@@ -3077,7 +3113,7 @@ export default function App() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold block">Uygulama Dili</label>
+                <label className="text-xs font-bold block">{ui.langLabel}</label>
                 <select
                   value={lang}
                   onChange={(e) => setLang(e.target.value as LanguageCode)}
@@ -3202,7 +3238,7 @@ export default function App() {
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer transition-colors"
                   >
                     <Share2 className="w-3.5 h-3.5" />
-                    <span>{missionNote.shareBtn}</span>
+                    <span>{shareLabels.dialog}</span>
                   </button>
                   <button
                     type="button"
@@ -3269,6 +3305,6 @@ export default function App() {
           </div>
         </div>
       )}
-    </div>
+    </div></LanguageContext.Provider>
   );
 }

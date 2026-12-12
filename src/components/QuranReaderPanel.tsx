@@ -76,6 +76,7 @@ interface QuranReaderSettings {
   autoAdvanceAudio: boolean;
 }
 
+const READING_MARK_KEY = 'nur_quran_manual_read';
 const LAST_READ_KEY = 'nur_quran_last_read';
 const BOOKMARKS_KEY = 'nur_quran_bookmarks';
 const COMPLETED_KEY = 'nur_quran_completed_surahs';
@@ -264,6 +265,10 @@ export const QuranReaderPanel: React.FC<{
     return null;
   });
 
+  const [readingMark, setReadingMark] = useState<LastReadPosition | null>(() => {
+    try { return JSON.parse(localStorage.getItem(READING_MARK_KEY) || 'null'); } catch { return null; }
+  });
+  const resumeReading = readingMark || lastRead;
   const [bookmarks, setBookmarks] = useState<QuranBookmark[]>(() => {
     try {
       const raw = localStorage.getItem(BOOKMARKS_KEY);
@@ -381,6 +386,10 @@ export const QuranReaderPanel: React.FC<{
           minute: '2-digit',
         }),
       };
+      if (showNotice) {
+        setReadingMark(pos);
+        try { localStorage.setItem(READING_MARK_KEY, JSON.stringify(pos)); } catch {}
+      }
       setLastRead(pos);
       setHighlightedAyah(ayahNum);
       try {
@@ -573,7 +582,7 @@ export const QuranReaderPanel: React.FC<{
 
       if (settings.readingStyle === 'book') {
         // Eğer spesifik bir ayet (örn. Bakara 142 — 2. Cüz başı) istendiyse ve sayfa bilinmiyorsa sure verisinden tam sayfayı bul
-        if (!knownPage && ayahNum > 1) {
+        if (ayahNum > 1 && (!knownPage || knownPage === getSurahStartPage(surahNum))) {
           setLoadingPage(true);
           fetchSurahData(surahNum).then((surahList) => {
             const found = surahList?.find((x) => x.numberInSurah === ayahNum);
@@ -616,6 +625,14 @@ export const QuranReaderPanel: React.FC<{
       fetchSurahData(sNum);
     }
   };
+
+  useEffect(() => {
+    if (viewMode !== 'reader' || settings.readingStyle !== 'book' || loadingPage || !selectedBookAyahKey) return;
+    const frame = requestAnimationFrame(() => {
+      document.querySelector(`[data-mushaf-ayah="${selectedBookAyahKey}"]`)?.scrollIntoView({block:'center'});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [viewMode, settings.readingStyle, loadingPage, selectedBookAyahKey]);
 
   // Klavye ok tuşlarıyla sayfa çevirme (Kitap modunda)
   useEffect(() => {
@@ -824,6 +841,7 @@ export const QuranReaderPanel: React.FC<{
   const toggleBookmark = (surahNum: number, ayah: QuranAyahItem, pageNum?: number) => {
     const meta = getSurahMetaByNum(surahNum);
     const id = ayahKey(surahNum, ayah.numberInSurah);
+    if (!bookmarks.some(b => b.id === id)) saveLastRead(surahNum, ayah.numberInSurah, ayah.juz, pageNum || ayah.page, true);
     setBookmarks((prev) => {
       if (prev.some((b) => b.id === id)) {
         return prev.filter((b) => b.id !== id);
@@ -1009,12 +1027,12 @@ export const QuranReaderPanel: React.FC<{
                 <div className="text-[11px] uppercase tracking-wider font-bold text-amber-300">
                   {ui.continueReading}
                 </div>
-                {lastRead ? (
+                {resumeReading ? (
                   <div className="text-sm sm:text-base font-extrabold">
-                    Sayfa {lastRead.page || getSurahStartPage(lastRead.surahNumber)} •{' '}
-                    {lastRead.surahNumber}. {lastRead.surahName} Suresi • {lastRead.ayahNumber}. Ayet
+                    {ui.pageWord} {resumeReading.page || getSurahStartPage(resumeReading.surahNumber)} •{' '}
+                    {resumeReading.surahNumber}. {resumeReading.surahName} • {resumeReading.ayahNumber}. {ui.ayahWord}
                     <span className="text-xs font-normal opacity-80 ml-2">
-                      ({lastRead.juz}. Cüz • {lastRead.updatedAt})
+                      ({resumeReading.juz}. {ui.juzWord} • {resumeReading.updatedAt})
                     </span>
                   </div>
                 ) : (
@@ -1028,13 +1046,13 @@ export const QuranReaderPanel: React.FC<{
             <button
               type="button"
               onClick={() =>
-                lastRead
-                  ? openSurah(lastRead.surahNumber, lastRead.ayahNumber, lastRead.page)
+                resumeReading
+                  ? openSurah(resumeReading.surahNumber, resumeReading.ayahNumber, resumeReading.page)
                   : openPage(1)
               }
               className="px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 inline-flex items-center space-x-1.5 cursor-pointer shadow"
             >
-              <span>{lastRead ? ui.continuePageBtn : ui.openMushafBtn}</span>
+              <span>{resumeReading ? ui.continuePageBtn : ui.openMushafBtn}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -1709,7 +1727,8 @@ export const QuranReaderPanel: React.FC<{
                       onClick={() => {
                         const n = parseInt(jumpAyahInput, 10);
                         if (n >= 1 && n <= activeSurahMeta.ayahCount) {
-                          saveLastRead(activeSurahNum, n);
+                          const target = ayahs.find(a => a.numberInSurah === n);
+                          saveLastRead(activeSurahNum, n, target?.juz, target?.page);
                           const el = document.querySelector(`[data-quran-ayah="${n}"]`);
                           el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
@@ -2024,7 +2043,7 @@ export const QuranReaderPanel: React.FC<{
                           }`}
                         >
                           <MapPin className="w-3.5 h-3.5" />
-                          <span>{isLastHere ? 'Kaldığınız Yer ✓' : 'Burada Kaldım'}</span>
+                          <span>{isLastHere ? ui.iStoppedHereBtn + ' ✓' : ui.iStoppedHereBtn}</span>
                         </button>
 
                         <button
@@ -2283,7 +2302,7 @@ export const QuranReaderPanel: React.FC<{
                               ? 'bg-amber-400 text-slate-950 border-amber-400'
                               : 't-subtle'
                           }`}
-                          title="Kaldığım yer olarak kaydet"
+                          title={ui.iStoppedHereBtn}
                         >
                           <MapPin className="w-3.5 h-3.5" />
                           <span className="hidden sm:inline">Burada Kaldım</span>

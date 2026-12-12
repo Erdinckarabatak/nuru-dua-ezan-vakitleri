@@ -12,6 +12,12 @@ const config: CapacitorConfig = {
     allowsLinkPreview: false,
     backgroundColor: '#DAD4C5',
   },
+  plugins: {
+    SystemBars: {
+      insetsHandling: 'css',
+      initialViewportFitValueHint: 'cover',
+    },
+  },
   android: {
     allowMixedContent: false,
     backgroundColor: '#064e3b',

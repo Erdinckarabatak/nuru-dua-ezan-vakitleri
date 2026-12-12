@@ -2,17 +2,23 @@ export type LanguageCode = 'tr' | 'en' | 'ar' | 'ku' | 'de' | 'fr' | 'es' | 'id'
 
 export const languages: { code: LanguageCode; name: string; nativeName: string; dir?: 'rtl' | 'ltr' }[] = [
   { code: 'tr', name: 'Turkish', nativeName: 'Türkçe' },
-  { code: 'ku', name: 'Kurdish', nativeName: 'Kurdî (Kürtçe)' },
   { code: 'en', name: 'English', nativeName: 'English' },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', dir: 'rtl' },
   { code: 'de', name: 'German', nativeName: 'Deutsch' },
   { code: 'fr', name: 'French', nativeName: 'Français' },
   { code: 'es', name: 'Spanish', nativeName: 'Español' },
-  { code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia' },
   { code: 'ru', name: 'Russian', nativeName: 'Русский' },
   { code: 'ur', name: 'Urdu', nativeName: 'اردو', dir: 'rtl' },
-  { code: 'ms', name: 'Malay', nativeName: 'Bahasa Melayu' },
 ];
+
+export function readAppLanguage(): LanguageCode {
+  try {
+    const stored = localStorage.getItem('nur_app_lang');
+    return languages.find(item => item.code === stored)?.code || 'tr';
+  } catch {
+    return 'tr';
+  }
+}
 
 export const t: Record<LanguageCode, Record<string, string>> = {
   tr: {

@@ -1,3 +1,9 @@
+import { libraryLabel } from '../data/duaLibraryLabels';
+import { getShareLabels } from '../data/shareMessages';
+import { LanguageContext } from '../data/languageContext';
+import { initialDuas } from '../data/duaData';
+import { t } from '../data/translations';
+import { getUi } from '../data/uiI18n';
 import React, { useState } from 'react';
 import {
   Bookmark,
@@ -63,6 +69,8 @@ const TITLE_SIZE: Record<FontScale, string> = {
   xl: 'text-xl',
 };
 
+const multilingualDuas = new Map(initialDuas.map(dua => [dua.arabicText.trim(), dua]));
+
 export const DuaCard: React.FC<DuaCardProps> = ({
   id,
   title,
@@ -79,6 +87,18 @@ export const DuaCard: React.FC<DuaCardProps> = ({
   theme,
   fontScale,
 }) => {
+  const lang = React.useContext(LanguageContext);
+  const labels = t[lang];
+  const shareLabels = getShareLabels(lang);
+  const ui = getUi(lang);
+  const candidate = multilingualDuas.get(arabicText?.trim() || '');
+  const matched = candidate && (candidate.id === id || candidate.translation.tr === translation) ? candidate : undefined;
+  if (matched && lang !== 'tr') {
+    title = matched.title[lang] || title;
+    translation = matched.translation[lang] || translation;
+    transliteration = matched.transliteration[lang] || transliteration;
+    if (note === matched.reflection.tr) note = matched.reflection[lang] || note;
+  }
   const [copied, setCopied] = useState(false);
   const [audioState, setAudioState] = useState<{
     mode: 'ar' | 'tr' | null;
@@ -97,9 +117,9 @@ export const DuaCard: React.FC<DuaCardProps> = ({
     const fullText = [
       title,
       arabicText || '',
-      transliteration ? `Okunuşu: ${transliteration}` : '',
-      `Anlamı: ${translation}`,
-      source ? `Kaynak: ${source}` : '',
+      transliteration ? `${shareLabels.pronunciation}: ${transliteration}` : '',
+      `${shareLabels.meaning}: ${translation}`,
+      source ? `${shareLabels.source}: ${source}` : '',
     ]
       .filter(Boolean)
       .join('\n\n');
@@ -151,7 +171,10 @@ export const DuaCard: React.FC<DuaCardProps> = ({
                 : badgeInfo.badgeClass
             }`}
           >
-            {badgeInfo.label}
+            {libraryLabel(lang, id === 'ks-34' || id === 'imam-ibnabbas-1' ? 'Genel dua'
+              : id === 'ks-39' ? 'Zayıf rivayet'
+              : id === 'hd-20' ? 'Rivayet değerlendirmeleri farklı'
+              : id === 'imam-fatima-1' || id === 'enc-2' ? 'Hadis-i Şerif' : badgeInfo.label)}
           </span>
           {repeatSuggestion && (
             <span
@@ -193,7 +216,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
                 isSerene ? 'text-[#8A611C]' : 'text-[#8ab4f8]'
               }`}
             >
-              Türkçe Okunuşu
+              {labels.transliteration}
             </span>
             <p className={`${BODY_SIZE[fontScale]} italic ${isSerene ? 'text-[#394E44]' : 'text-[#c4c7c5]'}`}>
               {transliteration}
@@ -208,7 +231,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
               isSerene ? 'text-[#14533C]' : 'text-[#c58af9]'
             }`}
           >
-            Türkçe Anlamı
+            {labels.translation}
           </span>
           <p
             className={`${BODY_SIZE[fontScale]} whitespace-pre-line ${
@@ -231,12 +254,12 @@ export const DuaCard: React.FC<DuaCardProps> = ({
             {audioState.status === 'loading' ? (
               <>
                 <Loader2 className="w-3 h-3 animate-spin" />
-                <span>Ses hazırlanıyor...</span>
+                <span>{libraryLabel(lang, 'Ses hazırlanıyor…')}</span>
               </>
             ) : (
               <>
                 <Volume2 className="w-3 h-3" />
-                <span>Okunuyor: {audioState.engineLabel}</span>
+                <span>{libraryLabel(lang, 'Okunuyor')}{lang === 'tr' ? `: ${audioState.engineLabel}` : ''}</span>
               </>
             )}
           </div>
@@ -254,7 +277,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
                   : 'text-[#9aa0a6] hover:text-[#8ab4f8]'
               }`}
             >
-              <span>Kaynak ve açıklama</span>
+              <span>{libraryLabel(lang, 'Kaynak ve açıklama')}</span>
               {showSourceDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
             {showSourceDetails && (
@@ -267,7 +290,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
               >
                 {source && (
                   <p>
-                    <strong className={isSerene ? 'text-[#12372A]' : 'text-white'}>Kaynak:</strong> {source}
+                    <strong className={isSerene ? 'text-[#12372A]' : 'text-white'}>{shareLabels.source}:</strong> {source}
                   </p>
                 )}
                 {note && <p>{note}</p>}
@@ -290,8 +313,8 @@ export const DuaCard: React.FC<DuaCardProps> = ({
               onClick={() => handleListen('ar')}
               title={
                 isQuranAudio
-                  ? `${reciterShort} Tilaveti ile Arapça Dinle`
-                  : 'Arapça Hatip Sesiyle Dinle'
+                  ? `${libraryLabel(lang, 'Arapça dinle')} · ${reciterShort}`
+                  : libraryLabel(lang, 'Arapça dinle')
               }
               className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
                 audioState.mode === 'ar'
@@ -310,10 +333,10 @@ export const DuaCard: React.FC<DuaCardProps> = ({
               )}
               <span>
                 {audioState.mode === 'ar'
-                  ? 'Durdur'
+                  ? ui.stop
                   : isQuranAudio
                   ? `${reciterShort} (AR)`
-                  : 'Arapça'}
+                  : libraryLabel(lang, 'Arapça')}
               </span>
             </button>
           )}
@@ -321,7 +344,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
           <button
             type="button"
             onClick={() => handleListen('tr')}
-            title="Türkçe Hatip Sesiyle Dinle"
+            title={libraryLabel(lang, 'Türkçe dinle')}
             className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
               audioState.mode === 'tr'
                 ? 'bg-emerald-600 text-white'
@@ -337,14 +360,14 @@ export const DuaCard: React.FC<DuaCardProps> = ({
             ) : (
               <Volume2 className="w-3.5 h-3.5" />
             )}
-            <span>{audioState.mode === 'tr' ? 'Durdur' : 'Dinle (TR)'}</span>
+            <span>{audioState.mode === 'tr' ? ui.stop : libraryLabel(lang, 'Türkçe dinle')}</span>
           </button>
 
           {onMemorize && (
             <button
               type="button"
               onClick={() => onMemorize(id)}
-              title="Ezberleme Modunda Aç"
+              title={libraryLabel(lang, 'Ezberle')}
               className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
                 isSerene
                   ? 'bg-[#EFECE3] hover:bg-[#E2DCCB] text-[#12372A]'
@@ -352,7 +375,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" />
-              <span>Ezberle</span>
+              <span>{libraryLabel(lang, 'Ezberle')}</span>
             </button>
           )}
         </div>
@@ -361,7 +384,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
           <button
             type="button"
             onClick={() => onToggleFavorite(id)}
-            title={isFavorite ? 'Favorilerden Çıkar' : 'Favorilere Kaydet'}
+            title={isFavorite ? labels.removeFromFavorites : labels.addToFavorites}
             className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
               isFavorite
                 ? isSerene
@@ -373,7 +396,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
             }`}
           >
             <Bookmark className="w-3.5 h-3.5" />
-            <span>{isFavorite ? 'Kaydedildi' : 'Kaydet'}</span>
+            <span>{isFavorite ? labels.removeFromFavorites : labels.addToFavorites}</span>
           </button>
 
           <button
@@ -381,7 +404,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({
             onClick={() =>
               openWhatsAppShare({ title, arabicText, transliteration, translation, source })
             }
-            title="WhatsApp ile Paylaş"
+            title={shareLabels.whatsapp}
             className="t-accent-soft inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
@@ -395,10 +418,10 @@ export const DuaCard: React.FC<DuaCardProps> = ({
               const shareBody = [
                 `🤲 ${title}`,
                 arabicText || '',
-                transliteration ? `Okunuşu: ${transliteration}` : '',
-                `Anlamı: ${translation}`,
-                source ? `Kaynak: ${source}` : '',
-                `Nur-u Dua & Ezan Programı: ${appUrl}`,
+                transliteration ? `${shareLabels.pronunciation}: ${transliteration}` : '',
+                `${shareLabels.meaning}: ${translation}`,
+                source ? `${shareLabels.source}: ${source}` : '',
+                `${shareLabels.open}: ${appUrl}`,
               ]
                 .filter(Boolean)
                 .join('\n\n');
@@ -416,11 +439,11 @@ export const DuaCard: React.FC<DuaCardProps> = ({
                 setTimeout(() => setCopied(false), 2000);
               }
             }}
-            title="Diğer Uygulamalarla Paylaş veya Linki Kopyala"
+            title={shareLabels.other}
             className="t-subtle inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors cursor-pointer"
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Link Kopyalandı' : 'Diğer / Link'}</span>
+            <span>{copied ? shareLabels.copied : shareLabels.other}</span>
           </button>
         </div>
       </div>

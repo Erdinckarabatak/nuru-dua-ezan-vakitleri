@@ -15,6 +15,8 @@ public class PrayerAlarmPlugin extends Plugin {
         JSObject o=new JSObject();
         o.put("notifications",PrayerAlarmScheduler.permitted(getContext())&&PrayerAlarmScheduler.channelEnabled(getContext()));
         o.put("exact",PrayerAlarmScheduler.exact(getContext()));
+        JSONObject next = PrayerAlarmScheduler.next(PrayerAlarmScheduler.read(getContext()), "prayer", System.currentTimeMillis());
+        o.put("nextAt", next == null ? 0L : next.optLong("at"));
         o.put("enabled",PrayerAlarmScheduler.prefs(getContext()).getBoolean("enabled",false));
         o.put("lastFired",PrayerAlarmScheduler.prefs(getContext()).getLong("lastFired",0));
         o.put("lastTitle",PrayerAlarmScheduler.prefs(getContext()).getString("lastTitle",""));

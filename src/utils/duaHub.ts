@@ -1,3 +1,4 @@
+import { getShareLabels } from '../data/shareMessages';
 import { LanguageCode } from '../data/translations';
 import { initialDuas } from '../data/duaData';
 import { quranDuasCatalog } from '../data/quranDuasData';
@@ -5,7 +6,7 @@ import { hadithDuasCatalog } from '../data/hadithDuasData';
 import { hisnDuasCatalog } from '../data/hisnData';
 import { allProphetDuasCatalog } from '../data/allProphetDuasData';
 import { greatImamsDuasCatalog } from '../data/greatImamsDuasData';
-import { kutubSitteDuasCatalog } from '../data/kutubSitteDuasData';
+import { kutubSitteDuasCatalog, kutubSource } from '../data/kutubSitteDuasData';
 import {
   CategorySlug,
   DUA_CATEGORIES_20,
@@ -117,7 +118,7 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       source: q.surahAyah,
       sourceKind: 'quran',
       note: note || q.prophetOrContext,
-      categories: inferCategories(`${title} ${translation} ${q.prophetOrContext} ${note}`),
+      categories: inferCategories(`${q.title.tr} ${q.translation.tr} ${q.prophetOrContext} ${q.reflection.tr}`),
     });
   }
 
@@ -132,10 +133,10 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       arabicText: k.arabicText,
       transliteration: k.transliteration,
       translation,
-      source: `${k.sourceBook} (${k.reference})`,
+      source: kutubSource(k, lang),
       sourceKind: 'hadith',
       note,
-      categories: inferCategories(`${title} ${translation} ${note}`),
+      categories: inferCategories(`${k.title.tr} ${k.translation.tr} ${k.virtueOrContext.tr}`),
     });
   }
 
@@ -153,7 +154,7 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       source: h.sourceHadith,
       sourceKind: 'hadith',
       note,
-      categories: inferCategories(`${title} ${translation} ${note}`),
+      categories: inferCategories(`${h.title.tr} ${h.translation.tr} ${h.virtueOrOccasion.tr}`),
     });
   }
 
@@ -171,7 +172,7 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       source: `Hısnü'l-Müslim • ${hs.category}`,
       sourceKind: 'hadith',
       note,
-      categories: inferCategories(`${title} ${translation} ${hs.category} ${note}`),
+      categories: inferCategories(`${hs.title.tr} ${hs.translation.tr} ${hs.category} ${hs.occasion.tr}`),
     });
   }
 
@@ -239,7 +240,7 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       source: e.authorOrSource,
       sourceKind: 'sahaba',
       note,
-      categories: inferCategories(`${title} ${translation} ${note}`),
+      categories: inferCategories(`${e.title.tr} ${e.translation.tr} ${e.context.tr}`),
     });
   }
 
@@ -257,7 +258,7 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       source: `${p.prophetName} • ${p.surahAyah}`,
       sourceKind: 'quran',
       note,
-      categories: inferCategories(`${title} ${translation} ${p.prophetName} ${note}`),
+      categories: inferCategories(`${p.title.tr} ${p.translation.tr} ${p.prophetName} ${p.lesson.tr}`),
     });
   }
 
@@ -276,7 +277,7 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       source: d.source,
       sourceKind: d.category === 'quran' ? 'quran' : 'hadith',
       note,
-      categories: inferCategories(`${title} ${translation} ${(d.tags || []).join(' ')}`),
+      categories: inferCategories(`${d.title.tr} ${d.translation.tr} ${(d.tags || []).join(' ')}`),
     });
   }
 
@@ -543,13 +544,14 @@ export function openWhatsAppShare(dua: {
   translation: string;
   source?: string;
 }) {
+  const labels = getShareLabels();
   const parts = [
     `🤲 *${dua.title}*`,
     dua.arabicText ? `\n${dua.arabicText}` : '',
-    dua.transliteration ? `\n*Okunuşu:* ${dua.transliteration}` : '',
-    `\n*Anlamı:* ${dua.translation}`,
-    dua.source ? `\n_Kaynak: ${dua.source}_` : '',
-    '\n— Nur-u Dua & Ezan Vakitleri (Ücretsiz & Reklamsız)',
+    dua.transliteration ? `\n*${labels.pronunciation}:* ${dua.transliteration}` : '',
+    `\n*${labels.meaning}:* ${dua.translation}`,
+    dua.source ? `\n_${labels.source}: ${dua.source}_` : '',
+    `\n— ${labels.heading}`,
   ].filter(Boolean);
 
   openWhatsAppText(parts.join('\n'));
@@ -567,42 +569,37 @@ function getShareableAppUrl(): string {
   return PUBLIC_APP_URL;
 }
 
-export function getAppShareText(): string {
-  const shareUrl = getShareableAppUrl();
+export function getAppShareText(lang?: string): string {
+  const labels = getShareLabels(lang);
   return [
-    '🕌 *Nur-u Dua & Ezan Programı — Ücretsiz ve Reklamsız Dua & Namaz Rehberi*',
+    `🕌 *${labels.heading}*`,
     '',
-    '• Kur’an-ı Kerim, Kütüb-ü Sitte, Büyük İslam İlmihali, Sahih Hadisler ve 250+ doğrulanmış dua arşivi',
-    '• Türkiye, Kanada ve dünya genelinde otomatik yerel saatli Ezan Vakitleri, 8 gerçek ezan, 6 iş yeri alarmı ve Kıble pusulası',
-    '• 24 saat canlı Kâbe-i Muazzama & Mescid-i Nebevî yayını ve arka planda çalan Kur’an radyosu',
-    '• 604 sayfa Kur’an-ı Kerim, 30 Cüz Hatim, Günlük Takip, 12 ücretsiz tema ve 11 dil desteği',
+    ...[labels.library, labels.times, labels.live, labels.reader].map(line => `• ${line}`),
     '',
-    `Uygulamayı aç: ${shareUrl}`,
-  ]
-    .filter(Boolean)
-    .join('\n');
+    `${labels.open}: ${getShareableAppUrl()}`,
+  ].join('\n');
 }
 
-export function shareAppOnWhatsApp() {
-  openWhatsAppText(getAppShareText());
+export function shareAppOnWhatsApp(lang?: string) {
+  openWhatsAppText(getAppShareText(lang));
 }
 
-export async function shareAppNative(): Promise<boolean> {
-  const text = getAppShareText();
+export async function shareAppNative(lang?: string) {
+  const text = getAppShareText(lang);
   const shareUrl = getShareableAppUrl();
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
       await navigator.share({
-        title: 'Nur-u Dua & Ezan Programı',
+        title: getShareLabels(lang).heading,
         text,
         url: shareUrl,
       });
-      return true;
+      return 'shared';
     } catch (err: any) {
-      if (err?.name === 'AbortError') return true;
+      if (err?.name === 'AbortError') return 'cancelled';
     }
   }
-  return copyTextSafe(text);
+  return (await copyTextSafe(text)) ? 'copied' : 'failed';
 }
 
 // Niyet & Hacet Rehberi Akıllı Eş Anlamlı + Etiket Tabanlı Arama Motoru
@@ -615,7 +612,17 @@ export function smartSearchUnifiedDuas(
     sourceFilter === 'all' ? all : all.filter((d) => d.sourceKind === sourceFilter);
 
   const qRaw = rawQuery.trim();
-  if (!qRaw) return filteredBySource;
+  // Aynı duanın farklı katalog başlıklarını önce ara, sonra tam metne göre tekilleştir.
+  const uniqueResults = (rows: UnifiedDua[]) => {
+    const seen = new Set<string>();
+    return rows.filter(row => {
+      const key = normalizeArabicKey(row.arabicText) || row.id;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+  if (!qRaw) return uniqueResults(filteredBySource);
 
   const qNorm = normalizeTurkish(qRaw);
   const asciiKey = qNorm
@@ -645,7 +652,10 @@ export function smartSearchUnifiedDuas(
     if (d.hacetTags?.some((t) => normalizeTurkish(t) === qNorm)) {
       score += 100;
     }
-    if (normalizeTurkish(d.title).includes(qNorm)) {
+    const title = normalizeTurkish(d.title);
+    if (title === qNorm) {
+      score += 200;
+    } else if (title.includes(qNorm)) {
       score += 60;
     }
     if (hay.includes(qNorm)) {
@@ -663,7 +673,7 @@ export function smartSearchUnifiedDuas(
   }
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.map((s) => s.dua);
+  return uniqueResults(scored.map((s) => s.dua));
 }
 
 let offlineDuaSeedCounter = 0;

@@ -1,5 +1,5 @@
 // Nur-u Dua & Ezan Vakitleri — Çevrimdışı & Arka Plan Destekli Service Worker
-const CACHE_NAME = 'nuru-dua-ezan-v1.3.24-b49';
+const CACHE_NAME = 'nuru-dua-ezan-v1.3.24-b53';
 const CORE_ASSETS = ['/', '/manifest.json', '/icon-192.png'];
 
 self.addEventListener('install', (event) => {

@@ -56,6 +56,7 @@ import {
 } from '../utils/duaHub';
 import { playDuaAudio, stopAllAudio } from '../utils/audioEngine';
 import { LanguageCode } from '../data/translations';
+import { categoryNames } from '../data/categoryNames';
 import { getUi } from '../data/uiI18n';
 import { AppTheme, DuaCard, FontScale } from './DuaCard';
 
@@ -346,8 +347,8 @@ export const DailyPrayerPanel: React.FC<
 };
 
 // 2. İHTİYACA GÖRE 20 DUA KATEGORİSİ (PDF BÖLÜM 03)
-export const Categories20Panel: React.FC<SharedPanelProps> = ({
-  allDuas,
+export const Categories20Panel: React.FC<SharedPanelProps & {lang:LanguageCode}> = ({
+  lang, allDuas,
   favorites,
   onToggleFavorite,
   onOpenMemorize,
@@ -376,7 +377,7 @@ export const Categories20Panel: React.FC<SharedPanelProps> = ({
     <div className="max-w-6xl mx-auto space-y-6 pb-20">
       <div className="border-b pb-4 border-current/10">
         <h2 className={`text-2xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-          İhtiyaca Göre 20 Dua Kategorisi
+          {lang === 'tr' ? 'İhtiyaca Göre 20 Dua Kategorisi' : getUi(lang).navCategories20}
         </h2>
         <p className={`text-xs mt-1 ${isSerene ? 'text-[#4F645A]' : 'text-[#c4c7c5]'}`}>
           Hayatın her anı için tüm doğrulanmış kaynaklardan tekrarsız olarak derlenmiş {allDuas.length} özgün kayıt.
@@ -403,7 +404,7 @@ export const Categories20Panel: React.FC<SharedPanelProps> = ({
               }`}
             >
               <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-bold leading-snug">{cat.title}</span>
+                <span className="text-xs font-bold leading-snug">{lang==='tr' ? cat.title : categoryNames[lang][cat.slug]}</span>
                 <span
                   className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${
                     isActive
@@ -435,7 +436,7 @@ export const Categories20Panel: React.FC<SharedPanelProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <h3 className={`text-xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-              {activeCategory.title}
+              {lang==='tr' ? activeCategory.title : categoryNames[lang][activeCategory.slug]}
             </h3>
             <p className={`text-xs ${isSerene ? 'text-[#4F645A]' : 'text-[#c4c7c5]'}`}>
               {activeCategory.subtitle} — {categoryDuas.length} doğrulanmış dua

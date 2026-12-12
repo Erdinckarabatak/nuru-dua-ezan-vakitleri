@@ -1,3 +1,4 @@
+import { getShareLabels } from '../data/shareMessages';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Coordinates,
@@ -40,7 +41,7 @@ import {
   X,
 } from 'lucide-react';
 import {
-  ADHAN_TRACKS,
+  ADHAN_TRACKS, activeAdhanId, availablePrayerTracks,
   CALC_METHODS,
   CalcMethodId,
   CityLocation,
@@ -54,8 +55,8 @@ import {
   WORLD_CITIES,
 } from '../data/adhanData';
 import { buildAdhanParams, DEFAULT_OFFSETS, type PrayerKey, type PrayerOffsets } from '../utils/prayerParams';
-import { isNativePrayerAlarm, requestPrayerNotificationPermission, notifyPrayerConfigChanged, stopNativePrayerPlayback } from '../utils/nativePrayerAlarm';
-import { NativeEzanControls } from './NativeEzanControls';
+import { isIOSPrayerAlarm, isNativePrayerAlarm, requestPrayerNotificationPermission, notifyPrayerConfigChanged, stopNativePrayerPlayback } from '../utils/nativePrayerAlarm';
+import { NativeEzanControls, usePrayerSetup, IOSAlertTest } from './NativeEzanControls';
 import { LiveQibla } from './LiveQibla';
 import { HomeVersePickerModal, type HomeVerseEntry, type HomeVersePreset } from './HomeVersePickerModal';
 import { WidgetStudioModal } from './WidgetStudioModal';
@@ -300,7 +301,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   const [perPrayerTracks, setPerPrayerTracks] = useState<PerPrayerTracks>(() => {
     try {
       const saved = localStorage.getItem('nur_ezan_per_prayer_tracks');
-      if (saved) return JSON.parse(saved);
+      if (saved) return availablePrayerTracks(JSON.parse(saved));
     } catch {}
     return {};
   });
@@ -316,7 +317,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
 
   const [selectedAdhanId, setSelectedAdhanId] = useState<string>(() => {
     try {
-      return localStorage.getItem('nur_ezan_track') || 'tr-muhsin-kara';
+      return activeAdhanId(localStorage.getItem('nur_ezan_track'));
     } catch {
       return 'tr-muhsin-kara';
     }
@@ -325,7 +326,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   const [alerts, setAlerts] = useState<Record<PrayerKey, boolean>>(() => {
     try {
       const saved = localStorage.getItem('nur_ezan_alerts');
-      if (saved) return JSON.parse(saved);
+      if (saved) return { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true, ...JSON.parse(saved) };
     } catch {}
     return { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true };
   });
@@ -346,19 +347,20 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   const [quietUntilTs, setQuietUntilTs] = useState<number>(0);
   const [now, setNow] = useState<Date>(() => new Date());
   const [subView, setSubView] = useState<'today' | 'ayarlar' | 'ezanlar' | 'imsakiye' | 'kible' | 'camiler' | 'dua'>('today');
-  type EzanHomeLayout = 'dengeli' | 'gun-seridi' | 'siradaki' | 'gokyuzu' | 'kadran';
-  type WallpaperPreset = 'sunrise' | 'ayasofya-interior' | 'mosque-night' | 'kaaba' | 'golden-dawn' | 'theme-sky' | 'verse' | 'custom';
+  type EzanHomeLayout = 'siradaki' | 'gokyuzu' | 'kadran';
+  type WallpaperPreset = 'medina-court' | 'kaaba-tawaf' | 'kaaba-night' | 'sunrise' | 'ayasofya-interior' | 'mosque-night' | 'kaaba' | 'golden-dawn' | 'theme-sky' | 'verse' | 'custom';
   const [homeLayout, setHomeLayout] = useState<EzanHomeLayout>(() => {
     try {
       const saved = localStorage.getItem('nur_ezan_home_layout') as EzanHomeLayout | null;
-      if (saved && ['dengeli', 'gun-seridi', 'siradaki', 'gokyuzu', 'kadran'].includes(saved)) return saved;
+      if (saved && ['siradaki', 'gokyuzu', 'kadran'].includes(saved)) return saved;
     } catch {}
-    return 'dengeli';
+    return 'gokyuzu';
   });
   const [wallpaperPreset, setWallpaperPreset] = useState<WallpaperPreset>(() => {
     try {
-      const saved = localStorage.getItem('nur_ezan_wallpaper_preset') as WallpaperPreset | null;
-      if (saved && ['sunrise', 'ayasofya-interior', 'mosque-night', 'kaaba', 'golden-dawn', 'theme-sky', 'verse', 'custom'].includes(saved)) return saved;
+      const saved = localStorage.getItem('nur_ezan_wallpaper_preset') as WallpaperPreset | 'medina-dome' | null;
+      if (saved === 'medina-dome') return 'medina-court';
+      if (saved && ['medina-court', 'kaaba-tawaf', 'kaaba-night', 'sunrise', 'ayasofya-interior', 'mosque-night', 'kaaba', 'golden-dawn', 'theme-sky', 'verse', 'custom'].includes(saved)) return saved;
     } catch {}
     return 'sunrise';
   });
@@ -510,7 +512,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   const [mosquesError, setMosquesError] = useState<string>('');
   const [mosqueRadiusKm, setMosqueRadiusKm] = useState<number>(8);
   const [mosqueRadiusNote, setMosqueRadiusNote] = useState<string>('');
-  const lastMosqueFetchKeyRef = useRef<string>('');
+  const gpsText: Record<string,string> = {en:'Allow location access and try again.',ar:'اسمح بالوصول إلى الموقع ثم أعد المحاولة.',de:'Standortzugriff erlauben und erneut versuchen.',fr:'Autorisez la localisation et réessayez.',es:'Permite el acceso a la ubicación e inténtalo de nuevo.',id:'Izinkan akses lokasi dan coba lagi.',ms:'Benarkan akses lokasi dan cuba lagi.',ru:'Разрешите доступ к геолокации и повторите попытку.',ur:'مقام تک رسائی کی اجازت دیں اور دوبارہ کوشش کریں۔',ku:'Destûra cihê xwe bide û dîsa biceribîne.'};
+  const mosqueRequest = useRef(0);
+  const [mosqueOrigin, setMosqueOrigin] = useState<{lat:number; lng:number} | null>(null);
   const lastPreAlertKeyRef = useRef<string>('');
   const lastKerahetAlertKeyRef = useRef<string>('');
 
@@ -797,13 +801,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   }, [now, todayTimes, tomorrowTimes, city.timeZone]);
 
   // Yakındaki Camileri çoklu kaynakla getir (/api/mosques/nearby + mobil doğrudan Nominatim & Photon yedeği)
-  const fetchNearbyMosquesClientFallback = async (radiusKm: number): Promise<NearbyMosque[]> => {
+  const fetchNearbyMosquesClientFallback = async (radiusKm: number, origin: {lat:number; lng:number}): Promise<NearbyMosque[]> => {
     const latDeg = radiusKm / 111;
-    const lngDeg = radiusKm / Math.max(20, 111 * Math.cos((city.lat * Math.PI) / 180));
-    const minLon = city.lng - lngDeg;
-    const maxLon = city.lng + lngDeg;
-    const minLat = city.lat - latDeg;
-    const maxLat = city.lat + latDeg;
+    const lngDeg = radiusKm / Math.max(20, 111 * Math.cos((origin.lat * Math.PI) / 180));
+    const minLon = origin.lng - lngDeg;
+    const maxLon = origin.lng + lngDeg;
+    const minLat = origin.lat - latDeg;
+    const maxLat = origin.lat + latDeg;
     const nonMuslimRe =
       /\b(church|cathedral|chapel|parish|baptist|catholic|orthodox|synagogue|temple|gurdwara|sikh|hindu|buddhist|kilise|havra|sinagog|kirche|église|iglesia)\b/i;
     const mosqueRe =
@@ -829,14 +833,14 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             if (nonMuslimRe.test(hay)) continue;
             const rel = String(x.extratags?.religion || '').toLowerCase();
             if (!(rel === 'muslim' || x.type === 'mosque' || mosqueRe.test(name))) continue;
-            const dist = haversineKm(city.lat, city.lng, xLat, xLng);
+            const dist = haversineKm(origin.lat, origin.lng, xLat, xLng);
             if (dist > radiusKm) continue;
             collected.push({
               id: `nom-${x.place_id || xLat}`,
               name,
               address:
                 String(x.display_name || '').split(',').slice(1, 4).join(',').trim() ||
-                `${city.name}, ${city.country}`,
+                '',
               lat: xLat,
               lng: xLng,
               distanceKm: dist,
@@ -847,7 +851,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       ...['mosque', 'masjid', 'cami'].map(async (term) => {
         try {
           const r = await fetch(
-            `https://photon.komoot.io/api/?q=${encodeURIComponent(term)}&lat=${city.lat}&lon=${city.lng}&osm_tag=amenity:place_of_worship&bbox=${minLon},${minLat},${maxLon},${maxLat}&limit=20`
+            `https://photon.komoot.io/api/?q=${encodeURIComponent(term)}&lat=${origin.lat}&lon=${origin.lng}&osm_tag=amenity:place_of_worship&bbox=${minLon},${minLat},${maxLon},${maxLat}&limit=20`
           );
           if (!r.ok) return;
           const json = await r.json();
@@ -859,14 +863,14 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             const xLng = Number(coords[0]);
             const xLat = Number(coords[1]);
             if (nonMuslimRe.test(`${name} ${p.street || ''}`) || !mosqueRe.test(name)) continue;
-            const dist = haversineKm(city.lat, city.lng, xLat, xLng);
+            const dist = haversineKm(origin.lat, origin.lng, xLat, xLng);
             if (dist > radiusKm) continue;
             collected.push({
               id: `pho-${p.osm_id || xLat}`,
               name,
               address:
                 [p.street, p.city || p.country].filter(Boolean).join(', ') ||
-                `${city.name}, ${city.country}`,
+                '',
               lat: xLat,
               lng: xLng,
               distanceKm: dist,
@@ -894,21 +898,32 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   };
 
   const fetchNearbyMosques = async (radiusKm: number = mosqueRadiusKm) => {
-    const fetchKey = `${city.id}:${city.lat.toFixed(3)},${city.lng.toFixed(3)}:${radiusKm}`;
-    lastMosqueFetchKeyRef.current = fetchKey;
+    const request = ++mosqueRequest.current;
     setMosquesLoading(true);
+    setMosques([]);
+    setMosqueOrigin(null);
     setMosquesError('');
     setMosqueRadiusNote('');
     try {
+      let position: GeolocationPosition;
+      try {
+        position = await new Promise<GeolocationPosition>((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, {enableHighAccuracy:true, maximumAge:0, timeout:20000}));
+      } catch {
+        if (request === mosqueRequest.current) setMosquesError(lang === 'tr' ? 'Konum alınamadı. Konum iznini açıp yeniden deneyin.' : gpsText[lang]);
+        return;
+      }
+      if (request !== mosqueRequest.current) return;
+      const origin = {lat:position.coords.latitude, lng:position.coords.longitude};
+      setMosqueOrigin(origin);
       let rows: NearbyMosque[] = [];
       let usedRadius = radiusKm;
 
       // 1) Önce yerel/web çoklu kaynaklı API'yi dene (Nominatim + Photon + Önbellek)
       try {
         const apiRes = await fetch(
-          `/api/mosques/nearby?lat=${encodeURIComponent(city.lat)}&lng=${encodeURIComponent(
-            city.lng
-          )}&radius=${encodeURIComponent(radiusKm)}&city=${encodeURIComponent(`${city.name}, ${city.country}`)}`
+          `/api/mosques/nearby?lat=${encodeURIComponent(origin.lat)}&lng=${encodeURIComponent(
+            origin.lng
+          )}&radius=${encodeURIComponent(radiusKm)}`
         );
         if (apiRes.ok) {
           const data = await apiRes.json();
@@ -923,13 +938,17 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
 
       // 2) Yerel API yoksa veya boş döndüyse doğrudan istemci Nominatim + Photon yedeğini çalıştır
       if (rows.length === 0) {
-        rows = await fetchNearbyMosquesClientFallback(radiusKm);
+        rows = await fetchNearbyMosquesClientFallback(radiusKm, origin);
         if (rows.length === 0 && radiusKm < 25) {
           usedRadius = 25;
-          rows = await fetchNearbyMosquesClientFallback(25);
+          rows = await fetchNearbyMosquesClientFallback(25, origin);
         }
       }
 
+      if (request !== mosqueRequest.current) return;
+      rows = rows.filter(m => Number.isFinite(m.lat) && Number.isFinite(m.lng))
+        .map(m => ({...m, distanceKm:haversineKm(origin.lat, origin.lng, m.lat, m.lng)}))
+        .filter(m => m.distanceKm <= usedRadius).sort((a,b) => a.distanceKm-b.distanceKm);
       setMosques(rows);
       if (rows.length > 0 && usedRadius > radiusKm) {
         setMosqueRadiusNote(
@@ -942,18 +961,16 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         );
       }
     } catch {
-      setMosquesError('Cami listesi şu an alınamadı. Aşağıdaki Haritada Camileri Göster düğmesiyle doğrudan açabilirsiniz.');
+      if (request === mosqueRequest.current) setMosquesError('Cami listesi şu an alınamadı. Aşağıdaki Haritada Camileri Göster düğmesiyle doğrudan açabilirsiniz.');
     } finally {
-      setMosquesLoading(false);
+      if (request === mosqueRequest.current) setMosquesLoading(false);
     }
   };
 
   useEffect(() => {
-    const expectedKey = `${city.id}:${city.lat.toFixed(3)},${city.lng.toFixed(3)}:${mosqueRadiusKm}`;
-    if (subView === 'camiler' && lastMosqueFetchKeyRef.current !== expectedKey && !mosquesLoading) {
-      fetchNearbyMosques(mosqueRadiusKm);
-    }
-  }, [subView, city.id, city.lat, city.lng]);
+    if (subView === 'camiler') void fetchNearbyMosques(mosqueRadiusKm);
+    return () => { mosqueRequest.current++; };
+  }, [subView, mosqueRadiusKm, lang]);
 
   useEffect(() => {
     notifyPrayerConfigChanged();
@@ -1195,35 +1212,49 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   }, [coords, params, dayKey, city.timeZone]);
 
   const handleShareTodaysTimes = () => {
-    const dateStr = now.toLocaleDateString('tr-TR', {
+    const share = getShareLabels(lang);
+    const dateStr = now.toLocaleDateString(dateLocale, {
       timeZone: city.timeZone,
       day: 'numeric',
       month: 'long',
       year: 'numeric',
       weekday: 'long',
     });
-    const methodLabel = CALC_METHODS.find((m) => m.id === method)?.name || method;
-    const madhhabLabel = madhhab === 'Hanafi' ? 'Hanefî' : 'Şâfiî / Cumhur';
+    const methodLabel = lang === 'tr' ? CALC_METHODS.find(m => m.id === method)?.name || method : method;
+    const madhhabLabel = madhhab === 'Hanafi' ? share.hanafi : share.shafii;
     const text = [
-      `🕌 *${city.name} (${city.country}) Namaz Vakitleri*`,
+      `🕌 *${share.timesHeading} — ${city.name} (${city.country})*`,
       `📅 ${dateStr}`,
       `⚙️ ${methodLabel} • ${madhhabLabel}`,
       '',
-      `🌙 İmsak / Sabah: ${formatTimeInZone(todayTimes.fajr, city.timeZone)}`,
-      `🌅 Güneş: ${formatTimeInZone(todayTimes.sunrise, city.timeZone)}`,
-      `☀️ Öğle: ${formatTimeInZone(todayTimes.dhuhr, city.timeZone)}`,
-      `🌤️ İkindi: ${formatTimeInZone(todayTimes.asr, city.timeZone)}`,
-      `🌇 Akşam: ${formatTimeInZone(todayTimes.maghrib, city.timeZone)}`,
-      `🌌 Yatsı: ${formatTimeInZone(todayTimes.isha, city.timeZone)}`,
+      `🌙 ${share.fajr}: ${formatTimeInZone(todayTimes.fajr, city.timeZone)}`,
+      `🌅 ${share.sunrise}: ${formatTimeInZone(todayTimes.sunrise, city.timeZone)}`,
+      `☀️ ${share.dhuhr}: ${formatTimeInZone(todayTimes.dhuhr, city.timeZone)}`,
+      `🌤️ ${share.asr}: ${formatTimeInZone(todayTimes.asr, city.timeZone)}`,
+      `🌇 ${share.maghrib}: ${formatTimeInZone(todayTimes.maghrib, city.timeZone)}`,
+      `🌌 ${share.isha}: ${formatTimeInZone(todayTimes.isha, city.timeZone)}`,
       '',
-      `🧭 Kıble Açısı: ${Math.round(qiblaDeg)}°`,
-      '— Nur-u Dua & Ezan Vakitleri (Ücretsiz & Reklamsız)',
+      `🧭 ${share.bearing}: ${Math.round(qiblaDeg)}°`,
+      `— ${share.heading}`,
     ].join('\n');
     openWhatsAppText(text);
   };
 
   const selectedAdhan = ADHAN_TRACKS.find((t) => t.id === selectedAdhanId) || ADHAN_TRACKS[0];
 
+  const hasPrayers = PRAYER_META.some(item => item.hasAdhan && alerts[item.key]);
+  const setup = usePrayerSetup(lang, bgNotificationsEnabled, soundMode !== 'silent', hasPrayers);
+  const needsSetup = soundMode !== 'silent' && setup;
+  const setupAction = () => {
+    if (!bgNotificationsEnabled) {
+      setBgNotificationsEnabled(true);
+      void requestPrayerNotificationPermission();
+    } else if (setup?.run) {
+      void setup.run();
+    } else {
+      setSubView('ayarlar');
+    }
+  };
   const handleRequestNotifications = async () => {
     await requestPrayerNotificationPermission();
   };
@@ -1252,10 +1283,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           <div className="nur-layout-strip flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {(
               [
-                { id: 'dengeli', label: lang === 'tr' ? 'Dengeli' : lang === 'de' ? 'Ausgewogen' : lang === 'ar' ? 'متوازن' : lang === 'fr' ? 'Équilibré' : lang === 'es' ? 'Equilibrado' : 'Balanced' },
-                { id: 'gun-seridi', label: lang === 'tr' ? 'Gün Şeridi' : lang === 'de' ? 'Tagesleiste' : lang === 'ar' ? 'شريط اليوم' : lang === 'fr' ? 'Bandeau' : lang === 'es' ? 'Barra del día' : 'Day Strip' },
-                { id: 'siradaki', label: lang === 'tr' ? 'Sıradaki Vakit' : lang === 'de' ? 'Nächstes Gebet' : lang === 'ar' ? 'الصلاة القادمة' : lang === 'fr' ? 'Prochaine prière' : lang === 'es' ? 'Próxima oración' : 'Next Prayer' },
                 { id: 'gokyuzu', label: lang === 'tr' ? 'Gökyüzü' : lang === 'de' ? 'Hintergrund' : lang === 'ar' ? 'الخلفية' : lang === 'fr' ? 'Fond d’écran' : lang === 'es' ? 'Fondo' : 'Sky Wallpaper' },
+                { id: 'siradaki', label: lang === 'tr' ? 'Sıradaki Vakit' : lang === 'de' ? 'Nächstes Gebet' : lang === 'ar' ? 'الصلاة القادمة' : lang === 'fr' ? 'Prochaine prière' : lang === 'es' ? 'Próxima oración' : 'Next Prayer' },
                 { id: 'kadran', label: lang === 'tr' ? 'Saat Kadranı' : lang === 'de' ? 'Zifferblatt' : lang === 'ar' ? 'الساعة' : lang === 'fr' ? 'Cadran' : lang === 'es' ? 'Reloj' : 'Clock Dial' },
               ] as const
             ).map((opt) => (
@@ -1278,10 +1307,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 [
                   { id: 'sunrise', label: lang === 'tr' ? 'Ayasofya' : 'Hagia Sophia', thumb: 'wallpapers/sunrise-horizon.jpg?v=4' },
                   { id: 'ayasofya-interior', label: lang === 'tr' ? 'Ayasofya Kubbe' : 'Hagia Sophia Dome', thumb: 'wallpapers/ayasofya-interior.jpg?v=1' },
+                  { id: 'theme-sky', label: lang === 'tr' ? 'Boğaz Köprüsü' : 'Bosphorus Bridge', thumb: 'wallpapers/twilight-dome.jpg?v=2' },
                   { id: 'mosque-night', label: lang === 'tr' ? 'Süleymaniye Gece' : 'Süleymaniye Night', thumb: 'wallpapers/mosque-night.jpg?v=3' },
                   { id: 'kaaba', label: lang === 'tr' ? 'Kâbe (Mekke)' : 'Kaaba (Mecca)', thumb: 'wallpapers/kaaba-aerial.jpg?v=2' },
+                  { id: 'kaaba-tawaf', label: ({tr:'Kâbe', en:'Kaaba', ar:'الكعبة', de:'Kaaba', fr:'Kaaba', es:'Kaaba', ru:'Кааба', ur:'کعبہ'} as Partial<Record<LanguageCode,string>>)[lang] ?? 'Kaaba', thumb: 'assets/nur-kaaba-wide-8fa8988c.jpg' },
+                  { id: 'kaaba-night', label: lang === 'tr' ? 'Kâbe · Gece' : 'Kaaba · Night', thumb: 'wallpapers/kaaba-night.jpg' },
+                  { id: 'medina-court', label: ({tr:'Medine', en:'Medina', ar:'المدينة المنورة', de:'Medina', fr:'Médine', es:'Medina', ru:'Медина', ur:'مدینہ منورہ'} as Partial<Record<LanguageCode,string>>)[lang] ?? 'Medina', thumb: 'assets/nur-medina-wide-a452a434.jpg' },
                   { id: 'golden-dawn', label: lang === 'tr' ? 'Medine Şafak' : 'Medina Dawn', thumb: 'wallpapers/golden-dawn.jpg?v=2' },
-                  { id: 'theme-sky', label: lang === 'tr' ? 'Boğaz & Köprü' : 'Bosphorus Bridge', thumb: 'wallpapers/twilight-dome.jpg?v=2' },
                 ] as const
               ).map((wp) => (
                 <button
@@ -1300,6 +1332,16 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   <span>{wp.label}</span>
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => wallpaperInputRef.current?.click()}
+                className={`px-2.5 py-1 rounded-xl text-[10px] font-bold border inline-flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer transition-all ${
+                  wallpaperPreset === 'custom' && customWallpaper ? 't-accent-btn border-transparent shadow-sm' : 't-card'
+                }`}
+              >
+                <ImageIcon className="w-3.5 h-3.5" />
+                <span>{lang === 'tr' ? 'Fotoğraf Ekle' : 'Add Photo'}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -1321,16 +1363,6 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>{lang === 'tr' ? 'Ayet / Hadis Ekle' : 'Add Verse / Hadith'}</span>
               </button>
-              <button
-                type="button"
-                onClick={() => wallpaperInputRef.current?.click()}
-                className={`px-2.5 py-1 rounded-xl text-[10px] font-bold border inline-flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer transition-all ${
-                  wallpaperPreset === 'custom' && customWallpaper ? 't-accent-btn border-transparent shadow-sm' : 't-card'
-                }`}
-              >
-                <ImageIcon className="w-3.5 h-3.5" />
-                <span>{lang === 'tr' ? 'Fotoğraf Ekle' : 'Add Photo'}</span>
-              </button>
               <input
                 ref={wallpaperInputRef}
                 type="file"
@@ -1345,14 +1377,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
 
       {/* GÖRÜNÜM 5: SAAT KADRANI (TEMAYA TAM UYUMLU DÖNER KADRAN + VAKİTLER — RESİM 2 SAĞ) */}
       {subView === 'today' && homeLayout === 'kadran' && (() => {
-        const nextIdx = PRAYER_META.findIndex((p) => p.key === nextInfo.key);
-        const prevKey = nextIdx > 0 ? PRAYER_META[nextIdx - 1].key : 'isha';
-        const prevTime = todayTimes[prevKey];
-        const totalWindowMs = Math.max(60_000, Math.abs(nextInfo.time.getTime() - prevTime.getTime()));
-        const progress = Math.max(0.08, Math.min(0.98, 1 - nextInfo.remainingMs / totalWindowMs));
-        const radius = 92;
-        const circumference = 2 * Math.PI * radius;
-        const dashOffset = circumference * (1 - progress);
+        const clockTime = now.toLocaleTimeString('en-GB', { timeZone: city.timeZone, hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+        const [hour, minute] = clockTime.split(':').map(Number);
         return (
           <div className="nur-kadran-card t-hero rounded-3xl p-5 sm:p-6 border border-white/15 shadow-xl space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1371,53 +1397,16 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             </div>
 
             <div className="flex flex-col items-center justify-center py-1">
-              <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
-                <svg viewBox="0 0 220 220" className="w-full h-full -rotate-90">
-                  <circle cx="110" cy="110" r={radius} fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="3.5" />
-                  {Array.from({ length: 12 }).map((_, i) => {
-                    const angle = (i * 30 * Math.PI) / 180;
-                    const x1 = 110 + Math.cos(angle) * 77;
-                    const y1 = 110 + Math.sin(angle) * 77;
-                    const x2 = 110 + Math.cos(angle) * 86;
-                    const y2 = 110 + Math.sin(angle) * 86;
-                    return (
-                      <line
-                        key={i}
-                        x1={x1}
-                        y1={y1}
-                        x2={x2}
-                        y2={y2}
-                        stroke="currentColor"
-                        strokeOpacity="0.45"
-                        strokeWidth={i % 3 === 0 ? '2.5' : '1.4'}
-                        strokeLinecap="round"
-                      />
-                    );
-                  })}
-                  <circle
-                    cx="110"
-                    cy="110"
-                    r={radius}
-                    fill="none"
-                    stroke="var(--nur-menu-gold, #E4C477)"
-                    strokeWidth="6.5"
-                    strokeLinecap="round"
-                    strokeDasharray={circumference}
-                    strokeDashoffset={dashOffset}
-                  />
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-5">
-                  <span className="text-xs opacity-90 font-semibold">
-                    {nextInfo.label} {lang === 'tr' ? 'vaktine kalan' : ui.nextPrayer}
-                  </span>
-                  <div className="text-4xl sm:text-5xl font-black tracking-wider font-mono mt-1" style={{ color: 'var(--nur-menu-gold, #E4C477)' }}>
-                    {formatCountdown(nextInfo.remainingMs)}
-                  </div>
-                  <span className="text-xs opacity-85 mt-1.5 font-semibold">
-                    {nextInfo.label} • {formatTimeInZone(nextInfo.time, city.timeZone)}
-                  </span>
-                </div>
-              </div>
+              <svg viewBox="0 0 240 240" role="img" aria-label={city.name + ' ' + clockTime} className="nur-ayasofya-clock">
+                <defs>
+                  <linearGradient id="clockGold" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#735323"/><stop offset=".33" stopColor="#f4d486"/><stop offset=".67" stopColor="#ad792d"/><stop offset="1" stopColor="#ecd18f"/></linearGradient>
+                </defs>
+                <image href={resolvePublicAssetUrl('wallpapers/ayasofya-clock.webp')} width="240" height="240"/>
+                <path d="M117 124 L116 94 L120 61 L124 94 L123 124 Z" fill="url(#clockGold)" stroke="#765427" transform={`rotate(${hour%12*30+minute/2} 120 120)`}/>
+                <path d="M118 126 L117.5 89 L120 33 L122.5 89 L122 126 Z" fill="url(#clockGold)" stroke="#765427" transform={`rotate(${minute*6} 120 120)`}/>
+                <circle cx="120" cy="120" r="6" fill="url(#clockGold)" stroke="#674b26"/>
+              </svg>
+              <p className="text-center text-xs font-bold">{nextInfo.label} · {formatTimeInZone(nextInfo.time,city.timeZone)} · {formatCountdown(nextInfo.remainingMs)}</p>
             </div>
 
             <div className="grid grid-cols-3 border-t border-white/15 pt-2">
@@ -1515,6 +1504,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             ? resolvePublicAssetUrl('wallpapers/mosque-night.jpg?v=3')
             : wallpaperPreset === 'kaaba'
             ? resolvePublicAssetUrl('wallpapers/kaaba-aerial.jpg?v=2')
+            : wallpaperPreset === 'kaaba-night' ? resolvePublicAssetUrl('wallpapers/kaaba-night.jpg')
+            : wallpaperPreset === 'kaaba-tawaf' ? resolvePublicAssetUrl('assets/nur-kaaba-wide-8fa8988c.jpg')
+            : wallpaperPreset === 'medina-court' ? resolvePublicAssetUrl('assets/nur-medina-wide-a452a434.jpg')
             : wallpaperPreset === 'golden-dawn'
             ? resolvePublicAssetUrl('wallpapers/golden-dawn.jpg?v=2')
             : resolvePublicAssetUrl('wallpapers/twilight-dome.jpg?v=2');
@@ -1685,37 +1677,6 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         );
       })()}
 
-      {/* GÜN ŞERİDİ İLERLEME ÇUBUĞU (RESİM 1 SAĞ — SADECE "GÜN ŞERİDİ" GÖRÜNÜMÜNDE) */}
-      {subView === 'today' && homeLayout === 'gun-seridi' && (() => {
-        const nextIdx = PRAYER_META.findIndex((p) => p.key === nextInfo.key);
-        return (
-          <div className="t-card rounded-2xl px-4 py-3 border flex items-center justify-between gap-1">
-            {PRAYER_META.map((item, idx) => {
-              const isPast = nextIdx > idx;
-              const isNext = nextIdx === idx;
-              return (
-                <React.Fragment key={item.key}>
-                  <div className="flex flex-col items-center gap-1 min-w-0">
-                    <span
-                      className={`w-3.5 h-3.5 rounded-full transition-all border-2 ${
-                        isNext ? 'scale-125 shadow-sm' : isPast ? 't-accent-btn border-transparent' : 't-subtle border-current/25'
-                      }`}
-                      style={isNext ? { backgroundColor: 'var(--nur-menu-gold, #E4C477)', borderColor: 'var(--accent)' } : undefined}
-                    />
-                    <span className={`text-[9px] font-bold truncate ${isNext ? 'opacity-100' : 'opacity-65'}`}>
-                      {prayerLabels[item.key].split(' ')[0]}
-                    </span>
-                  </div>
-                  {idx < PRAYER_META.length - 1 && (
-                    <div className={`flex-1 h-1 rounded-full ${isPast ? 't-accent-btn' : 'bg-current/15'}`} />
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        );
-      })()}
-
       {/* SIRADAKİ VAKİT / SADE LİSTE GÖRÜNÜMÜ (RESİM 1 ORTA & RESİM 2 SOL) */}
       {subView === 'today' && homeLayout === 'siradaki' && (
         <div className="nur-siradaki-list t-card rounded-2xl border overflow-hidden divide-y divide-current/10 shadow-sm">
@@ -1765,7 +1726,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       )}
 
       {/* BUGÜNÜN 6 NAMAZ VAKTİ KARTLARI (DENGELİ, GÜN ŞERİDİ VE GÖKYÜZÜ GÖRÜNÜMLERİNDE) */}
-      {subView === 'today' && (homeLayout === 'dengeli' || homeLayout === 'gun-seridi' || homeLayout === 'gokyuzu') && (
+      {subView === 'today' && (homeLayout === 'gokyuzu') && (
         <div className="nur-prayer-grid grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
           {PRAYER_META.map((item) => {
             const Icon = item.icon;
@@ -1860,7 +1821,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           <button
             type="button"
             onClick={() => {
-              if (soundMode === 'silent') {
+              if (needsSetup) {
+                setupAction();
+              } else if (soundMode === 'silent') {
+                setBgNotificationsEnabled(true);
                 handleRequestNotifications();
                 setSoundMode('adhan');
               } else {
@@ -1869,9 +1833,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 setSoundMode('silent');
               }
             }}
-            title={soundMode === 'silent' ? 'Ezan Kapalı — Açmak için tıklayın' : 'Ezan Açık — Sessize almak için tıklayın'}
+            title={needsSetup ? setup.label : soundMode === 'silent' ? 'Ezan Kapalı — Açmak için tıklayın' : 'Ezan Açık — Sessize almak için tıklayın'}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
-              soundMode === 'silent'
+              (needsSetup || soundMode === 'silent')
                 ? isSerene
                   ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
                   : 'bg-rose-500/15 text-rose-300 border-rose-400/35 hover:bg-rose-500/25'
@@ -1880,7 +1844,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35 hover:bg-emerald-500/25'
             }`}
           >
-            {soundMode === 'silent' ? (
+            {needsSetup ? <span>{setup.label}</span> : soundMode === 'silent' ? (
               <>
                 <VolumeX className="w-3.5 h-3.5" />
                 <span>{lang === 'tr' ? 'Ezan Kapalı' : lang === 'de' ? 'Adhan Aus' : lang === 'ar' ? 'الأذان صامت' : lang === 'fr' ? 'Adhan coupé' : lang === 'es' ? 'Adhan silenciado' : 'Adhan Off'}</span>
@@ -1937,6 +1901,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       </nav>
 
       {/* Alarm permission/test and calculation details remain accessible in settings. */}
+      {subView === 'ayarlar' && isIOSPrayerAlarm() && (
+        setup ? <button type="button" className="t-accent-btn rounded-lg px-3 py-2 text-xs font-bold" onClick={setupAction}>{setup.label}</button>
+          : <IOSAlertTest lang={lang} silent={soundMode === 'silent'} />
+      )}
       {subView === 'ayarlar' && isNativePrayerAlarm() && <NativeEzanControls lang={lang} enabled={bgNotificationsEnabled} />}
       {subView === 'ayarlar' && (
         <div className="flex flex-wrap items-center gap-2">
@@ -2336,7 +2304,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               ))}
             </div>
 
-            {/* MÜEZZİN VE EZAN ÖRNEKLERİ (TÜRKİYE • SUUDİ ARABİSTAN • MISIR — DURDURANA KADAR ÇALAR) */}
+            {/* MÜEZZİN VE EZAN ÖRNEKLERİ (TÜRKİYE • MISIR — DURDURANA KADAR ÇALAR) */}
             <div
               className={`rounded-2xl p-4 sm:p-5 border space-y-4 ${
                 isSerene ? 'bg-white border-[#DDD6C7]' : 'bg-[#131314] border-[#333538]'
@@ -2345,7 +2313,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-extrabold text-sm">
-                    🎙️ İmam / Müezzin ve Ezan Örnekleri (Türkiye • Mekke/Medine • Mısır)
+                    🎙️ İmam / Müezzin ve Ezan Örnekleri (Türkiye • Mısır)
                   </h4>
                   <p className="text-[11px] opacity-75 mt-0.5">
                     İstediğiniz imamın ezan örneğini dinleyin — siz <strong>Durdur</strong> tuşuna basana kadar kesintisiz çalar.
@@ -2375,8 +2343,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               </div>
 
               <div className="space-y-3">
-                {(['Türkiye', 'Suudi Arabistan', 'Mısır'] as const).map((country) => {
-                  const flag = country === 'Türkiye' ? '🇹🇷' : country === 'Mısır' ? '🇪🇬' : '🇸🇦';
+                {(['Türkiye', 'Mısır'] as const).map((country) => {
+                  const flag = country === 'Türkiye' ? '🇹🇷' : '🇪🇬';
                   const countryTracks = ADHAN_TRACKS.filter((t) => t.country === country);
                   return (
                     <div key={`inline-${country}`} className="space-y-2">
@@ -2886,15 +2854,15 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         </div>
       )}
 
-      {/* SEKME 2: 8 FARKLI GERÇEK EZAN OKUNUŞU (TÜRKİYE, SUUDİ ARABİSTAN, MISIR) */}
+      {/* SEKME 2: 6 FARKLI GERÇEK EZAN OKUNUŞU (TÜRKİYE, MISIR) */}
       {subView === 'ezanlar' && (
         <div className="space-y-5">
           <div>
             <h3 className={`text-xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-              8 Farklı Gerçek Ezan Okunuşu
+              6 Farklı Gerçek Ezan Okunuşu
             </h3>
             <p className="text-xs opacity-75">
-              Türkiye’den 4 (Hafız Muhsin Kara’nın 2 farklı makamı dahil), Suudi Arabistan’dan 2 ve Mısır’dan 2
+              Türkiye’den 4 (Hafız Muhsin Kara’nın 2 farklı makamı dahil) ve Mısır’dan 2
               gerçek ezan kaydı — çevrimdışı ve anında çalışır. Dilediğinizi dinleyin, varsayılan yapın veya her vakte ayrı müezzin atayın.
             </p>
           </div>
@@ -2954,7 +2922,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             </div>
           </div>
 
-          {(['Türkiye', 'Suudi Arabistan', 'Mısır'] as const).map((country) => {
+          {(['Türkiye', 'Mısır'] as const).map((country) => {
             const countryTracks = ADHAN_TRACKS.filter((t) => t.country === country);
             return (
             <div key={country} className="space-y-2.5">
@@ -3138,7 +3106,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 className="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white flex items-center space-x-1.5 cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
-                <span>WhatsApp’ta Paylaş</span>
+                <span>{getShareLabels(lang).whatsapp}</span>
               </button>
             </div>
           </div>
@@ -3223,7 +3191,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             <div>
               <h3 className="text-xl font-extrabold flex items-center space-x-2">
                 <Building2 className="w-5 h-5 text-emerald-600" />
-                <span>{ui.nearbyMosquesTitle} ({city.name})</span>
+                <span>{ui.nearbyMosquesTitle}</span>
               </h3>
               <p className="text-xs opacity-75">
                 Konumunuza en yakın cami ve mescitleri mesafeye göre sıralar ve tek tıkla yol tarifi açar.
@@ -3237,7 +3205,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   type="button"
                   onClick={() => {
                     setMosqueRadiusKm(km);
-                    fetchNearbyMosques(km);
+
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
                     mosqueRadiusKm === km
@@ -3253,7 +3221,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 </button>
               ))}
               <a
-                href={`https://www.google.com/maps/search/mosque+cami/@${city.lat},${city.lng},14z`}
+                href={mosqueOrigin ? `https://www.google.com/maps/search/mosque/@${mosqueOrigin.lat},${mosqueOrigin.lng},14z` : "https://www.google.com/maps/search/?api=1&query=mosque"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white inline-flex items-center space-x-1.5"
@@ -3274,7 +3242,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             <div className="py-10 flex flex-col items-center justify-center space-y-2">
               <Loader2 className="w-7 h-7 animate-spin text-emerald-600" />
               <div className="text-xs font-bold opacity-80">
-                {city.name} çevresindeki camiler aranıyor ({mosqueRadiusKm} km)...
+                {ui.nearbyMosquesTitle} ({mosqueRadiusKm} km)…
               </div>
             </div>
           ) : mosquesError ? (
