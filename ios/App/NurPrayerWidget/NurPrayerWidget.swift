@@ -22,6 +22,11 @@ private struct Schedule: Codable {
     let quote: WidgetQuote?
     let events: [Prayer]
 
+    var generatedAt: Double? = nil
+    var labels: [String: String]? = nil
+    func label(_ key: String, _ fallback: String) -> String {
+        labels?[key] ?? fallback
+    }
     var calendar: Calendar {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = TimeZone(identifier: zone) ?? .current
@@ -103,7 +108,7 @@ private struct Provider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (Entry) -> Void) {
         let loaded = load()
-        completion(Entry(date: Date(), schedule: loaded, isPreview: context.isPreview || loaded == nil))
+        completion(Entry(date: Date(), schedule: loaded, isPreview: context.isPreview))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> Void) {
@@ -229,7 +234,7 @@ private struct PrayerView: View {
                         Text(s.time(next.date)).font(.caption.bold()).monospacedDigit()
                     }
                     HStack(spacing: 4) {
-                        Text(tr ? "Kalan" : "In").font(.caption2).opacity(0.8)
+                        Text((entry.activeSchedule?.labels?["remain"] ?? (tr ? "Kalan" : "In"))).font(.caption2).opacity(0.8)
                         Text(next.date, style: .timer)
                             .font(.system(size: 16, weight: .heavy, design: .rounded))
                             .monospacedDigit()
@@ -240,7 +245,7 @@ private struct PrayerView: View {
             } else {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Nur-u Dua & Ezan").font(.caption.bold())
-                    Text(tr ? "Vakitler için uygulamayı açın" : "Open app to sync times").font(.caption2)
+                    Text((entry.activeSchedule?.labels?["open"] ?? (tr ? "Vakitler için uygulamayı açın" : "Open app to sync times"))).font(.caption2)
                 }
             }
         }
@@ -308,7 +313,7 @@ private struct PrayerView: View {
                         .padding(.top, 1)
                 }
             } else {
-                Text(tr ? "Vakitleri güncellemek için uygulamayı açın" : "Open app to update prayer times")
+                Text((entry.activeSchedule?.labels?["open"] ?? (tr ? "Vakitleri güncellemek için uygulamayı açın" : "Open app to update prayer times")))
                     .font(.caption)
                     .foregroundColor(NurPalette.cream)
                     .fixedSize(horizontal: false, vertical: true)
@@ -327,7 +332,7 @@ private struct PrayerView: View {
                     sixPrayerGrid(next: next, schedule: s)
                 }
             } else {
-                Text(tr ? "Vakitleri güncellemek için uygulamayı açın" : "Open app to update prayer times")
+                Text((entry.activeSchedule?.labels?["open"] ?? (tr ? "Vakitleri güncellemek için uygulamayı açın" : "Open app to update prayer times")))
                     .font(.caption)
                     .foregroundColor(NurPalette.cream)
             }
@@ -345,7 +350,7 @@ private struct PrayerView: View {
                     sixPrayerGrid(next: next, schedule: s)
                 }
             } else {
-                Text(tr ? "Vakitleri güncellemek için uygulamayı açın" : "Open app to update prayer times")
+                Text((entry.activeSchedule?.labels?["open"] ?? (tr ? "Vakitleri güncellemek için uygulamayı açın" : "Open app to update prayer times")))
                     .font(.caption)
                     .foregroundColor(NurPalette.cream)
             }
@@ -356,7 +361,7 @@ private struct PrayerView: View {
                     Image(systemName: "sparkles")
                         .font(.system(size: 10, weight: .bold))
                         .foregroundColor(NurPalette.gold)
-                    Text(tr ? "Gönül Ayeti / Hadisi" : "Daily Verse / Hadith")
+                    Text((entry.activeSchedule?.labels?["daily"] ?? (tr ? "Gönül Ayeti / Hadisi" : "Daily Verse / Hadith")))
                         .font(.system(size: 10.5, weight: .bold))
                         .foregroundColor(NurPalette.gold)
                     Spacer(minLength: 0)
@@ -425,7 +430,7 @@ private struct PrayerView: View {
     private func heroRow(next: Prayer, schedule: Schedule) -> some View {
         HStack(alignment: .center, spacing: 8) {
             VStack(alignment: .leading, spacing: 1) {
-                Text((tr ? "Sıradaki vakit" : "Next prayer") + " · " + next.label)
+                Text(((entry.activeSchedule?.labels?["next"] ?? (tr ? "Sıradaki vakit" : "Next prayer"))) + " · " + next.label)
                     .font(.system(size: 10.5, weight: .bold))
                     .foregroundColor(NurPalette.muted)
                     .lineLimit(1)
@@ -436,7 +441,7 @@ private struct PrayerView: View {
             }
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 1) {
-                Text(tr ? "Vakte Kalan" : "Remaining")
+                Text((entry.activeSchedule?.labels?["remain"] ?? (tr ? "Vakte Kalan" : "Remaining")))
                     .font(.system(size: 9.5, weight: .semibold))
                     .foregroundColor(NurPalette.muted)
                 Text(next.date, style: .timer)
@@ -492,7 +497,7 @@ private struct DailyVerseView: View {
                 Image(systemName: "book.closed.fill")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundColor(NurPalette.gold)
-                Text(tr ? "Gönül Ayeti" : "Daily Verse")
+                Text((entry.activeSchedule?.labels?["verse"] ?? (tr ? "Gönül Ayeti" : "Daily Verse")))
                     .font(.system(size: 11, weight: .bold))
                     .foregroundColor(NurPalette.gold)
                     .lineLimit(1)

@@ -13,13 +13,13 @@ private struct WatchWidgetProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (WatchWidgetEntry) -> Void) {
-        let s = NurWatchStore.load() ?? WatchSchedule.sample()
+        let s = NurWatchStore.load() ?? (context.isPreview ? WatchSchedule.sample() : WatchSchedule.waiting())
         completion(WatchWidgetEntry(date: Date(), schedule: s))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WatchWidgetEntry>) -> Void) {
         let now = Date()
-        let s = NurWatchStore.load() ?? WatchSchedule.sample(now: now)
+        let s = NurWatchStore.load() ?? WatchSchedule.waiting()
         var dates = [now]
         let limit = now.addingTimeInterval(24 * 60 * 60)
         dates += s.events.map(\.date).filter { $0 > now && $0 < limit }.map { $0.addingTimeInterval(1) }
@@ -126,7 +126,7 @@ private struct WatchPrayerComplicationView: View {
                         .monospacedDigit()
                 }
                 HStack(spacing: 4) {
-                    Text(entry.schedule.isTurkish ? "Kalan" : "In")
+                    Text(entry.schedule.label("remain", entry.schedule.isTurkish ? "Kalan" : "In"))
                         .font(.caption2)
                         .opacity(0.78)
                     Text(next.date, style: .timer)
@@ -144,7 +144,7 @@ private struct WatchPrayerComplicationView: View {
         } else {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Nur-u Dua & Ezan").font(.caption.bold())
-                Text(entry.schedule.isTurkish ? "Vakitler için iPhone’u açın" : "Open iPhone app").font(.caption2)
+                Text(entry.schedule.label("openPhone", entry.schedule.isTurkish ? "Vakitler için iPhone’u açın" : "Open iPhone app")).font(.caption2)
             }
             .modifier(WatchWidgetContainerModifier())
         }
@@ -161,7 +161,7 @@ private struct WatchVerseComplicationView: View {
                 Image(systemName: "sparkles")
                     .font(.system(size: 9.5, weight: .bold))
                     .foregroundColor(NurWatchPalette.gold)
-                Text(entry.schedule.isTurkish ? "Gönül Ayeti" : "Daily Verse")
+                Text(entry.schedule.label("verse", entry.schedule.isTurkish ? "Gönül Ayeti" : "Daily Verse"))
                     .font(.system(size: 10.5, weight: .bold))
                     .foregroundColor(NurWatchPalette.gold)
             }

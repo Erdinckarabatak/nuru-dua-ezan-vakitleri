@@ -1,3 +1,6 @@
+import { prayerHomeText } from '../data/prayerHomeText';
+import { IBADET_TRACKER_EVENT, loadIbadetTracker } from './ibadetTracker';
+import { appleText, appleQuote } from '../data/applePrayerText';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Coordinates, PrayerTimes, Qibla } from 'adhan';
 import { ADHAN_TRACKS, activeAdhanId, availablePrayerTracks, detectInitialCityFromTimezone, distanceToKaabaKm, type CityLocation } from '../data/adhanData';
@@ -106,6 +109,9 @@ export function readWidgetQuote(lang: LanguageCode, now = new Date()): WidgetQuo
   } catch {}
   const dayIndex = Math.floor(now.getTime() / 86400000) % DEFAULT_WIDGET_QUOTES.length;
   const pick = DEFAULT_WIDGET_QUOTES[Math.abs(dayIndex)];
+  if (Capacitor.getPlatform() === 'ios' && lang !== 'tr' && lang !== 'en') {
+    return { arabic: pick.arabic, ...appleQuote(lang, Math.abs(dayIndex)) };
+  }
   const isTr = lang === 'tr';
   return {
     arabic: pick.arabic,
@@ -162,7 +168,7 @@ export async function runNativePrayerTest(){
   const {cfg,track}=settings();
   const options = {mode: cfg.soundMode, asset: assetFor(track)};
   if (isIOSPrayerAlarm()) {
-    return IOSWidget.testPrayerAlert({...options, body: readAppLanguage() === 'tr' ? 'Ezan bildirim testi' : 'Prayer alert test'});
+    return IOSWidget.testPrayerAlert({...options, body: appleText(readAppLanguage()).test});
   }
   return NativePrayer.test(options);
 }
@@ -190,8 +196,12 @@ export function createWidgetEvents(now:Date,s:ReturnType<typeof settings>,lang:L
   return rows.sort((a,b)=>a.at-b.at);
 }
 const LABELS={fajr:'İmsak / Sabah',dhuhr:'Öğle',asr:'İkindi',maghrib:'Akşam',isha:'Yatsı'} as const;
-export function createNativePrayerEvents(now:Date, s:ReturnType<typeof settings>, days=60):Event[] {
+export function createNativePrayerEvents(now:Date, s:ReturnType<typeof settings>, days=60, iosLang?:LanguageCode):Event[] {
   const {city,cfg,offsets,alerts,per,track}=s;
+  const ui = iosLang ? getUi(iosLang) : undefined;
+  const ios = iosLang ? prayerHomeText(iosLang) : undefined;
+  const names = ui ? {fajr:ui.prayerFajr,dhuhr:ui.prayerDhuhr,asr:ui.prayerAsr,maghrib:ui.prayerMaghrib,isha:ui.prayerIsha} : undefined;
+  const prayerText = iosLang ? appleText(iosLang).prayer : undefined;
   if(!cfg.bgNotificationsEnabled)return [];
   const coords=new Coordinates(city.lat,city.lng);
   const params=buildAdhanParams(cfg.method,cfg.madhhab,cfg.highLat,coords,offsets);
@@ -205,18 +215,48 @@ export function createNativePrayerEvents(now:Date, s:ReturnType<typeof settings>
     for(const k of Object.keys(LABELS) as (keyof typeof LABELS)[]){
       if(!alerts[k])continue;
       const at=pt[k].getTime();
-      add(at,'prayer',LABELS[k]+' vakti girdi — '+city.name,'Namaz vakti. Nur-u Dua',cfg.soundMode,assetFor(per[k]||track));
-      if(cfg.preAlertMin>0)add(at-cfg.preAlertMin*60000,'reminder',LABELS[k]+' vaktine '+cfg.preAlertMin+' dk kaldı — '+city.name,'Namaz hazırlığı için vakit yaklaşıyor.','silent');
+      const name = names?.[k];
+      add(at,'prayer',(name || LABELS[k]+' vakti girdi')+' — '+city.name,(prayerText || 'Namaz vakti')+'. Nur-u Dua',cfg.soundMode,assetFor(per[k]||track));
+      if(cfg.preAlertMin>0) {
+        const title = ios && name ? name + ' · ' + ios.before.replace('#',String(cfg.preAlertMin)) : LABELS[k]+' vaktine '+cfg.preAlertMin+' dk kaldı';
+        add(at-cfg.preAlertMin*60000,'reminder',title+' — '+city.name,ui?.preAlertLabel || 'Namaz hazırlığı için vakit yaklaşıyor.','silent');
+      }
     }
     if(cfg.kerahetAlert){
       const mode=cfg.soundMode==='silent'?'silent':'chime';
-      add(pt.sunrise.getTime(),'reminder','Güneş doğuşu uyarısı — '+city.name,'Kerahet vakti başladı.',mode);
-      add(pt.dhuhr.getTime()-45*60000,'reminder','Öğle öncesi uyarısı — '+city.name,'Kerahet vakti başladı.',mode);
-      add(pt.maghrib.getTime()-45*60000,'reminder','Akşam öncesi uyarısı — '+city.name,'Kerahet vakti başladı.',mode);
+      const karahat = (at:number, name:string, fallback:string) => {
+        const title = ios ? ios.karahat : fallback;
+        add(at,'reminder',title+' — '+city.name,ios ? name : 'Kerahet vakti başladı.',mode);
+      };
+      const prior = ios?.before.replace('#','45');
+      karahat(pt.sunrise.getTime(),ui?.prayerSunrise || '', 'Güneş doğuşu uyarısı');
+      karahat(pt.dhuhr.getTime()-45*60000,ui?.prayerDhuhr+' · '+prior,'Öğle öncesi uyarısı');
+      karahat(pt.maghrib.getTime()-45*60000,ui?.prayerMaghrib+' · '+prior,'Akşam öncesi uyarısı');
     }
   }
   return events.sort((a,b)=>a.at-b.at);
 }
+export function applePrayerEvents(now:Date, s:ReturnType<typeof settings>, lang:LanguageCode) {
+  const rows = createNativePrayerEvents(now, s, 60, lang);
+  // One alert per instant. An adhan always wins, even if two reminders coincide.
+  const byTime = new Map<number,Event>();
+  for (const row of rows) {
+    const previous = byTime.get(row.at);
+    if (!previous || row.kind === 'prayer') byTime.set(row.at, row);
+    else if (previous.kind === 'reminder') {
+      byTime.set(row.at, {...previous, body: row.title, mode: row.mode === 'silent' ? previous.mode : row.mode});
+    }
+  }
+  const unique = Array.from(byTime.values());
+  // Prioritize seven days of the five main prayers. The remaining slots go to
+  // the next reminders and prayers in chronological order. iOS reserves one test slot.
+  const primary = unique.filter(e=>e.kind==='prayer' && e.at < now.getTime()+7*86400000);
+  const reserved = new Set(primary.map(e=>e.at));
+  const other = unique.filter(e=>!reserved.has(e.at));
+  return [...primary, ...other].slice(0,64);
+
+}
+
 export function startNativePrayerSync(){
   const android=isNativePrayerAlarm(),ios=isIOSPrayerAlarm();
   if(!android&&!ios)return;
@@ -227,11 +267,13 @@ export function startNativePrayerSync(){
     queue=queue.then(async()=>{
       const s=settings(),now=new Date(), day=prayerCalendarDate(now,s.city.timeZone);
       const lang=readAppLanguage();
-      const hijri=formatWidgetHijri(now,lang,s.city.timeZone);
+      const hijri=ios ? getHijriDateString(now,lang,s.city.timeZone) : formatWidgetHijri(now,lang,s.city.timeZone);
       const quote=readWidgetQuote(lang,now);
       const qiblaDeg=Math.round(Qibla(new Coordinates(s.city.lat,s.city.lng))*10)/10;
       const kaabaKm=Math.round(distanceToKaabaKm(s.city.lat,s.city.lng));
-      const key=JSON.stringify([s,day.toDateString(),lang,hijri,quote,qiblaDeg]);
+      const tracker = ios ? loadIbadetTracker() : null;
+      const paused = Boolean(tracker?.excusedMode && tracker.pauseAlertsInExcused);
+      const key=JSON.stringify([s,day.toDateString(),lang,hijri,quote,qiblaDeg,paused]);
       if(!force&&key===fingerprint)return;
       const stopPlayback=previousMode!==undefined&&previousMode!==s.cfg.soundMode;
       if(android){
@@ -239,8 +281,10 @@ export function startNativePrayerSync(){
         await NativePrayer.replaceSchedule({events,enabled:s.cfg.bgNotificationsEnabled,stopPlayback});
         await NativePrayer.updateWidget({events:createWidgetEvents(now,s,lang,60,true),city:s.city.name,zone:s.city.timeZone,lang,hijri,quote});
       }else if(ios){
-        await IOSWidget.schedulePrayerAlerts({events:createNativePrayerEvents(now,s).filter(e=>e.kind==='prayer').slice(0,64)});
-        await IOSWidget.update({payload:JSON.stringify({events:createWidgetEvents(now,s,lang,14,true),city:s.city.name,zone:s.city.timeZone,lang,hijri,quote,qiblaDeg,kaabaKm})});
+        await Promise.all([
+            IOSWidget.update({payload:JSON.stringify({generatedAt:now.getTime(),labels:appleText(lang),events:createWidgetEvents(now,s,lang,14,true),city:s.city.name,zone:s.city.timeZone,lang,hijri,quote,qiblaDeg,kaabaKm})}),
+            IOSWidget.schedulePrayerAlerts({events:paused ? [] : applePrayerEvents(now,s,lang)}),
+        ]);
       }
       previousMode=s.cfg.soundMode;fingerprint=key;
     }).catch(e=>console.warn('Prayer schedule sync failed',e)).finally(() => {
@@ -249,13 +293,14 @@ export function startNativePrayerSync(){
   };
   const changed=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>refresh(),180);};
   const resume=()=>{if(document.visibilityState==='visible')refresh(true);};
+  if(ios)window.addEventListener(IBADET_TRACKER_EVENT,changed);
   window.addEventListener(CONFIG_CHANGED,changed);
   window.addEventListener(EZAN_SETTINGS_EVENT,changed);
   window.addEventListener('focus',resume);
   document.addEventListener('visibilitychange',resume);
   const interval=window.setInterval(()=>refresh(),60000);
   refresh();
-  return ()=>{active=false;window.clearTimeout(timer);window.clearInterval(interval);window.removeEventListener(CONFIG_CHANGED,changed);window.removeEventListener(EZAN_SETTINGS_EVENT,changed);window.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',resume);};
+  return ()=>{active=false;window.clearTimeout(timer);window.clearInterval(interval);if(ios)window.removeEventListener(IBADET_TRACKER_EVENT,changed);window.removeEventListener(CONFIG_CHANGED,changed);window.removeEventListener(EZAN_SETTINGS_EVENT,changed);window.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',resume);};
 }
 
 // The mini panel is read-only: it never starts a second alarm scheduler.

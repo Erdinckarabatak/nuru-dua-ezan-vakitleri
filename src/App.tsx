@@ -1,3 +1,4 @@
+import { prayerHomeText } from './data/prayerHomeText';
 import { libraryLabel } from './data/duaLibraryLabels';
 import { getShareLabels } from './data/shareMessages';
 import { LanguageContext } from './data/languageContext';
@@ -95,7 +96,7 @@ import {
   smartSearchUnifiedDuas,
   UnifiedDua,
 } from './utils/duaHub';
-import { isNativePrayerAlarm, startNativePrayerSync, requestPrayerNotificationPermission } from './utils/nativePrayerAlarm';
+import { isNativePrayerAlarm, notifyPrayerConfigChanged, startNativePrayerSync, requestPrayerNotificationPermission } from './utils/nativePrayerAlarm';
 import { EzanProgramPanel } from './components/EzanProgramPanel';
 import { KaabaLivePanel } from './components/KaabaLivePanel';
 import { ADHAN_TRACKS, availablePrayerTracks, detectInitialCityFromTimezone } from './data/adhanData';
@@ -201,11 +202,14 @@ const TASBIH_PRESETS = [
 export default function App() {
   const [lang, setLang] = useState<LanguageCode>(readAppLanguage);
   const ui = getUi(lang);
+  const copy = useMemo(() => prayerHomeText(lang), [lang]);
+  const iosApp = Capacitor.getPlatform() === 'ios';
   const shareLabels = getShareLabels(lang);
 
   useEffect(() => {
     try {
       localStorage.setItem('nur_app_lang', lang);
+      if (Capacitor.getPlatform() === 'ios') notifyPrayerConfigChanged();
     } catch {}
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
@@ -556,18 +560,24 @@ export default function App() {
   };
 
   const searchCatalog = useMemo(() => Object.values(rawById), [rawById]);
-  const searchResults = useMemo(
-    () => smartSearchUnifiedDuas(searchCatalog, searchQuery, searchSourceFilter),
-    [searchCatalog, searchQuery, searchSourceFilter]
-  );
-
-  const searchTopicCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const tag of ['sıkıntı', 'şifa', 'borç', 'rızık', 'sabah', 'nazar', 'aile', 'tövbe', 'sınav', 'yolculuk']) {
-      map[tag] = smartSearchUnifiedDuas(searchCatalog, tag, 'all').length;
-    }
-    return map;
-  }, [searchCatalog]);
+  const searchTopics = useMemo(() => copy.topics.split(','), [copy]);
+  // Topic buttons use stable catalogue IDs, even when a translation uses a synonym.
+  const topicIndex = useMemo(() => {
+    const base = lang === 'tr' ? searchCatalog : Object.values(buildUnifiedDeduplicatedCatalog('tr').rawById);
+    const keys = prayerHomeText('tr').topics.split(',');
+    return searchTopics.map((label, i) => {
+      const ids = smartSearchUnifiedDuas(base, keys[i], 'all').map(row => row.id);
+      const localized = smartSearchUnifiedDuas(searchCatalog, label, 'all').map(row => row.id);
+      const items = [...new Set([...ids, ...localized])].map(id => rawById[id]).filter(Boolean);
+      return { label, items };
+    });
+  }, [searchTopics, searchCatalog, lang, rawById]);
+  const searchResults = useMemo(() => {
+    const selected = topicIndex.find(t => t.label.toLowerCase() === searchQuery.trim().toLowerCase());
+    return selected
+      ? smartSearchUnifiedDuas(selected.items, '', searchSourceFilter)
+      : smartSearchUnifiedDuas(searchCatalog, searchQuery, searchSourceFilter);
+  }, [searchCatalog, searchQuery, searchSourceFilter, topicIndex]);
 
   const favoriteDuas = useMemo(() => {
     const seen = new Set<string>();
@@ -722,7 +732,7 @@ export default function App() {
         { id: 'ezan', label: ui.navEzan, icon: Clock, badge: lang === 'tr' ? 'Canlı' : 'Live' },
         {
           id: 'dualar',
-          label: lang === 'tr' ? 'Dualar (Tüm Arşiv)' : lang === 'ar' ? 'الأدعية' : lang === 'es' ? 'Súplicas (Archivo)' : lang === 'de' ? 'Bittgebete (Archiv)' : 'Duas (All)',
+          label: prayerHomeText(lang).archive,
           icon: HeartHandshake,
           badge: '311',
         },
@@ -1716,10 +1726,10 @@ export default function App() {
                 }`}
               >
                 <div>
-                  <h2 className="text-2xl font-bold mb-1">Niyet & Hacet Rehberi (Tüm Arşivde Akıllı Arama)</h2>
+                  <h2 className="text-2xl font-bold mb-1">{lang === 'tr' ? 'Niyet & Hacet Rehberi (Tüm Arşivde Akıllı Arama)' : ui.navNiyetSearch}</h2>
                   <p className="text-xs opacity-75">
-                    Aradığınız niyet, duygu veya konuyu yazın. Kur’an, Kütüb-ü Sitte, İslam İlmihali, el-Ezkâr
-                    ve Sahabe dualarının tamamında tekrarsız olarak arama yapılır.
+                    {lang === 'tr' ? <>Aradığınız niyet, duygu veya konuyu yazın. Kur’an, Kütüb-ü Sitte, İslam İlmihali, el-Ezkâr
+                    ve Sahabe dualarının tamamında tekrarsız olarak arama yapılır.</> : copy.searchIntro}
                   </p>
                 </div>
 
@@ -1731,7 +1741,7 @@ export default function App() {
                   />
                   <input
                     type="text"
-                    placeholder="Niyet yazın (Örn: sıkıntı, şifa, borç, kunut, sabah, nazar, yolculuk, evlilik...)"
+                    placeholder={lang==='tr' ? 'Niyet yazın (Örn: sıkıntı, şifa, borç, kunut, sabah, nazar, yolculuk, evlilik...)' : copy.searchHint}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className={`w-full rounded-2xl pl-12 pr-4 py-3.5 text-sm border focus:outline-none ${
@@ -1743,8 +1753,8 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
-                  {(['sıkıntı', 'şifa', 'borç', 'rızık', 'sabah', 'nazar', 'aile', 'tövbe', 'sınav', 'yolculuk'] as const).map(
-                    (tag) => (
+                  {topicIndex.map(
+                    ({label: tag, items}) => (
                       <button
                         key={tag}
                         type="button"
@@ -1759,7 +1769,7 @@ export default function App() {
                             : 'bg-[#131314] text-[#c4c7c5] border-[#333538] hover:border-[#8ab4f8]/50'
                         }`}
                       >
-                        #{tag} ({searchTopicCounts[tag] || 0})
+                        #{tag} ({smartSearchUnifiedDuas(items, '', searchSourceFilter).length})
                       </button>
                     )
                   )}
@@ -1770,10 +1780,10 @@ export default function App() {
                   <div className="flex flex-wrap gap-1.5">
                     {(
                       [
-                        { id: 'all', label: 'Tüm Kaynaklar' },
-                        { id: 'quran', label: '📖 Kur’an-ı Kerim Ayetleri' },
-                        { id: 'hadith', label: '🌙 Peygamber Efendimiz (Hadis)' },
-                        { id: 'sahaba', label: '🕌 Sahabe & Büyük Âlimler' },
+                        { id: 'all', label: copy.allSources },
+                        { id: 'quran', label: '📖 ' + ui.quranTitle },
+                        { id: 'hadith', label: '🌙 ' + libraryLabel(lang, 'Hadisler') },
+                        { id: 'sahaba', label: '🕌 ' + copy.companions },
                       ] as const
                     ).map((sf) => (
                       <button
@@ -1793,7 +1803,7 @@ export default function App() {
                     ))}
                   </div>
                   <p className="text-xs font-semibold opacity-80">
-                    Bulunan tekrarsız dua sayısı: <strong>{searchResults.length}</strong>
+                    {copy.results} · <strong>{searchResults.length}</strong>
                   </p>
                 </div>
               </div>
@@ -1819,10 +1829,10 @@ export default function App() {
             <div className="max-w-5xl mx-auto space-y-6 animate-fadeIn pb-20">
               <div className="border-b border-current/10 pb-4">
                 <h2 className={`text-2xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-                  Esmaül Hüsna (Allah’ın 99 Güzel İsmi)
+                  {lang==='tr' ? 'Esmaül Hüsna (Allah’ın 99 Güzel İsmi)' : ui.navEsma}
                 </h2>
                 <p className="text-xs opacity-75">
-                  Allah’ın 99 güzel ismi, anlamları, faziletleri ve tavsiye edilen okuma adetleri.
+                  {lang==='tr' ? 'Allah’ın 99 güzel ismi, anlamları, faziletleri ve tavsiye edilen okuma adetleri.' : copy.namesDesc}
                 </p>
               </div>
 
@@ -1864,13 +1874,13 @@ export default function App() {
                       </p>
                       {(esma.virtue[lang] || esma.virtue['tr']) && (
                         <p className="text-[11px] opacity-70 leading-relaxed mb-3">
-                          ✨ {esma.virtue[lang] || esma.virtue['tr']}
+                          ✨ {lang !== 'tr' && lang !== 'en' && <>{copy.intention} · </>}{esma.virtue[lang] || esma.virtue['tr']}
                         </p>
                       )}
                     </div>
                     <div className="pt-3 border-t border-current/10 flex items-center justify-between gap-2">
                       <span className="text-[11px] font-semibold opacity-70">
-                        Tavsiye Okuma: {esma.dhikrCount} defa
+                        {lang==='tr' ? <>Tavsiye Okuma: {esma.dhikrCount} defa</> : <>{shareLabels.count} · {esma.dhikrCount}</>}
                       </span>
                       <button
                         type="button"
@@ -2081,7 +2091,7 @@ export default function App() {
                       arabicText={item.arabicText}
                       transliteration={item.transliteration}
                       translation={item.translation[lang] || item.translation['tr'] || item.translation['en']}
-                      source={`Hısnü'l-Müslim • ${item.category}`}
+                      source={rawById[item.id].source}
                       sourceKind="hadith"
                       note={item.occasion[lang] || item.occasion['tr']}
                       isFavorite={favorites.includes(item.id)}
@@ -2093,7 +2103,7 @@ export default function App() {
                   ))}
 
                 {libraryTab === 'ezkar' &&
-                  VERIFIED_NEW_DUAS.map((item) => (
+                  VERIFIED_NEW_DUAS.map(({id}) => rawById[id]).map((item) => (
                     <DuaCard
                       key={item.id}
                       {...item}
@@ -2702,7 +2712,7 @@ export default function App() {
             <div className="flex items-center justify-between border-b border-current/10 pb-3">
               <div>
                 <h3 className="text-lg font-extrabold">{ui.settingsTitle}</h3>
-                <p className="text-[11px] t-muted">Tüm 12 renk teması ve yazı tipleri tamamen ücretsizdir.</p>
+                <p className="text-[11px] t-muted">{lang==='tr' ? <>Tüm 12 renk teması ve yazı tipleri tamamen ücretsizdir.</> : copy.freeStyles}</p>
               </div>
               <button
                 type="button"
@@ -2720,10 +2730,10 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="text-sm font-extrabold">
-                      🕌 Ezan Vakti Ölçüsü, İş Yeri Alarmı &amp; Sessiz Mod
+                      {lang==='tr' ? <>🕌 Ezan Vakti Ölçüsü, İş Yeri Alarmı &amp; Sessiz Mod</> : ui.calcSettingsTitle}
                     </div>
                     <p className="text-[11px] t-muted">
-                      Diyanet, Fazilet Takvimi, IGMG, ISNA ölçüsünü ve iş yeri / toplantı sessiz alarm modunu buradan ayarlayın.
+                      {lang==='tr' ? <>Diyanet, Fazilet Takvimi, IGMG, ISNA ölçüsünü ve iş yeri / toplantı sessiz alarm modunu buradan ayarlayın.</> : null}
                     </p>
                   </div>
                   <button
@@ -2737,24 +2747,24 @@ export default function App() {
 
                 {/* 3 Modlu Bildirim Seçici: Tam Ezan / İş Yeri Kısa Alarmı / Sessiz */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold block">Vakit Girdiğinde Nasıl Uyarılsın?</label>
+                  <label className="text-xs font-bold block">{lang==='tr' ? <>Vakit Girdiğinde Nasıl Uyarılsın?</> : copy.choose}</label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {(
                       [
                         {
                           id: 'adhan' as EzanSoundMode,
-                          title: '🕌 Tam Ezan Oku',
-                          desc: 'Seçili müezzinle sesli ezan okur',
+                          title: iosApp ? '🕌 ' + copy.voice : '🕌 Tam Ezan Oku',
+                          desc: iosApp ? copy.voiceDetail : 'Seçili müezzinle sesli ezan okur',
                         },
                         {
                           id: 'chime' as EzanSoundMode,
-                          title: '🔔 İş Yeri Alarmı',
-                          desc: 'Ezan çalmaz, kibar kısa zil çalar',
+                          title: iosApp ? '🔔 ' + copy.chime : '🔔 İş Yeri Alarmı',
+                          desc: iosApp ? copy.chimeDetail : 'Ezan çalmaz, kibar kısa zil çalar',
                         },
                         {
                           id: 'silent' as EzanSoundMode,
-                          title: '🔇 Tamamen Sessiz',
-                          desc: 'Sıfır ses • sadece bildirim / titreşim',
+                          title: iosApp ? '🔇 ' + copy.silent : '🔇 Tamamen Sessiz',
+                          desc: iosApp ? copy.silentDetail : 'Sıfır ses • sadece bildirim / titreşim',
                         },
                       ] as const
                     ).map((m) => (
@@ -2787,9 +2797,9 @@ export default function App() {
                     className="accent-emerald-600 w-4 h-4 mt-0.5 shrink-0"
                   />
                   <div>
-                    <div className="font-bold">🔔 Arka Plan Ezan Bildirimleri (Varsayılan: Açık)</div>
+                    <div className="font-bold">{lang==='tr' ? <>🔔 Arka Plan Ezan Bildirimleri (Varsayılan: Açık)</> : copy.background}</div>
                     <div className="text-[11px] opacity-75 mt-0.5">
-                      Cihazınızda ekran kapalıyken çalışması için bildirim ve zamanlı alarm izinleri gerekir. İzinleri Ezan Vakitleri ekranından kontrol edebilirsiniz.
+                      {lang==='tr' && !iosApp ? <>Cihazınızda ekran kapalıyken çalışması için bildirim ve zamanlı alarm izinleri gerekir. İzinleri Ezan Vakitleri ekranından kontrol edebilirsiniz.</> : copy.check}
                     </div>
                   </div>
                 </label>
@@ -2803,14 +2813,14 @@ export default function App() {
                     className="accent-emerald-600 w-4 h-4"
                   />
                   <span>
-                    ⚠️ Kerahet Vakti Girince Uyar (Güneş doğuşu, öğle öncesi 45 dk ve akşam öncesi 45 dk)
+                    {lang==='tr' ? <>⚠️ Kerahet Vakti Girince Uyar (Güneş doğuşu, öğle öncesi 45 dk ve akşam öncesi 45 dk)</> : copy.karahat}
                   </span>
                 </label>
 
                 {/* Hesaplama Kurumu, İkindi Ölçüsü, Ön Uyarı ve Yüksek Enlem */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-xs font-bold block">Hesaplama Kurumu (14 Ölçü)</label>
+                    <label className="text-xs font-bold block">{lang==='tr' ? <>Hesaplama Kurumu (14 Ölçü)</> : ui.calcMethodLabel}</label>
                     <select
                       value={ezanCfg.method}
                       onChange={(e) => updateEzanCfg({ method: e.target.value as CalcMethodId })}
@@ -2825,7 +2835,7 @@ export default function App() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-bold block">İkindi Vakti Ölçüsü</label>
+                    <label className="text-xs font-bold block">{lang==='tr' ? <>İkindi Vakti Ölçüsü</> : ui.asrMethodLabel}</label>
                     <select
                       value={ezanCfg.madhhab}
                       onChange={(e) => updateEzanCfg({ madhhab: e.target.value as MadhhabId })}
@@ -2840,23 +2850,23 @@ export default function App() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-bold block">Vakit Öncesi Hatırlatma</label>
+                    <label className="text-xs font-bold block">{lang==='tr' ? <>Vakit Öncesi Hatırlatma</> : ui.preAlertLabel}</label>
                     <select
                       value={ezanCfg.preAlertMin}
                       onChange={(e) => updateEzanCfg({ preAlertMin: Number(e.target.value) })}
                       className="t-card w-full rounded-xl px-3 py-2 text-xs font-bold border"
                     >
-                      <option value={0}>Kapalı</option>
-                      <option value={5}>5 dakika önce</option>
-                      <option value={10}>10 dakika önce</option>
-                      <option value={15}>15 dakika önce</option>
-                      <option value={30}>30 dakika önce (Sahur / Hazırlık)</option>
-                      <option value={45}>45 dakika önce (Kerahet öncesi)</option>
+                      <option value={0}>{copy.reminderOff}</option>
+                      <option value={5}>{lang==='tr' ? '5 dakika önce' : copy.before.replace('#', '5')}</option>
+                      <option value={10}>{lang==='tr' ? '10 dakika önce' : copy.before.replace('#', '10')}</option>
+                      <option value={15}>{lang==='tr' ? '15 dakika önce' : copy.before.replace('#', '15')}</option>
+                      <option value={30}>{lang==='tr' ? '30 dakika önce (Sahur / Hazırlık)' : copy.before.replace('#', '30')}</option>
+                      <option value={45}>{lang==='tr' ? '45 dakika önce (Kerahet öncesi)' : copy.before.replace('#', '45')}</option>
                     </select>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs font-bold block">Yüksek Enlem Kuralı</label>
+                    <label className="text-xs font-bold block">{lang==='tr' ? <>Yüksek Enlem Kuralı</> : copy.high}</label>
                     <select
                       value={ezanCfg.highLat}
                       onChange={(e) => updateEzanCfg({ highLat: e.target.value as HighLatRuleId })}
@@ -2875,7 +2885,7 @@ export default function App() {
               {/* 12 Ücretsiz Renk Teması */}
               <div className="space-y-2.5">
                 <label className="text-xs font-bold block">
-                  Renk Temaları (12 Ücretsiz Seçenek) — Seçili: {activeThemeDef.name}
+                  {lang==='tr' ? <>Renk Temaları (12 Ücretsiz Seçenek) — Seçili: {activeThemeDef.name}</> : ui.themesLabel}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {APP_THEMES.map((th) => {
@@ -2911,7 +2921,7 @@ export default function App() {
 
               {/* 6 Türkçe Yazı Tipi */}
               <div className="space-y-2">
-                <label className="text-xs font-bold block">Türkçe Yazı Tipi (Standart + 5 Özel Stil)</label>
+                <label className="text-xs font-bold block">{lang==='tr' ? <>Türkçe Yazı Tipi (Standart + 5 Özel Stil)</> : ui.turkishFontsLabel}</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {UI_FONTS.map((f) => (
                     <button
@@ -2937,7 +2947,7 @@ export default function App() {
 
               {/* 4 Arapça Hat Seçeneği */}
               <div className="space-y-2">
-                <label className="text-xs font-bold block">Arapça Hat / Yazı Tipi</label>
+                <label className="text-xs font-bold block">{lang==='tr' ? <>Arapça Hat / Yazı Tipi</> : ui.arabicFontsLabel}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {ARABIC_FONTS.map((af) => (
                     <button
@@ -2972,7 +2982,7 @@ export default function App() {
               {/* Yazı Boyutu */}
               <div className="space-y-2">
                 <label className="text-xs font-bold block">
-                  Yazı Boyutu ({FONT_SCALE_LABELS[fontScale]})
+                  {lang==='tr' ? <>Yazı Boyutu ({FONT_SCALE_LABELS[fontScale]})</> : ui.fontSizeLabel}
                 </label>
                 <div className="grid grid-cols-4 gap-2">
                   {FONT_SCALES.map((sc) => (
@@ -2995,16 +3005,16 @@ export default function App() {
               <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 space-y-3">
                 <div>
                   <h4 className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-                    <span>🎙️ Doğal İnsan Sesi (Türkçe & Arapça — Makine Sesi Yok)</span>
+                    <span>{lang==='tr' ? <>🎙️ Doğal İnsan Sesi (Türkçe & Arapça — Makine Sesi Yok)</> : copy.trVoice + ' · ' + copy.arVoice}</span>
                   </h4>
                   <p className="text-[11px] opacity-75 mt-0.5">
-                    Gemini 2.5 Doğal İnsan Sesi motoru ile sıcak, nefesli ve gönülden okunan Türkçe ve Arapça dua sesleri.
+                    {lang==='tr' ? <>Gemini 2.5 Doğal İnsan Sesi motoru ile sıcak, nefesli ve gönülden okunan Türkçe ve Arapça dua sesleri.</> : ui.previewPlay}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold block">Türkçe Doğal İnsan Sesi</label>
+                    <label className="text-[11px] font-bold block">{lang==='tr' ? <>Türkçe Doğal İnsan Sesi</> : copy.trVoice}</label>
                     <select
                       value={turkishVoice}
                       onChange={(e) => setTurkishVoice(e.target.value as TurkishVoiceId)}
@@ -3019,7 +3029,7 @@ export default function App() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold block">Arapça Dua Hatibi (Doğal İnsan)</label>
+                    <label className="text-[11px] font-bold block">{lang==='tr' ? <>Arapça Dua Hatibi (Doğal İnsan)</> : copy.arVoice}</label>
                     <select
                       value={arabicDuaVoice}
                       onChange={(e) => setArabicDuaVoice(e.target.value as ArabicDuaVoiceId)}
@@ -3034,7 +3044,7 @@ export default function App() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold block">Kur’an Tilaveti Kârisi (Hafız)</label>
+                    <label className="text-[11px] font-bold block">{lang==='tr' ? <>Kur’an Tilaveti Kârisi (Hafız)</> : copy.reader}</label>
                     <select
                       value={arabicReciter}
                       onChange={(e) => setArabicReciter(e.target.value as ArabicReciterId)}
@@ -3075,10 +3085,10 @@ export default function App() {
                     }`}
                   >
                     {voiceTestState === 'loading-tr'
-                      ? '⏳ Türkçe Ses Hazırlanıyor...'
+                      ? (lang==='tr' ? '⏳ Türkçe Ses Hazırlanıyor...' : copy.loadingVoice + ' · ' + copy.trVoice)
                       : voiceTestState === 'playing-tr'
-                      ? '⏹ Türkçe Testi Durdur'
-                      : '🔊 Türkçe İnsan Sesini Test Et'}
+                      ? (lang==='tr' ? '⏹ Türkçe Testi Durdur' : ui.stop + ' · ' + copy.trVoice)
+                      : (lang==='tr' ? '🔊 Türkçe İnsan Sesini Test Et' : ui.previewPlay + ' · ' + copy.trVoice)}
                   </button>
 
                   <button
@@ -3106,10 +3116,10 @@ export default function App() {
                     }`}
                   >
                     {voiceTestState === 'loading-ar'
-                      ? '⏳ Arapça Ses Hazırlanıyor...'
+                      ? (lang==='tr' ? '⏳ Arapça Ses Hazırlanıyor...' : copy.loadingVoice + ' · ' + copy.arVoice)
                       : voiceTestState === 'playing-ar'
-                      ? '⏹ Arapça Testi Durdur'
-                      : '🔊 Arapça İnsan Sesini Test Et'}
+                      ? (lang==='tr' ? '⏹ Arapça Testi Durdur' : ui.stop + ' · ' + copy.arVoice)
+                      : (lang==='tr' ? '🔊 Arapça İnsan Sesini Test Et' : ui.previewPlay + ' · ' + copy.arVoice)}
                   </button>
                 </div>
               </div>

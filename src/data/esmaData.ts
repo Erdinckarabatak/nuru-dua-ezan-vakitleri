@@ -1,3 +1,5 @@
+import esmaLocales from './esmaLocales.json';
+
 export interface EsmaItem {
   number: number;
   name: string;
@@ -7,7 +9,7 @@ export interface EsmaItem {
   dhikrCount: number;
 }
 
-export const esmaulHusnaData: EsmaItem[] = [
+const originalNames: EsmaItem[] = [
   { number: 1, name: 'Allah', arabic: 'اللَّهُ', meaning: { tr: 'Kendisinden başka ilah olmayan tek gerçek yaratıcı.', en: 'The Supreme God, the only true deity.' }, virtue: { tr: 'Günde 1000 defa zikredenin kalbi nurlanır, şüphelerden arınır.', en: 'Reciting 1000 times daily illuminates the heart.' }, dhikrCount: 66 },
   { number: 2, name: 'Er-Rahman', arabic: 'الرَّحْمَنُ', meaning: { tr: 'Dünyada bütün mahlukata merhamet eden, şefkat gösteren.', en: 'The All-Compassionate, the Merciful to all creation.' }, virtue: { tr: 'Her namaz sonrası 298 defa okuyan unutkanlıktan kurtulur, kalbi huzur bulur.', en: 'Reciting 298 times after prayers brings immense peace.' }, dhikrCount: 298 },
   { number: 3, name: 'Er-Rahim', arabic: 'الرَّحِيمُ', meaning: { tr: 'Ahirette sadece müminlere merhamet eden.', en: 'The Most Merciful, especially to the believers in the hereafter.' }, virtue: { tr: 'Günde 258 defa okuyan maddi ve manevi rızık bolluğuna kavuşur.', en: 'Reciting 258 times daily attracts abundant provision.' }, dhikrCount: 258 },
@@ -108,3 +110,12 @@ export const esmaulHusnaData: EsmaItem[] = [
   { number: 98, name: 'El-Reşid', arabic: 'الرَّشِيدُ', meaning: { tr: 'Bütün işleri doğru ve hikmetli sonuca ulaştıran.', en: 'The Guide to the Right Path.' }, virtue: { tr: 'Doğru kararlar almak ve işlerde başarı için.', en: 'Grants mature judgment and correct decisions.' }, dhikrCount: 514 },
   { number: 99, name: 'Es-Sabur', arabic: 'الصَّبُورُ', meaning: { tr: 'Çok sabırlı olan, cezada acele etmeyen.', en: 'The Patient, the Enduring.' }, virtue: { tr: 'Musibetler karşısında sabır, metanet ve irade için.', en: 'Grants immense patience during trials.' }, dhikrCount: 298 }
 ];
+
+export const esmaulHusnaData: EsmaItem[] = originalNames.map((entry) => {
+  const localized = esmaLocales[String(entry.number) as keyof typeof esmaLocales];
+  return {
+    ...entry,
+    meaning: { ...entry.meaning, ...localized.meaning },
+    virtue: { ...entry.virtue, ...localized.intention },
+  };
+});

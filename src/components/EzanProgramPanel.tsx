@@ -1,3 +1,4 @@
+import { prayerHomeText } from '../data/prayerHomeText';
 import './AndroidSettings.css';
 import { getShareLabels } from '../data/shareMessages';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -233,6 +234,7 @@ const HOME_VERSE_PRESETS: HomeVersePreset[] = [
 export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontScale, lang = 'tr', homeResetNonce = 0 }) => {
   const isSerene = theme === 'serene';
   const ui = getUi(lang);
+  const homeText = useMemo(() => prayerHomeText(lang), [lang]);
   const dateLocale = LOCALE_BY_LANG[lang] || 'tr-TR';
 
   const prayerLabels: Record<PrayerKey, string> = {
@@ -1276,8 +1278,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   return (
     <div ref={panelRef} data-view={subView} className={`nur-ezan-panel max-w-5xl mx-auto ${subView === "today" ? "nur-ezan-today" : subView === 'ayarlar' && isNativePrayerAlarm() ? "space-y-3.5 sm:space-y-4 pb-12" : "space-y-3.5 sm:space-y-4 pb-12 animate-fadeIn"}`}>
       {subView !== 'today' && <div className="flex flex-wrap items-center gap-2">
-        <button type="button" data-ezan-home onClick={() => setSubView('today')} className="inline-flex items-center gap-2 rounded-xl border t-card px-3 py-2 text-xs font-bold cursor-pointer"><Home className="w-4 h-4"/>{lang === 'tr' ? 'Ana ekran' : 'Home'}</button>
-        {subView === 'ezanlar' && <button type="button" onClick={() => setSubView('ayarlar')} className="inline-flex items-center gap-2 rounded-xl border t-card px-3 py-2 text-xs font-bold cursor-pointer"><SlidersHorizontal className="w-4 h-4"/>{lang === 'tr' ? 'Ayarlara dön' : 'Back to settings'}</button>}
+        <button type="button" data-ezan-home onClick={() => setSubView('today')} className="inline-flex items-center gap-2 rounded-xl border t-card px-3 py-2 text-xs font-bold cursor-pointer"><Home className="w-4 h-4"/>{homeText.home}</button>
+        {subView === 'ezanlar' && <button type="button" onClick={() => setSubView('ayarlar')} className="inline-flex items-center gap-2 rounded-xl border t-card px-3 py-2 text-xs font-bold cursor-pointer"><SlidersHorizontal className="w-4 h-4"/>{homeText.back}</button>}
       </div>}
       {/* GÖRÜNÜM SEÇİCİ (5 TEMA UYUMLU ANA EKRAN STİLİ + DUVAR KAĞIDI) */}
       {subView === 'today' && (
@@ -1285,9 +1287,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           <div className="nur-layout-strip flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {(
               [
-                { id: 'gokyuzu', label: lang === 'tr' ? 'Gökyüzü' : lang === 'de' ? 'Hintergrund' : lang === 'ar' ? 'الخلفية' : lang === 'fr' ? 'Fond d’écran' : lang === 'es' ? 'Fondo' : 'Sky Wallpaper' },
-                { id: 'siradaki', label: lang === 'tr' ? 'Sıradaki Vakit' : lang === 'de' ? 'Nächstes Gebet' : lang === 'ar' ? 'الصلاة القادمة' : lang === 'fr' ? 'Prochaine prière' : lang === 'es' ? 'Próxima oración' : 'Next Prayer' },
-                { id: 'kadran', label: lang === 'tr' ? 'Saat Kadranı' : lang === 'de' ? 'Zifferblatt' : lang === 'ar' ? 'الساعة' : lang === 'fr' ? 'Cadran' : lang === 'es' ? 'Reloj' : 'Clock Dial' },
+                { id: 'gokyuzu', label: homeText.sky },
+                { id: 'siradaki', label: homeText.upcoming },
+                { id: 'kadran', label: homeText.dial },
               ] as const
             ).map((opt) => (
               <button
@@ -1307,15 +1309,15 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             <div className="nur-wallpaper-strip flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 sm:flex-wrap">
               {(
                 [
-                  { id: 'sunrise', label: lang === 'tr' ? 'Ayasofya' : 'Hagia Sophia', thumb: 'wallpapers/sunrise-horizon.jpg?v=4' },
-                  { id: 'ayasofya-interior', label: lang === 'tr' ? 'Ayasofya Kubbe' : 'Hagia Sophia Dome', thumb: 'wallpapers/ayasofya-interior.jpg?v=1' },
-                  { id: 'theme-sky', label: lang === 'tr' ? 'Boğaz Köprüsü' : 'Bosphorus Bridge', thumb: 'wallpapers/twilight-dome.jpg?v=2' },
-                  { id: 'mosque-night', label: lang === 'tr' ? 'Süleymaniye Gece' : 'Süleymaniye Night', thumb: 'wallpapers/mosque-night.jpg?v=3' },
-                  { id: 'kaaba', label: lang === 'tr' ? 'Kâbe (Mekke)' : 'Kaaba (Mecca)', thumb: 'wallpapers/kaaba-aerial.jpg?v=2' },
+                  { id: 'sunrise', label: homeText.aya, thumb: 'wallpapers/sunrise-horizon.jpg?v=4' },
+                  { id: 'ayasofya-interior', label: homeText.dome, thumb: 'wallpapers/ayasofya-interior.jpg?v=1' },
+                  { id: 'theme-sky', label: homeText.bridge, thumb: 'wallpapers/twilight-dome.jpg?v=2' },
+                  { id: 'mosque-night', label: homeText.suleyman, thumb: 'wallpapers/mosque-night.jpg?v=3' },
+                  { id: 'kaaba', label: homeText.mecca, thumb: 'wallpapers/kaaba-aerial.jpg?v=2' },
                   { id: 'kaaba-tawaf', label: ({tr:'Kâbe', en:'Kaaba', ar:'الكعبة', de:'Kaaba', fr:'Kaaba', es:'Kaaba', ru:'Кааба', ur:'کعبہ'} as Partial<Record<LanguageCode,string>>)[lang] ?? 'Kaaba', thumb: 'assets/nur-kaaba-wide-8fa8988c.jpg' },
-                  { id: 'kaaba-night', label: lang === 'tr' ? 'Kâbe · Gece' : 'Kaaba · Night', thumb: 'wallpapers/kaaba-night.jpg' },
+                  { id: 'kaaba-night', label: homeText.night, thumb: 'wallpapers/kaaba-night.jpg' },
                   { id: 'medina-court', label: ({tr:'Medine', en:'Medina', ar:'المدينة المنورة', de:'Medina', fr:'Médine', es:'Medina', ru:'Медина', ur:'مدینہ منورہ'} as Partial<Record<LanguageCode,string>>)[lang] ?? 'Medina', thumb: 'assets/nur-medina-wide-a452a434.jpg' },
-                  { id: 'golden-dawn', label: lang === 'tr' ? 'Medine Şafak' : 'Medina Dawn', thumb: 'wallpapers/golden-dawn.jpg?v=2' },
+                  { id: 'golden-dawn', label: homeText.dawn, thumb: 'wallpapers/golden-dawn.jpg?v=2' },
                 ] as const
               ).map((wp) => (
                 <button
@@ -1342,7 +1344,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 }`}
               >
                 <ImageIcon className="w-3.5 h-3.5" />
-                <span>{lang === 'tr' ? 'Fotoğraf Ekle' : 'Add Photo'}</span>
+                <span>{homeText.photo}</span>
               </button>
               <button
                 type="button"
@@ -1363,7 +1365,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>{lang === 'tr' ? 'Ayet / Hadis Ekle' : 'Add Verse / Hadith'}</span>
+                <span>{homeText.addVerse}</span>
               </button>
               <input
                 ref={wallpaperInputRef}
@@ -1778,7 +1780,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                     }}
                     title={alertOn ? 'Vakit Ezan Bildirimi Açık' : 'Vakit Ezan Bildirimi Kapalı'}
                     aria-pressed={alertOn}
-                    aria-label={`${prayerLabels[item.key]}: ${alertOn ? (lang === "tr" ? "Bildirim açık" : "Alert on") : (lang === "tr" ? "Bildirim kapalı" : "Alert off")}`}
+                    aria-label={`${prayerLabels[item.key]}: ${alertOn ? (homeText.alertOn) : (homeText.alertOff)}`}
                     className={`nur-prayer-bell absolute right-2 bottom-2 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center cursor-pointer transition-colors shrink-0 ${
                       alertOn ? 't-accent-btn' : 'bg-current/5 opacity-45'
                     }`}
@@ -1805,7 +1807,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
 
       {/* NAMAZ VAKİTLERİNİN ALTINDA SAĞDA ÇOK UFAK HOPARLÖR EZAN AÇ/KAPAT & WİDGET DÜĞMESİ */}
       {subView === "today" && <div className="nur-ezan-actions flex flex-nowrap sm:flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-        {subView === 'today' ? <button type="button" onClick={() => setSubView('ayarlar')} className="nur-quick-settings inline-flex items-center gap-1.5 rounded-xl border t-card px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-bold cursor-pointer"><SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"/><span className="truncate">{lang === 'tr' ? 'Vakit & Ayarlar' : lang === 'de' ? 'Vakit & Alarm' : lang === 'ar' ? 'الأوقات والأذان' : lang === 'fr' ? 'Horaires & Alarmes' : lang === 'es' ? 'Ajustes' : 'Prayer & Alerts'}</span></button> : <span/>}
+        {subView === 'today' ? <button type="button" onClick={() => setSubView('ayarlar')} className="nur-quick-settings inline-flex items-center gap-1.5 rounded-xl border t-card px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-bold cursor-pointer"><SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"/><span className="truncate">{homeText.times}</span></button> : <span/>}
         <div className="flex items-center gap-1.5">
           <button
             type="button"
@@ -1818,7 +1820,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" />
-            <span>{lang === 'tr' ? 'Widget’lar' : 'Widgets'}</span>
+            <span>{homeText.widgets}</span>
           </button>
           <button
             type="button"
@@ -1835,7 +1837,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 setSoundMode('silent');
               }
             }}
-            title={needsSetup ? setup.label : soundMode === 'silent' ? 'Ezan Kapalı — Açmak için tıklayın' : 'Ezan Açık — Sessize almak için tıklayın'}
+            title={needsSetup ? setup.label : soundMode === 'silent' ? homeText.off : homeText.on}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
               (needsSetup || soundMode === 'silent')
                 ? isSerene
@@ -1849,12 +1851,12 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             {needsSetup ? <span>{setup.label}</span> : soundMode === 'silent' ? (
               <>
                 <VolumeX className="w-3.5 h-3.5" />
-                <span>{lang === 'tr' ? 'Ezan Kapalı' : lang === 'de' ? 'Adhan Aus' : lang === 'ar' ? 'الأذان صامت' : lang === 'fr' ? 'Adhan coupé' : lang === 'es' ? 'Adhan silenciado' : 'Adhan Off'}</span>
+                <span>{homeText.off}</span>
               </>
             ) : (
               <>
                 <Volume2 className="w-3.5 h-3.5" />
-                <span>{lang === 'tr' ? 'Ezan Açık' : lang === 'de' ? 'Adhan An' : lang === 'ar' ? 'الأذان مفعل' : lang === 'fr' ? 'Adhan actif' : lang === 'es' ? 'Adhan activo' : 'Adhan On'}</span>
+                <span>{homeText.on}</span>
               </>
             )}
           </button>
@@ -1862,13 +1864,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       </div>}
 
       {/* ALT SEKMELER — NAMAZ VAKİTLERİNİN ALTINDA, ÖLÇÜ/ALARM/TEMKİN ÜSTÜNDE */}
-      <nav aria-label={lang === 'tr' ? 'Ezan menüsü' : 'Prayer menu'} className="nur-ezan-tabs">
+      <nav aria-label={homeText.menu} className="nur-ezan-tabs">
       <div ref={tabRailRef} className="nur-ezan-tab-rail flex flex-wrap gap-2">
         {(
           [
-            { id: 'kible', label: lang === 'tr' ? 'Kıble' : lang === 'en' ? 'Qibla' : ui.tabQibla, icon: Compass },
-            { id: 'ayarlar', label: lang === 'tr' ? 'Ayarlar' : lang === 'en' ? 'Settings' : ui.calcSettingsTitle, icon: SlidersHorizontal },
-            { id: 'camiler', label: lang === 'tr' ? 'Camiler' : lang === 'en' ? 'Mosques' : ui.tabMosques, icon: Building2 },
+            { id: 'kible', label: homeText.qibla, icon: Compass },
+            { id: 'ayarlar', label: homeText.settings, icon: SlidersHorizontal },
+            { id: 'camiler', label: homeText.mosques, icon: Building2 },
             { id: 'imsakiye', label: lang === 'tr' ? 'İmsakiye' : lang === 'en' ? 'Schedule' : ui.tabImsakiye, icon: Calendar },
           ] as const
         ).filter(tab => tab.id !== "imsakiye" || isRamadanMonth).map((tab) => {
@@ -1897,7 +1899,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           );
         })}
       </div>
-      <button type="button" onClick={slideTabs} aria-label={lang === 'tr' ? 'Diğer menüler için yana kaydır' : 'Scroll prayer menu'} className="nur-tab-scroll t-card rounded-xl border cursor-pointer">
+      <button type="button" onClick={slideTabs} aria-label={homeText.scroll} className="nur-tab-scroll t-card rounded-xl border cursor-pointer">
         {isRtl ? <ChevronLeft className="w-5 h-5"/> : <ChevronRight className="w-5 h-5"/>}
       </button>
       </nav>
@@ -1917,11 +1919,11 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             className="rounded-xl px-3.5 py-2 text-xs font-extrabold inline-flex items-center gap-1.5 bg-[#12372A] text-[#E4C477] border border-[#C5A059]/50 shadow-sm cursor-pointer hover:opacity-95"
           >
             <Smartphone className="w-4 h-4" />
-            <span>{lang === 'tr' ? 'Telefon Widget’ları (Canlı Önizleme & Kurulum)' : 'Phone Widgets (Live Preview & Setup)'}</span>
+            <span>{homeText.studio}</span>
           </button>
           {!isNativePrayerAlarm() && (
             <a data-mini-widget href="/?widget=1" target="_blank" rel="noopener noreferrer" className="t-card rounded-xl border px-3 py-2 text-xs font-bold inline-flex items-center gap-1.5">
-              <Clock className="w-4 h-4"/>{lang === 'tr' ? 'Mini vakit panelini aç' : 'Open mini prayer panel'}
+              <Clock className="w-4 h-4"/>{homeText.mini}
             </a>
           )}
         </div>

@@ -24,6 +24,11 @@ struct WatchSchedule: Codable {
     let kaabaKm: Double?
     let events: [WatchPrayer]
 
+    var generatedAt: Double? = nil
+    var labels: [String: String]? = nil
+    func label(_ key: String, _ fallback: String) -> String {
+        labels?[key] ?? fallback
+    }
     var isTurkish: Bool { lang == "tr" }
 
     var calendar: Calendar {
@@ -64,6 +69,10 @@ struct WatchSchedule: Codable {
             text: isTurkish ? "Şüphesiz güçlükle beraber bir kolaylık vardır." : "Indeed, with hardship comes ease.",
             source: isTurkish ? "İnşirah Suresi, 94/5–6" : "Surah Ash-Sharh, 94:5–6"
         )
+    }
+
+    static func waiting() -> WatchSchedule {
+        WatchSchedule(city: "", zone: TimeZone.current.identifier, lang: Locale.preferredLanguages.first?.components(separatedBy: "-").first ?? "en", hijri: nil, quote: nil, qiblaDeg: nil, kaabaKm: nil, events: [])
     }
 
     static func sample(now: Date = Date()) -> WatchSchedule {

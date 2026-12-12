@@ -1,3 +1,5 @@
+import panelStrings from '../data/prayerPanels.json';
+import { LanguageContext } from '../data/languageContext';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bell,
@@ -86,6 +88,20 @@ export interface ReminderSchedule {
 }
 
 // 1. SABAH, AKŞAM, VAKİT DUALARI & 365 GÜNLÜK PROGRAM (PDF BÖLÜM 02 & 08)
+function panelText(language: LanguageCode) {
+  return (panelStrings as Partial<Record<LanguageCode, typeof panelStrings.en>>)[language] ?? panelStrings.en;
+}
+function guideText(language: LanguageCode, key: string) {
+  const entry = panelText(language)[key as keyof typeof panelStrings.en];
+  if (!entry || typeof entry === 'string') throw new Error('Missing guide entry ' + key);
+  return entry;
+}
+function categorySubtitle(language: LanguageCode, category: typeof DUA_CATEGORIES_20[number]) {
+  if (language === 'tr') return category.subtitle;
+  const id = category.slug === 'hac-umre' ? 'hac-umre-cat' : category.slug;
+  return panelText(language)[id as keyof typeof panelStrings.en] as string;
+}
+
 export const DailyPrayerPanel: React.FC<
   SharedPanelProps & {
     initialSlot?: TimeSlot;
@@ -104,6 +120,8 @@ export const DailyPrayerPanel: React.FC<
   reminders,
   onUpdateReminders,
 }) => {
+  const lang = React.useContext(LanguageContext);
+  const local = panelText(lang);
   const [activeSlot, setActiveSlot] = useState<TimeSlot>(initialSlot);
   const todayDay = useMemo(() => getDayOfYear(), []);
   const [selectedDay, setSelectedDay] = useState<number>(todayDay);
@@ -122,7 +140,7 @@ export const DailyPrayerPanel: React.FC<
 
   const handleEnableBrowserNotif = async () => {
     if (typeof window === 'undefined' || !('Notification' in window)) {
-      setNotifMsg('Hatırlatma saatleriniz cihazınıza kaydedildi.');
+      setNotifMsg((lang === 'tr' ? 'Hatırlatma saatleriniz cihazınıza kaydedildi.' : local.saved));
       onUpdateReminders({ ...reminders, enabled: true });
       return;
     }
@@ -130,8 +148,8 @@ export const DailyPrayerPanel: React.FC<
     onUpdateReminders({ ...reminders, enabled: perm === 'granted' });
     setNotifMsg(
       perm === 'granted'
-        ? 'Tarayıcı bildirimleri etkinleştirildi ve saatleriniz kaydedildi.'
-        : 'Saatleriniz kaydedildi (bildirim izni tarayıcı ayarlarından açılabilir).'
+        ? (lang === 'tr' ? 'Tarayıcı bildirimleri etkinleştirildi ve saatleriniz kaydedildi.' : local.enabled)
+        : (lang === 'tr' ? 'Saatleriniz kaydedildi (bildirim izni tarayıcı ayarlarından açılabilir).' : local.saved)
     );
   };
 
@@ -154,9 +172,9 @@ export const DailyPrayerPanel: React.FC<
                   isSerene ? 'text-[#D8B467]' : 'text-[#8ab4f8]'
                 }`}
               >
-                365 Günlük Dua Programı • {selectedDay}. Gün
+                {lang === 'tr' ? <>365 Günlük Dua Programı • {selectedDay}. Gün</> : <>{getUi(lang).navDaily} · {selectedDay}/365</>}
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold">Günün Duası</h2>
+              <h2 className="text-xl sm:text-2xl font-extrabold">{lang === 'tr' ? 'Günün Duası' : local.daily}</h2>
             </div>
           </div>
 
@@ -165,7 +183,7 @@ export const DailyPrayerPanel: React.FC<
               type="button"
               onClick={() => setSelectedDay((d) => (d <= 1 ? 365 : d - 1))}
               className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-              title="Önceki Gün"
+              title={lang === 'tr' ? 'Önceki Gün' : local.prev}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -178,13 +196,13 @@ export const DailyPrayerPanel: React.FC<
                   : 'bg-[#8ab4f8] text-slate-950'
               }`}
             >
-              Bugün ({todayDay}/365)
+              {getUi(lang).todayLabel} ({todayDay}/365)
             </button>
             <button
               type="button"
               onClick={() => setSelectedDay((d) => (d >= 365 ? 1 : d + 1))}
               className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-              title="Sonraki Gün"
+              title={lang === 'tr' ? 'Sonraki Gün' : local.next}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -192,9 +210,9 @@ export const DailyPrayerPanel: React.FC<
         </div>
 
         <p className="text-xs opacity-85">
-          Her gün doğrulanmış arşivden farklı bir dua ile maneviyatınızı tazeleyin. Sünnette belirli
+          {lang === 'tr' ? <>Her gün doğrulanmış arşivden farklı bir dua ile maneviyatınızı tazeleyin. Sünnette belirli
           vakitlerde okunması tavsiye edilen sabit sabah-akşam duaları ise değiştirilmeden aşağıda
-          ayrıca korunmaktadır.
+          ayrıca korunmaktadır.</> : local.intro}
         </p>
 
         {daily365Dua && (
@@ -216,10 +234,10 @@ export const DailyPrayerPanel: React.FC<
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className={`text-xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-              Vakitlere Göre Sabit Sünnet Duaları
+              {lang === 'tr' ? 'Vakitlere Göre Sabit Sünnet Duaları' : local.slots}
             </h3>
             <p className={`text-xs ${isSerene ? 'text-[#4F645A]' : 'text-[#c4c7c5]'}`}>
-              Sabah, öğle, akşam, gece, Cuma, Ramazan, seher ve mübarek geceler için doğrulanmış dualar.
+              {lang === 'tr' ? <>Sabah, öğle, akşam, gece, Cuma, Ramazan, seher ve mübarek geceler için doğrulanmış dualar.</> : local.slotDesc}
             </p>
           </div>
         </div>
@@ -242,8 +260,8 @@ export const DailyPrayerPanel: React.FC<
                     : 'bg-[#1e1f20] text-[#c4c7c5] border-[#333538] hover:border-[#8ab4f8]'
                 }`}
               >
-                <span className="opacity-75 mr-1.5">{slot.timeLabel}</span>
-                <span>{slot.title}</span>
+                <span className="opacity-75 mr-1.5">{lang==='tr' || slot.id==='sabah' ? slot.timeLabel : null}</span>
+                <span>{lang==='tr' ? slot.title : guideText(lang,slot.id).title}</span>
               </button>
             );
           })}
@@ -256,8 +274,8 @@ export const DailyPrayerPanel: React.FC<
               : 'bg-[#1e1f20] border-[#333538] text-[#c4c7c5]'
           }`}
         >
-          <strong className={isSerene ? 'text-[#12372A]' : 'text-white'}>{currentSlotDef.title}:</strong>{' '}
-          {currentSlotDef.description}
+          <strong className={isSerene ? 'text-[#12372A]' : 'text-white'}>{lang==='tr' ? currentSlotDef.title : guideText(lang,activeSlot).title}:</strong>{' '}
+          {lang==='tr' ? currentSlotDef.description : guideText(lang,activeSlot).description}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -287,9 +305,9 @@ export const DailyPrayerPanel: React.FC<
           <div className="flex items-center space-x-2">
             <Bell className={`w-5 h-5 ${isSerene ? 'text-[#8A611C]' : 'text-[#8ab4f8]'}`} />
             <div>
-              <h4 className="font-bold text-base">Kişisel Dua Hatırlatma Saatlerim</h4>
+              <h4 className="font-bold text-base">{lang === 'tr' ? 'Kişisel Dua Hatırlatma Saatlerim' : local.times}</h4>
               <p className={`text-xs ${isSerene ? 'text-[#556B60]' : 'text-[#c4c7c5]'}`}>
-                Bildirim saatlerinizi kendi günlük düzeninize göre belirleyin (yalnızca cihazınızda saklanır).
+                {lang === 'tr' ? 'Bildirim saatlerinizi kendi günlük düzeninize göre belirleyin (yalnızca cihazınızda saklanır).' : local.timeDesc}
               </p>
             </div>
           </div>
@@ -302,7 +320,7 @@ export const DailyPrayerPanel: React.FC<
                 : 'bg-[#8ab4f8] text-slate-950 hover:bg-[#76a3f7]'
             }`}
           >
-            Saatleri Kaydet & Bildirimi Aç
+            {lang === 'tr' ? 'Saatleri Kaydet & Bildirimi Aç' : local.save}
           </button>
         </div>
 
@@ -323,7 +341,7 @@ export const DailyPrayerPanel: React.FC<
             >
               <span className="text-xs font-semibold flex items-center space-x-1">
                 <Clock className="w-3.5 h-3.5 opacity-70" />
-                <span>{item.label}</span>
+                <span>{lang==='tr' ? item.label : guideText(lang,item.key).title}</span>
               </span>
               <input
                 type="time"
@@ -380,7 +398,7 @@ export const Categories20Panel: React.FC<SharedPanelProps & {lang:LanguageCode}>
           {lang === 'tr' ? 'İhtiyaca Göre 20 Dua Kategorisi' : getUi(lang).navCategories20}
         </h2>
         <p className={`text-xs mt-1 ${isSerene ? 'text-[#4F645A]' : 'text-[#c4c7c5]'}`}>
-          Hayatın her anı için tüm doğrulanmış kaynaklardan tekrarsız olarak derlenmiş {allDuas.length} özgün kayıt.
+          {lang==='tr' ? <>Hayatın her anı için tüm doğrulanmış kaynaklardan tekrarsız olarak derlenmiş {allDuas.length} özgün kayıt.</> : <>{panelText(lang).count} · {allDuas.length}</>}
         </p>
       </div>
 
@@ -424,7 +442,7 @@ export const Categories20Panel: React.FC<SharedPanelProps & {lang:LanguageCode}>
                   isActive ? 'opacity-85' : isSerene ? 'text-[#596D63]' : 'text-[#9aa0a6]'
                 }`}
               >
-                {cat.subtitle}
+                {categorySubtitle(lang,cat)}
               </p>
             </button>
           );
@@ -439,7 +457,7 @@ export const Categories20Panel: React.FC<SharedPanelProps & {lang:LanguageCode}>
               {lang==='tr' ? activeCategory.title : categoryNames[lang][activeCategory.slug]}
             </h3>
             <p className={`text-xs ${isSerene ? 'text-[#4F645A]' : 'text-[#c4c7c5]'}`}>
-              {activeCategory.subtitle} — {categoryDuas.length} doğrulanmış dua
+              {categorySubtitle(lang,activeCategory)} — {categoryDuas.length} {lang==='tr' ? 'doğrulanmış dua' : panelText(lang).count}
             </p>
           </div>
         </div>
@@ -1494,6 +1512,8 @@ export const HanefiGuidePanel: React.FC<SharedPanelProps> = ({
   theme,
   fontScale,
 }) => {
+  const lang = React.useContext(LanguageContext);
+  const local = panelText(lang);
   const [selectedId, setSelectedId] = useState<string>('kunut');
   const isSerene = theme === 'serene';
 
@@ -1510,12 +1530,12 @@ export const HanefiGuidePanel: React.FC<SharedPanelProps> = ({
         <div className="flex items-center space-x-2">
           <ShieldCheck className={`w-6 h-6 ${isSerene ? 'text-[#14533C]' : 'text-amber-400'}`} />
           <h2 className={`text-2xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-            İbadet &amp; Namaz Duaları Rehberi
+            {lang==='tr' ? 'İbadet & Namaz Duaları Rehberi' : getUi(lang).navIbadetDuas}
           </h2>
         </div>
         <p className={`text-xs ${isSerene ? 'text-[#4F645A]' : 'text-[#c4c7c5]'}`}>
-          Diyanet İşleri Başkanlığı ve sahih sünnet kaynaklarına uygun bütün Kunut, namaza başlama, namaz içi,
-          tesbihat, abdest, istihare, cenaze, hac-umre ve Ramazan duaları bir arada.
+          {lang === 'tr' ? <>Diyanet İşleri Başkanlığı ve sahih sünnet kaynaklarına uygun bütün Kunut, namaza başlama, namaz içi,
+          tesbihat, abdest, istihare, cenaze, hac-umre ve Ramazan duaları bir arada.</> : local.guide}
         </p>
       </div>
 
@@ -1536,7 +1556,7 @@ export const HanefiGuidePanel: React.FC<SharedPanelProps> = ({
                 : 'bg-[#1e1f20] text-[#c4c7c5] border-[#333538] hover:border-amber-400/60'
             }`}
           >
-            {sec.title}
+            {lang==='tr' ? sec.title : guideText(lang,sec.id).title}
           </button>
         ))}
       </div>
@@ -1550,14 +1570,14 @@ export const HanefiGuidePanel: React.FC<SharedPanelProps> = ({
         }`}
       >
         <h3 className={`text-lg font-extrabold ${isSerene ? 'text-[#12372A]' : 'text-amber-300'}`}>
-          {section.title}
+          {lang==='tr' ? section.title : guideText(lang,section.id).title}
         </h3>
-        <p className="text-sm font-medium">{section.summary}</p>
-        <ul className="space-y-1.5 text-xs list-disc pl-5 opacity-90">
+        <p className="text-sm font-medium">{lang==='tr' ? section.summary : guideText(lang,section.id).description}</p>
+        {lang==='tr' && <ul className="space-y-1.5 text-xs list-disc pl-5 opacity-90">
           {section.details.map((d, idx) => (
             <li key={idx}>{d}</li>
           ))}
-        </ul>
+        </ul>}
       </div>
 
       {/* İlgili Dualar */}
@@ -1985,6 +2005,8 @@ export const KidsDuaPanel: React.FC<SharedPanelProps> = ({
   theme,
   fontScale,
 }) => {
+  const lang = React.useContext(LanguageContext);
+  const local = panelText(lang);
   const isSerene = theme === 'serene';
   const kidsDuas = useMemo(() => {
     const tagged = allDuas.filter((d) => d.isKids);
@@ -1999,12 +2021,12 @@ export const KidsDuaPanel: React.FC<SharedPanelProps> = ({
         <div className="flex items-center space-x-2">
           <Users className={`w-6 h-6 ${isSerene ? 'text-[#14533C]' : 'text-[#8ab4f8]'}`} />
           <h2 className={`text-2xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-            Çocuklar İçin Günlük Dualar
+            {lang==='tr' ? 'Çocuklar İçin Günlük Dualar' : getUi(lang).navKids}
           </h2>
         </div>
         <p className={`text-xs ${isSerene ? 'text-[#4F645A]' : 'text-[#c4c7c5]'}`}>
-          Yemek, uyku, uyanma, ders/sınav ve anne-baba sevgisi için çocukların kolayca dinleyip
-          ezberleyebileceği kısa dualar.
+          {lang === 'tr' ? <>Yemek, uyku, uyanma, ders/sınav ve anne-baba sevgisi için çocukların kolayca dinleyip
+          ezberleyebileceği kısa dualar.</> : local.children}
         </p>
       </div>
 

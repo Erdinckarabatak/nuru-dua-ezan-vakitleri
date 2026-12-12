@@ -119,19 +119,79 @@ export function usePrayerSetup(lang: LanguageCode, enabled: boolean, audible: bo
   return null;
 }
 
+const iosTestLabels: Record<string,string[]> = {
+  "tr": [
+    "Ezan bildirimini test et (15 sn)",
+    "Şimdi ekranı kilitleyin. Test bildirimi 15 saniye sonra gelecek.",
+    "Test kurulamadı. Bildirim ve ses ayarlarını kontrol edin.",
+    "Sessiz modda test bildirimi sessiz gelir.",
+    "Ekran kilitliyken ezan modunda kaydın ilk 28 saniyesi çalar."
+  ],
+  "en": [
+    "Test prayer alert (15s)",
+    "Lock the screen now. The test is due in 15 seconds.",
+    "Could not schedule the test. Check notification and sound settings.",
+    "Silent mode sends a silent test.",
+    "In adhan mode the lock screen alert plays the first 28 seconds."
+  ],
+  "ar": [
+    "اختبار تنبيه الأذان (١٥ ثانية)",
+    "أقفل الشاشة الآن. يصل التنبيه بعد ١٥ ثانية.",
+    "تعذر ضبط الاختبار. تحقق من إعدادات الإشعارات والصوت.",
+    "يصل الاختبار بلا صوت في الوضع الصامت.",
+    "في وضع الأذان ومع قفل الشاشة تسمع أول ٢٨ ثانية من التسجيل."
+  ],
+  "de": [
+    "Gebetsruf testen (15 s)",
+    "Jetzt Bildschirm sperren. Der Test folgt in 15 Sekunden.",
+    "Test nicht möglich. Mitteilungen und Ton prüfen.",
+    "Im lautlosen Modus bleibt der Test stumm.",
+    "Bei gesperrtem Bildschirm erklingen im Adhan-Modus die ersten 28 Sekunden."
+  ],
+  "fr": [
+    "Tester l’appel à la prière (15 s)",
+    "Verrouillez l’écran. Le test aura lieu dans 15 secondes.",
+    "Échec du test. Vérifiez les notifications et le son.",
+    "En mode silencieux, le test est muet.",
+    "En mode adhan, les 28 premières secondes sont diffusées sur l’écran verrouillé."
+  ],
+  "es": [
+    "Probar el aviso de oración (15 s)",
+    "Bloquea la pantalla. La prueba llegará en 15 segundos.",
+    "No se pudo programar. Comprueba las notificaciones y el sonido.",
+    "En modo silencioso la prueba no suena.",
+    "En modo adán, con la pantalla bloqueada suenan los primeros 28 segundos."
+  ],
+  "ru": [
+    "Проверить азан (15 с)",
+    "Заблокируйте экран. Уведомление придёт через 15 секунд.",
+    "Сбой проверки. Проверьте настройки уведомлений и звука.",
+    "В беззвучном режиме проверка проходит без звука.",
+    "В режиме азана при заблокированном экране звучат первые 28 секунд записи."
+  ],
+  "ur": [
+    "اذان کی اطلاع آزمائیں (۱۵ سیکنڈ)",
+    "اب اسکرین لاک کریں۔ اطلاع ۱۵ سیکنڈ بعد آئے گی۔",
+    "آزمائش نہ ہو سکی۔ اطلاع اور آواز کی ترتیبات دیکھیں۔",
+    "خاموش حالت میں اطلاع بغیر آواز کے آئے گی۔",
+    "اذان کے موڈ میں بند اسکرین پر ریکارڈنگ کے پہلے ۲۸ سیکنڈ سنائی دیں گے۔"
+  ]
+};
+
 export function IOSAlertTest({lang, silent}:{lang:LanguageCode; silent:boolean}) {
   const [message, setMessage] = useState('');
-  const tr = lang === 'tr';
+  const [test, success, failure, mute, clip] = iosTestLabels[lang] ?? iosTestLabels.en;
+  useEffect(() => setMessage(''), [lang]);
   return <div className="rounded-xl border t-card px-3 py-2 text-xs space-y-2">
     <button type="button" className="t-accent-btn rounded-lg px-3 py-2 font-bold" onClick={async () => {
       try {
         await runNativePrayerTest();
-        setMessage(tr ? 'Şimdi ekranı kilitleyin. Test bildirimi 15 saniye sonra gelecek.' : 'Lock the screen now. The test notification is due in 15 seconds.');
+        setMessage(success);
       } catch {
-        setMessage(tr ? 'Test kurulamadı. Bildirim ve ses ayarlarını kontrol edin.' : 'Unable to schedule the test. Check notification and sound settings.');
+        setMessage(failure);
       }
-    }}>{tr ? 'Ezan bildirimini test et (15 sn)' : 'Test prayer alert (15s)'}</button>
-    <p>{silent ? (tr ? 'Sessiz modda test bildirimi sessiz gelir.' : 'Silent mode sends a silent test.') : (tr ? 'iPhone kilitliyken ezanın ilk 28 saniyesi bildirim sesi olarak kullanılır.' : 'On the lock screen the adhan alert uses the first 28 seconds of the recording.')}</p>
+    }}>{test}</button>
+    <p>{silent ? mute : clip}</p>
     {message && <p role="status">{message}</p>}
   </div>;
 }

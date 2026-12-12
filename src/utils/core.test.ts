@@ -256,3 +256,98 @@ test('Missing releases, drafts, non-Android tags and untrusted URLs are never up
   assert.throws(() => androidUpdate([], 53));
   assert.throws(() => androidUpdate({message: 'error'}, 53));
 });
+import { languages as appLanguages } from '../data/translations';
+import { applePrayerEvents, createWidgetEvents } from './nativePrayerAlarm';
+import { appleText, appleQuote } from '../data/applePrayerText';
+
+test('Localized cards keep titles, meanings, source notes and repetition instructions in all selectable languages', () => {
+  const catalog=buildUnifiedDeduplicatedCatalog('tr');
+  assert.equal(catalog.all.length,311);
+  assert.equal(Object.keys(catalog.rawById).length,370);
+  for (const {code} of appLanguages) {
+    const current=buildUnifiedDeduplicatedCatalog(code);
+    assert.deepEqual(current.all.map(card => card.id), catalog.all.map(card => card.id));
+    for (const ref of Object.values(catalog.rawById)) {
+      const card=current.rawById[ref.id];
+      assert.equal(card.arabicText,ref.arabicText,ref.id);
+      for (const field of ['title','translation','note','repeatSuggestion'] as const) {
+        if (!ref[field]) continue;
+        const value = card[field]?.trim();
+        const description = [code,ref.id,field].join('/');
+        assert.ok(value && !/undefined|\[object Object\]|^@\d+|\uFFFD/.test(value),description);
+        if (code !== 'tr') assert.notEqual(value,ref[field]?.trim(),description);
+        if (field==='title' || field==='translation') {
+          if (code==='ar' || code==='ur') assert.match(value,/\p{Script=Arabic}/u,description);
+          if (code==='ru') assert.match(value,/\p{Script=Cyrillic}/u,description);
+        }
+      }
+    }
+  }
+});
+
+test('iOS schedules the correct city and translated prayer, keeping inactive and muted preferences', () => {
+  const instant=new Date('2026-11-01T04:00:00Z');
+  for(const id of ['ca-tor','ca-van']){
+    const city=WORLD_CITIES.find(c=>c.id===id)!;
+    const s={city, cfg:{...loadEzanSharedSettings(city.recommendedMethod),bgNotificationsEnabled:true, preAlertMin:0, kerahetAlert:false, soundMode:'adhan' as const},
+      offsets:DEFAULT_OFFSETS,track: ADHAN_TRACKS[0].id, per:{}, alerts:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true}};
+    const base=applePrayerEvents(instant,s,'tr');
+    assert.equal(base.length,64);
+    for(const {code} of appLanguages){
+      const events=applePrayerEvents(instant,s,code);
+      const widget=createWidgetEvents(instant,s,code,14,true);
+      assert.equal(widget.length,84);
+      assert.deepEqual(events.map(e=>e.at),base.map(e=>e.at));
+      for (const event of events) {
+        assert.equal(event.kind,'prayer');
+        assert.ok(event.title.endsWith(city.name) && event.body.includes(appleText(code).prayer));
+        assert.ok(widget.some(w=>w.at===event.at&&event.title.startsWith(w.label)), event.title);
+        assert.ok(event.mode==='adhan' && fs.existsSync(path.join('public',event.asset!)));
+      }
+      for (let i=0;i<7;i++) assert.ok(appleQuote(code,i).text.length>3);
+    }
+    assert.deepEqual(applePrayerEvents(instant,{...s,cfg:{...s.cfg,bgNotificationsEnabled:false}},'tr'),[]);
+    assert.ok(applePrayerEvents(instant,{...s,cfg:{...s.cfg,soundMode:'silent'}},'en').every(e=>e.mode==='silent'));
+  }
+});
+
+import { esmaulHusnaData } from '../data/esmaData';
+import { prayerHomeText } from '../data/prayerHomeText';
+
+test('99 names have localized meanings and each language has ten distinct search topics', () => {
+  assert.equal(esmaulHusnaData.length, 99);
+  for (const { code } of appLanguages) {
+    const topics = prayerHomeText(code).topics.split(',');
+    assert.equal(new Set(topics).size, 10);
+    assert.ok(topics.every(s => s.trim() !== ''));
+    for (const item of esmaulHusnaData) {
+      for (const field of [item.meaning, item.virtue]) {
+        assert.ok(field[code]?.trim(), code + ' ' + item.name);
+        if (code !== 'tr') assert.notEqual(field[code], field.tr);
+      }
+    }
+  }
+});
+
+test('iOS keeps a week of main alerts, merges overlapping reminders and respects silent mode', () => {
+  const now = new Date('2026-12-12T09:00:00Z');
+  const city = WORLD_CITIES.find(c=>c.id==='ca-tor')!;
+  const cfg = {...loadEzanSharedSettings(city.recommendedMethod),bgNotificationsEnabled:true,
+    preAlertMin:45,kerahetAlert:true,soundMode:'adhan' as const};
+  const s={city,cfg,offsets:DEFAULT_OFFSETS,track:ADHAN_TRACKS[0].id,per:{},
+    alerts:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true}};
+  const main = createNativePrayerEvents(now,s,7).filter(e=>e.kind==='prayer');
+  for(const {code} of appLanguages) {
+    const events=applePrayerEvents(now,s,code).slice(0,63);
+    assert.equal(events.length,63);
+    assert.equal(new Set(events.map(e=>e.at)).size,events.length);
+    for (const e of main) assert.ok(events.some(r=>e.at===r.at && r.kind==='prayer' && r.mode==='adhan'));
+    assert.ok(events.some(r=>r.kind==='reminder' && r.mode==='chime'));
+    assert.ok(events.some(r=>r.kind==='reminder' && r.mode==='silent'));
+    const preDhuhr=events.find(r=>r.at===main[1].at-45*60000)!;
+    assert.equal(preDhuhr.mode,'chime');
+    assert.ok(preDhuhr.body.includes(prayerHomeText(code).karahat));
+    assert.ok(applePrayerEvents(now,{...s,cfg:{...cfg,soundMode:'silent'}},code).every(r=>r.mode==='silent'));
+    assert.ok(!applePrayerEvents(now,{...s,cfg:{...cfg,bgNotificationsEnabled:false}},code).length);
+  }
+});

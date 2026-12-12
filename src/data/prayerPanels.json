@@ -1,0 +1,730 @@
+{
+  "en": {
+    "kunut": {
+      "title": "Qunut in Witr and Fajr",
+      "description": "Choose the Qunut according to your school. While learning it, you may recite “Rabbana atina…” or say “Allahummaghfir li” three times."
+    },
+    "namaz-ici": {
+      "title": "During prayer",
+      "description": "After the opening takbir recite Subhanaka or Wajjahtu. Recite the Tashahhud while sitting. In the final sitting follow it with Salli, Barik and prayers from the Quran or hadith."
+    },
+    "namaz-sonrasi": {
+      "title": "After prayer",
+      "description": "After the greeting say “Allahumma anta as-salam…”. Offer any following Sunnah prayer, then recite Ayat al-Kursi. Say SubhanAllah, Alhamdulillah and Allahu Akbar 33 times each. Complete 100 with the tahlil and make dua."
+    },
+    "abdest": {
+      "title": "Ablution",
+      "description": "Begin with your intention, seek refuge in Allah and say Bismillah. Afterwards face the qibla, recite the testimony of faith and ask to be among those who repent and purify themselves. Separate prayers for each limb are optional."
+    },
+    "istihare": {
+      "title": "Istikhara for a decision",
+      "description": "Pray two voluntary units, then ask Allah to make a permissible matter easy if it is good and to turn it away otherwise. A dream is not required. Seek counsel and consider what brings peace."
+    },
+    "cenaze": {
+      "title": "Funeral prayer",
+      "description": "Stand for four takbirs without bowing or prostration. After the first read Subhanaka with “wa jalla thana’uk” or al-Fatiha. After the second recite Salli and Barik. After the third pray for the deceased. After the fourth give the final greetings."
+    },
+    "hac-umre": {
+      "title": "Hajj and Umrah",
+      "description": "Say the Talbiyah with your intention for ihram. During tawaf, recite “Rabbana atina…” between the Yemeni Corner and the Black Stone. At Arafat, affirm Allah’s oneness, ask forgiveness and pray for the community."
+    },
+    "ramazan-oruc": {
+      "title": "Ramadan and fasting",
+      "description": "The intention to fast in your heart is enough. Make dua when breaking your fast. During the last ten nights often recite the prayer for pardon taught to Aisha."
+    },
+    "dua-adabi": {
+      "title": "Etiquette of supplication",
+      "description": "Begin with Bismillah, praise and blessings on the Prophet ﷺ. End with blessings and Amin. Pray sincerely in any situation, be patient and seek lawful earnings. Distinguish Quran, hadith, companions’ words and personal prayers."
+    },
+    "sabah": {
+      "title": "Morning",
+      "description": "Morning remembrance and a blessed start"
+    },
+    "ogle": {
+      "title": "Midday",
+      "description": "Pause for gratitude and blessing"
+    },
+    "aksam": {
+      "title": "Evening",
+      "description": "Gratitude and protection at dusk"
+    },
+    "gece": {
+      "title": "Bedtime",
+      "description": "Prayers for peaceful sleep"
+    },
+    "cuma": {
+      "title": "Friday",
+      "description": "Blessings and prayers for those in need"
+    },
+    "ramazan": {
+      "title": "Ramadan",
+      "description": "Iftar, Suhoor and the Night of Decree"
+    },
+    "seher": {
+      "title": "Before dawn",
+      "description": "Repentance and forgiveness in the last third of the night"
+    },
+    "mubarek": {
+      "title": "Blessed nights",
+      "description": "Prayers for special nights and the day of Arafat"
+    },
+    "daily": "Prayer of the day",
+    "intro": "A different prayer each day. Regular morning and evening prayers stay below.",
+    "slots": "Prayers by time of day",
+    "slotDesc": "Choose a time or occasion to read its prayers.",
+    "prev": "Previous day",
+    "next": "Next day",
+    "times": "My prayer reminders",
+    "timeDesc": "Choose times to save on this device.",
+    "save": "Save times and enable alerts",
+    "saved": "Times saved on this device.",
+    "enabled": "Times saved and browser notifications enabled.",
+    "children": "Short prayers for meals, sleep, waking up, school and parents. Listen and learn by heart.",
+    "guide": "Prayers for worship, ablution, funerals, pilgrimage and fasting.",
+    "count": "Prayers",
+    "saglik-sifa": "Illness and well-being",
+    "rizik-zenginlik": "Lawful earnings and blessings",
+    "is-ticaret": "Success, clients and income",
+    "borc-maddi": "Debt relief and ease",
+    "aile": "Spouses, parents and children",
+    "evlilik": "A good spouse and a peaceful home",
+    "evlatlar": "Education, health and character",
+    "tovbe-istigfar": "Forgiveness of sins",
+    "iman": "Stronger faith and guidance",
+    "sukur": "Thanks for Allah’s gifts",
+    "huzur-mutluluk": "Peace of heart and relief",
+    "korku-endise": "Grief, stress and distress",
+    "korunma": "Evil eye, envy and harm",
+    "ilim-egitim": "Knowledge, exams and study",
+    "yolculuk": "A safe and blessed journey",
+    "vefat-edenler": "For loved ones who have died",
+    "ahiret": "Paradise, judgment and pardon",
+    "islam-alemi": "The oppressed, those in need and peace",
+    "hac-umre-cat": "Prayers for pilgrimage and visits",
+    "gunluk-hayat": "Leaving home, meals, sleep and waking"
+  },
+  "ar": {
+    "kunut": {
+      "title": "القنوت في الوتر والفجر",
+      "description": "اختر دعاء القنوت وفق مذهبك. ويمكن أثناء التعلم قراءة «ربنا آتنا…» أو قول «اللهم اغفر لي» ثلاث مرات."
+    },
+    "namaz-ici": {
+      "title": "أدعية الصلاة",
+      "description": "بعد التكبير تقرأ صيغة الاستفتاح مثل «سبحانك» أو «وجهت وجهي». وفي الجلوس يقرأ التشهد ثم الصلاة الإبراهيمية والأدعية المأثورة في الجلسة الأخيرة."
+    },
+    "namaz-sonrasi": {
+      "title": "بعد الصلاة",
+      "description": "بعد السلام قل «اللهم أنت السلام…» وصل السنة البعدية إن كانت ثم اقرأ آية الكرسي. سبح واحمد وكبر ثلاثا وثلاثين لكل منها وأتم المئة بالتهليل ثم ادع."
+    },
+    "abdest": {
+      "title": "الوضوء",
+      "description": "ابدأ بالنية والتعوذ والبسملة. بعد الوضوء استقبل القبلة وتشهد واسأل الله أن يجعلك من التوابين والمتطهرين. لا تشترط أدعية خاصة لكل عضو."
+    },
+    "istihare": {
+      "title": "الاستخارة",
+      "description": "صل ركعتين نافلة ثم استخِر الله في الأمر المباح أن ييسره إن كان خيرا ويصرفه إن لم يكن خيرا. لا يشترط المنام واستعن بالمشاورة والطمأنينة."
+    },
+    "cenaze": {
+      "title": "صلاة الجنازة",
+      "description": "أربع تكبيرات قياما بلا ركوع أو سجود. بعد الأولى دعاء الاستفتاح مع «وجل ثناؤك» أو الفاتحة. بعد الثانية الصلاة الإبراهيمية وبعد الثالثة الدعاء للميت ثم التسليم بعد الرابعة."
+    },
+    "hac-umre": {
+      "title": "الحج والعمرة",
+      "description": "تكون التلبية مع نية الإحرام. وفي الطواف يقال «ربنا آتنا…» بين الركن اليماني والحجر الأسود. وفي عرفة يكثر التهليل والاستغفار والدعاء للأمة."
+    },
+    "ramazan-oruc": {
+      "title": "رمضان والصوم",
+      "description": "تكفي نية الصيام بالقلب. ادع عند الإفطار وأكثر في العشر الأواخر من دعاء العفو الذي علمه النبي ﷺ لعائشة."
+    },
+    "dua-adabi": {
+      "title": "آداب الدعاء",
+      "description": "ابدأ بالبسملة والحمد والصلاة على النبي ﷺ واختم بالصلاة عليه والتأمين. ادع بإخلاص في كل حال ولا تستعجل وتحَر الحلال. ميز بين القرآن والحديث وأدعية الصحابة والدعاء الشخصي."
+    },
+    "sabah": {
+      "title": "الصباح",
+      "description": "أذكار الصباح وبركة اليوم"
+    },
+    "ogle": {
+      "title": "الظهر",
+      "description": "وقفة للشكر والبركة"
+    },
+    "aksam": {
+      "title": "المساء",
+      "description": "أذكار الشكر والحفظ مساء"
+    },
+    "gece": {
+      "title": "قبل النوم",
+      "description": "أدعية النوم بسكينة وتوكل"
+    },
+    "cuma": {
+      "title": "الجمعة",
+      "description": "الصلاة على النبي ودعاء الحاجة"
+    },
+    "ramazan": {
+      "title": "رمضان",
+      "description": "الإفطار والسحور وليلة القدر"
+    },
+    "seher": {
+      "title": "السحر",
+      "description": "التوبة والاستغفار في الثلث الأخير"
+    },
+    "mubarek": {
+      "title": "الليالي المباركة",
+      "description": "أدعية الليالي المباركة ويوم عرفة"
+    },
+    "daily": "دعاء اليوم",
+    "intro": "دعاء متجدد كل يوم، وتبقى أذكار الصباح والمساء أدناه.",
+    "slots": "الأدعية حسب الوقت",
+    "slotDesc": "اختر وقتا أو مناسبة لقراءة أدعيتها.",
+    "prev": "اليوم السابق",
+    "next": "اليوم التالي",
+    "times": "تذكيرات الدعاء",
+    "timeDesc": "اختر أوقاتا لحفظها على هذا الجهاز.",
+    "save": "حفظ الأوقات وتفعيل التنبيهات",
+    "saved": "حفظت الأوقات على الجهاز.",
+    "enabled": "حفظت الأوقات وفعلت إشعارات المتصفح.",
+    "children": "أدعية قصيرة للطعام والنوم والاستيقاظ والدراسة والوالدين للاستماع والحفظ.",
+    "guide": "أدعية الصلاة والوضوء والجنازة والحج والصيام.",
+    "count": "الأدعية",
+    "saglik-sifa": "المرض والعافية",
+    "rizik-zenginlik": "الكسب الحلال والبركة",
+    "is-ticaret": "النجاح والعملاء والدخل",
+    "borc-maddi": "قضاء الدين واليسر",
+    "aile": "الأزواج والوالدان والأبناء",
+    "evlilik": "الزوج الصالح والبيت الهادئ",
+    "evlatlar": "التعليم والصحة والأخلاق",
+    "tovbe-istigfar": "مغفرة الذنوب",
+    "iman": "قوة الإيمان والهداية",
+    "sukur": "شكر نعم الله",
+    "huzur-mutluluk": "طمأنينة القلب والفرج",
+    "korku-endise": "الحزن والقلق والكرب",
+    "korunma": "العين والحسد والأذى",
+    "ilim-egitim": "العلم والامتحانات والدراسة",
+    "yolculuk": "سفر آمن ومبارك",
+    "vefat-edenler": "للأحبة الراحلين",
+    "ahiret": "الجنة والحساب والمغفرة",
+    "islam-alemi": "المظلومون والمحتاجون والسلام",
+    "hac-umre-cat": "أدعية المناسك والزيارة",
+    "gunluk-hayat": "الخروج والطعام والنوم والاستيقاظ"
+  },
+  "de": {
+    "kunut": {
+      "title": "Qunut in Witr und Fadschr",
+      "description": "Wähle das Qunut nach deiner Rechtsschule. Bis du es gelernt hast, kannst du „Rabbana atina …“ oder dreimal „Allahummaghfir li“ sprechen."
+    },
+    "namaz-ici": {
+      "title": "Während des Gebets",
+      "description": "Nach dem ersten Takbir Subhanaka oder Wadschjahtu, im Sitzen Taschahhud. Beim letzten Sitzen folgen Salli, Barik und Bitten aus Koran oder Hadith."
+    },
+    "namaz-sonrasi": {
+      "title": "Nach dem Gebet",
+      "description": "Nach dem Gruß „Allahumma anta as-Salam …“ sprechen. Gegebenenfalls das Sunna-Gebet verrichten, dann den Thronvers lesen. Je 33 Mal Subhanallah, Alhamdulillah und Allahu akbar. Mit dem Tahlil auf 100 ergänzen und beten."
+    },
+    "abdest": {
+      "title": "Gebetswaschung",
+      "description": "Mit Absicht, Schutzbitte und Bismillah beginnen. Danach zur Qibla gewandt das Glaubenszeugnis sprechen und um Reue und Reinheit bitten. Eigene Bitten für jedes Körperteil sind freiwillig."
+    },
+    "istihare": {
+      "title": "Istichara bei Entscheidungen",
+      "description": "Zwei freiwillige Gebetseinheiten, danach um Erleichterung einer erlaubten Sache bitten, sofern sie gut ist, sonst um Abwendung. Ein Traum ist nicht erforderlich. Suche Rat und innere Ruhe."
+    },
+    "cenaze": {
+      "title": "Totengebet",
+      "description": "Vier Takbire im Stehen ohne Verbeugung oder Niederwerfung. Nach dem ersten Subhanaka mit „wa dschalla thana’uk“ oder al-Fatiha, nach dem zweiten Salli und Barik, nach dem dritten die Bitte für den Verstorbenen. Nach dem vierten der Friedensgruß."
+    },
+    "hac-umre": {
+      "title": "Hadsch und Umra",
+      "description": "Bei der Absicht zum Ihram die Talbiya sprechen. Beim Tawaf zwischen der jemenitischen Ecke und dem Schwarzen Stein „Rabbana atina …“ lesen. In Arafat Allahs Einheit bekennen, um Vergebung und für die Gemeinschaft bitten."
+    },
+    "ramazan-oruc": {
+      "title": "Ramadan und Fasten",
+      "description": "Die Absicht im Herzen genügt. Beim Fastenbrechen beten. In den letzten zehn Nächten häufig die Aischa gelehrte Bitte um Vergebung sprechen."
+    },
+    "dua-adabi": {
+      "title": "Bittgebet und Haltung",
+      "description": "Mit Bismillah, Lob und Segen für den Propheten ﷺ beginnen, mit Segenswünschen und Amin schließen. In jeder Lage aufrichtig und geduldig beten und erlaubten Erwerb suchen. Koran, Hadith, Gefährtenworte und persönliche Bitten unterscheiden."
+    },
+    "sabah": {
+      "title": "Morgen",
+      "description": "Morgengedenken für einen gesegneten Tag"
+    },
+    "ogle": {
+      "title": "Mittag",
+      "description": "Zeit für Dank und Segen"
+    },
+    "aksam": {
+      "title": "Abend",
+      "description": "Dank und Schutz am Abend"
+    },
+    "gece": {
+      "title": "Vor dem Schlafen",
+      "description": "Gebete für eine ruhige Nacht"
+    },
+    "cuma": {
+      "title": "Freitag",
+      "description": "Segenswünsche und Bitten in der Not"
+    },
+    "ramazan": {
+      "title": "Ramadan",
+      "description": "Iftar, Suhur und die Nacht der Bestimmung"
+    },
+    "seher": {
+      "title": "Vor Tagesanbruch",
+      "description": "Reue und Vergebung im letzten Nachtdrittel"
+    },
+    "mubarek": {
+      "title": "Heilige Nächte",
+      "description": "Für besondere Nächte und den Tag von Arafat"
+    },
+    "daily": "Gebet des Tages",
+    "intro": "Jeden Tag ein neues Gebet. Die festen Morgen- und Abendgebete stehen unten.",
+    "slots": "Gebete nach Tageszeit",
+    "slotDesc": "Wähle eine Zeit oder einen Anlass.",
+    "prev": "Vortag",
+    "next": "Nächster Tag",
+    "times": "Meine Erinnerungen",
+    "timeDesc": "Zeiten auf diesem Gerät speichern.",
+    "save": "Speichern und Hinweise aktivieren",
+    "saved": "Zeiten auf dem Gerät gespeichert.",
+    "enabled": "Zeiten gespeichert und Browserhinweise aktiviert.",
+    "children": "Kurze Gebete zu Mahlzeiten, Schlaf, Aufwachen, Schule und Eltern zum Anhören und Lernen.",
+    "guide": "Gebete für Gottesdienst, Waschung, Bestattung, Pilgerfahrt und Fasten.",
+    "count": "Gebete",
+    "saglik-sifa": "Krankheit und Gesundheit",
+    "rizik-zenginlik": "Erlaubter Erwerb und Segen",
+    "is-ticaret": "Erfolg, Kunden und Einkommen",
+    "borc-maddi": "Schuldenabbau und Erleichterung",
+    "aile": "Ehepartner, Eltern und Kinder",
+    "evlilik": "Gute Ehe und friedliches Zuhause",
+    "evlatlar": "Bildung, Gesundheit und Charakter",
+    "tovbe-istigfar": "Vergebung der Sünden",
+    "iman": "Glaube und Rechtleitung",
+    "sukur": "Dank für Allahs Gaben",
+    "huzur-mutluluk": "Herzensruhe und Erleichterung",
+    "korku-endise": "Kummer, Stress und Not",
+    "korunma": "Böser Blick, Neid und Schaden",
+    "ilim-egitim": "Wissen, Prüfungen und Lernen",
+    "yolculuk": "Sichere und gesegnete Reise",
+    "vefat-edenler": "Für verstorbene Angehörige",
+    "ahiret": "Paradies, Gericht und Vergebung",
+    "islam-alemi": "Unterdrückte, Bedürftige und Frieden",
+    "hac-umre-cat": "Gebete für Pilgerfahrt und Besuch",
+    "gunluk-hayat": "Ausgehen, Essen, Schlaf und Aufwachen"
+  },
+  "fr": {
+    "kunut": {
+      "title": "Qunût du witr et du fajr",
+      "description": "Choisissez le qunût selon votre école. En attendant de le mémoriser, vous pouvez réciter « Rabbana atina… » ou dire trois fois « Allahummaghfir li »."
+    },
+    "namaz-ici": {
+      "title": "Pendant la prière",
+      "description": "Après le takbir initial, récitez Subhanaka ou Wajjahtu. Assis, récitez le tachahhoud. À la dernière assise, ajoutez Salli, Barik et des invocations du Coran ou des hadiths."
+    },
+    "namaz-sonrasi": {
+      "title": "Après la prière",
+      "description": "Après le salut, dites « Allahumma anta as-salam… ». Accomplissez la prière surérogatoire éventuelle puis récitez le verset du Trône. Dites 33 fois chacune des formules SubhanAllah, Alhamdulillah et Allahu Akbar. Complétez à 100 par le tahlil, puis invoquez Allah."
+    },
+    "abdest": {
+      "title": "Ablutions",
+      "description": "Commencez par l’intention, la demande de protection et la basmala. Puis face à la qibla, prononcez l’attestation de foi et demandez le repentir et la purification. Les invocations pour chaque membre sont facultatives."
+    },
+    "istihare": {
+      "title": "Prière de consultation",
+      "description": "Après deux unités volontaires, demandez à Allah de faciliter cette décision licite si elle est bonne et de l’écarter sinon. Un rêve n’est pas nécessaire. Prenez conseil et recherchez la sérénité."
+    },
+    "cenaze": {
+      "title": "Prière funéraire",
+      "description": "Quatre takbirs debout sans inclinaison ni prosternation. Après le premier, Subhanaka avec « wa jalla thana’uk » ou Al-Fatiha. Après le deuxième, Salli et Barik. Après le troisième, invoquez pour le défunt. Après le quatrième, terminez par le salut."
+    },
+    "hac-umre": {
+      "title": "Hajj et omra",
+      "description": "Récitez la talbiya en entrant en ihram. Pendant le tawaf, dites « Rabbana atina… » entre l’angle yéménite et la Pierre noire. À Arafat, proclamez l’unicité d’Allah, demandez pardon et priez pour la communauté."
+    },
+    "ramazan-oruc": {
+      "title": "Ramadan et jeûne",
+      "description": "L’intention de jeûner dans le cœur suffit. Invoquez Allah à la rupture du jeûne. Les dix dernières nuits, répétez la demande de pardon enseignée à Aïcha."
+    },
+    "dua-adabi": {
+      "title": "Convenances de l’invocation",
+      "description": "Commencez par la basmala, la louange et la prière sur le Prophète ﷺ. Terminez par la prière sur lui et Amine. Priez sincèrement, patientez et recherchez un gain licite. Distinguez le Coran, les hadiths, les paroles des compagnons et les prières personnelles."
+    },
+    "sabah": {
+      "title": "Matin",
+      "description": "Rappels matinaux pour une journée bénie"
+    },
+    "ogle": {
+      "title": "Midi",
+      "description": "Un moment de gratitude"
+    },
+    "aksam": {
+      "title": "Soir",
+      "description": "Gratitude et protection du soir"
+    },
+    "gece": {
+      "title": "Coucher",
+      "description": "Invocations pour dormir en paix"
+    },
+    "cuma": {
+      "title": "Vendredi",
+      "description": "Bénédictions et prières pour les besoins"
+    },
+    "ramazan": {
+      "title": "Ramadan",
+      "description": "Iftar, souhour et nuit du Destin"
+    },
+    "seher": {
+      "title": "Avant l’aube",
+      "description": "Repentir dans le dernier tiers de la nuit"
+    },
+    "mubarek": {
+      "title": "Nuits bénies",
+      "description": "Pour les nuits particulières et le jour d’Arafat"
+    },
+    "daily": "Invocation du jour",
+    "intro": "Une invocation chaque jour. Les prières habituelles du matin et du soir restent ci-dessous.",
+    "slots": "Invocations selon le moment",
+    "slotDesc": "Choisissez le moment ou l’occasion.",
+    "prev": "Jour précédent",
+    "next": "Jour suivant",
+    "times": "Mes rappels d’invocations",
+    "timeDesc": "Choisissez les horaires à enregistrer sur cet appareil.",
+    "save": "Enregistrer et activer les rappels",
+    "saved": "Horaires enregistrés sur cet appareil.",
+    "enabled": "Horaires enregistrés et notifications du navigateur activées.",
+    "children": "Courtes prières sur les repas, le sommeil, le réveil, l’école et les parents à écouter et mémoriser.",
+    "guide": "Invocations pour la prière, les ablutions, les funérailles, le pèlerinage et le jeûne.",
+    "count": "Invocations",
+    "saglik-sifa": "Maladie et santé",
+    "rizik-zenginlik": "Revenus licites et bénédiction",
+    "is-ticaret": "Réussite, clients et revenus",
+    "borc-maddi": "Allègement des dettes",
+    "aile": "Conjoints, parents et enfants",
+    "evlilik": "Bonne union et foyer paisible",
+    "evlatlar": "Éducation, santé et caractère",
+    "tovbe-istigfar": "Pardon des péchés",
+    "iman": "Foi et guidance",
+    "sukur": "Gratitude pour les dons d’Allah",
+    "huzur-mutluluk": "Paix du cœur et soulagement",
+    "korku-endise": "Peine, stress et angoisse",
+    "korunma": "Mauvais œil, envie et mal",
+    "ilim-egitim": "Savoir, examens et études",
+    "yolculuk": "Voyage sûr et béni",
+    "vefat-edenler": "Pour les proches disparus",
+    "ahiret": "Paradis, jugement et pardon",
+    "islam-alemi": "Opprimés, démunis et paix",
+    "hac-umre-cat": "Prières du pèlerinage et des visites",
+    "gunluk-hayat": "Sorties, repas, sommeil et réveil"
+  },
+  "es": {
+    "kunut": {
+      "title": "Qunut del witr y del fayr",
+      "description": "Elige el qunut según tu escuela. Mientras lo aprendes, puedes recitar «Rabbana atina…» o decir «Allahummaghfir li» tres veces."
+    },
+    "namaz-ici": {
+      "title": "Durante la oración",
+      "description": "Tras el primer takbir se recita Subhanaka o Wajjahtu. Al sentarse, el tashahhud. Al final se añaden Salli, Barik y súplicas del Corán o los hadices."
+    },
+    "namaz-sonrasi": {
+      "title": "Después de rezar",
+      "description": "Tras el saludo di «Allahumma anta as-salam…». Reza la sunna posterior si corresponde y recita la aleya del Trono. Repite SubhanAllah, Alhamdulillah y Allahu Akbar 33 veces cada uno. Completa cien con el tahlil y suplica."
+    },
+    "abdest": {
+      "title": "Ablución",
+      "description": "Empieza con la intención, pide protección y di Bismillah. Al terminar, orientado hacia la alquibla, recita el testimonio de fe y pide arrepentimiento y pureza. Las súplicas para cada miembro son opcionales."
+    },
+    "istihare": {
+      "title": "Istijara para decidir",
+      "description": "Reza dos unidades voluntarias y pide a Alá que facilite el asunto lícito si es bueno y lo aparte en caso contrario. No hace falta soñar. Busca consejo y tranquilidad."
+    },
+    "cenaze": {
+      "title": "Oración fúnebre",
+      "description": "Cuatro takbires de pie sin inclinación ni postración. Tras el primero, Subhanaka con «wa jalla thana’uk» o Al-Fatiha. Tras el segundo, Salli y Barik. Tras el tercero, ruega por el difunto. Tras el cuarto, el saludo final."
+    },
+    "hac-umre": {
+      "title": "Hach y umra",
+      "description": "Recita la talbiya al entrar en ihram. Durante el tawaf di «Rabbana atina…» entre la esquina yemení y la Piedra Negra. En Arafat proclama la unicidad de Alá, pide perdón y ruega por la comunidad."
+    },
+    "ramazan-oruc": {
+      "title": "Ramadán y ayuno",
+      "description": "Basta con tener la intención de ayunar en el corazón. Suplica al romper el ayuno. Las diez últimas noches repite la petición de perdón enseñada a Aisha."
+    },
+    "dua-adabi": {
+      "title": "Cómo suplicar",
+      "description": "Empieza con Bismillah, alabanza y bendiciones al Profeta ﷺ. Termina con bendiciones y Amín. Ruega con sinceridad y paciencia y busca ingresos lícitos. Distingue el Corán, los hadices, las palabras de los compañeros y las oraciones personales."
+    },
+    "sabah": {
+      "title": "Mañana",
+      "description": "Recuerdos para empezar con bendición"
+    },
+    "ogle": {
+      "title": "Mediodía",
+      "description": "Momento de gratitud y bendición"
+    },
+    "aksam": {
+      "title": "Tarde",
+      "description": "Gratitud y protección al anochecer"
+    },
+    "gece": {
+      "title": "Al acostarse",
+      "description": "Súplicas para dormir en paz"
+    },
+    "cuma": {
+      "title": "Viernes",
+      "description": "Bendiciones y súplicas por las necesidades"
+    },
+    "ramazan": {
+      "title": "Ramadán",
+      "description": "Iftar, suhur y Noche del Decreto"
+    },
+    "seher": {
+      "title": "Antes del alba",
+      "description": "Arrepentimiento en el último tercio de la noche"
+    },
+    "mubarek": {
+      "title": "Noches benditas",
+      "description": "Para noches especiales y el día de Arafat"
+    },
+    "daily": "Súplica del día",
+    "intro": "Una súplica cada día. Las oraciones habituales de mañana y tarde siguen abajo.",
+    "slots": "Súplicas según el momento",
+    "slotDesc": "Elige un momento o una ocasión.",
+    "prev": "Día anterior",
+    "next": "Día siguiente",
+    "times": "Mis avisos de súplicas",
+    "timeDesc": "Elige horarios para guardar en este dispositivo.",
+    "save": "Guardar y activar avisos",
+    "saved": "Horarios guardados en el dispositivo.",
+    "enabled": "Horarios guardados y notificaciones del navegador activadas.",
+    "children": "Oraciones cortas para escuchar y aprender sobre comidas, sueño, despertar, escuela y padres.",
+    "guide": "Súplicas para la oración, la ablución, el funeral, la peregrinación y el ayuno.",
+    "count": "Súplicas",
+    "saglik-sifa": "Enfermedad y bienestar",
+    "rizik-zenginlik": "Ingresos lícitos y bendición",
+    "is-ticaret": "Éxito, clientes e ingresos",
+    "borc-maddi": "Alivio de deudas",
+    "aile": "Pareja, padres e hijos",
+    "evlilik": "Buen matrimonio y hogar en paz",
+    "evlatlar": "Educación, salud y carácter",
+    "tovbe-istigfar": "Perdón de los pecados",
+    "iman": "Fe y guía",
+    "sukur": "Gratitud por los dones de Alá",
+    "huzur-mutluluk": "Paz interior y alivio",
+    "korku-endise": "Tristeza, estrés y angustia",
+    "korunma": "Mal de ojo, envidia y daño",
+    "ilim-egitim": "Conocimiento, exámenes y estudio",
+    "yolculuk": "Viaje seguro y bendito",
+    "vefat-edenler": "Por los seres queridos fallecidos",
+    "ahiret": "Paraíso, juicio y perdón",
+    "islam-alemi": "Oprimidos, necesitados y paz",
+    "hac-umre-cat": "Oraciones de peregrinación y visitas",
+    "gunluk-hayat": "Salidas, comidas, sueño y despertar"
+  },
+  "ru": {
+    "kunut": {
+      "title": "Кунут в витре и фаджре",
+      "description": "Выберите кунут согласно своему мазхабу. Пока учите, можно прочесть «Раббана атина…» или трижды «Аллахуммагфир ли»."
+    },
+    "namaz-ici": {
+      "title": "Во время намаза",
+      "description": "После первого такбира читают «Субханака» или «Ваджжахту», сидя — ташаххуд. В последнем сидении добавляют «Салли», «Барик» и мольбы из Корана или хадисов."
+    },
+    "namaz-sonrasi": {
+      "title": "После намаза",
+      "description": "После приветствия произнесите «Аллахумма анта-с-салям…». Совершите последующую сунну, если она есть, и прочтите аят аль-Курси. По 33 раза произнесите «Субханаллах», «Альхамдулиллях» и «Аллаху акбар». Завершите сотню тахлилем и обратитесь с мольбой."
+    },
+    "abdest": {
+      "title": "Омовение",
+      "description": "Начните с намерения, просьбы о защите и «Бисмиллях». После омовения обратитесь к кибле, произнесите свидетельство веры и попросите о покаянии и очищении. Отдельные мольбы для каждой части тела необязательны."
+    },
+    "istihare": {
+      "title": "Истихара при выборе",
+      "description": "Совершите два добровольных ракаата. Попросите Аллаха облегчить дозволенное дело, если в нём благо, и отвести его в противном случае. Сон необязателен. Советуйтесь и ищите спокойствия."
+    },
+    "cenaze": {
+      "title": "Заупокойная молитва",
+      "description": "Четыре такбира стоя без поясных и земных поклонов. После первого — «Субханака» с «ва джалла санаука» или «Аль-Фатиха». После второго — «Салли» и «Барик», после третьего — мольба за умершего, после четвёртого — приветствие."
+    },
+    "hac-umre": {
+      "title": "Хадж и умра",
+      "description": "При намерении на ихрам произнесите тальбию. Во время тавафа между Йеменским углом и Чёрным камнем читайте «Раббана атина…». На Арафате произносите тахлиль, просите прощения и молитесь за общину."
+    },
+    "ramazan-oruc": {
+      "title": "Рамадан и пост",
+      "description": "Достаточно намерения в сердце. Обращайтесь к Аллаху при разговении. В последние десять ночей чаще читайте мольбу о прощении, которой научили Аишу."
+    },
+    "dua-adabi": {
+      "title": "Этикет мольбы",
+      "description": "Начните с «Бисмиллях», хвалы и благословения Пророку ﷺ. Завершите благословением и словом «Аминь». Молитесь искренне, будьте терпеливы, ищите дозволенный заработок. Различайте Коран, хадисы, слова сподвижников и личные мольбы."
+    },
+    "sabah": {
+      "title": "Утро",
+      "description": "Утреннее поминание и благословение дня"
+    },
+    "ogle": {
+      "title": "Полдень",
+      "description": "Благодарность и благословение"
+    },
+    "aksam": {
+      "title": "Вечер",
+      "description": "Вечерняя благодарность и защита"
+    },
+    "gece": {
+      "title": "Перед сном",
+      "description": "Мольбы о спокойном сне"
+    },
+    "cuma": {
+      "title": "Пятница",
+      "description": "Благословения и просьбы о нуждах"
+    },
+    "ramazan": {
+      "title": "Рамадан",
+      "description": "Ифтар, сухур и Ночь предопределения"
+    },
+    "seher": {
+      "title": "Перед рассветом",
+      "description": "Покаяние в последнюю треть ночи"
+    },
+    "mubarek": {
+      "title": "Благословенные ночи",
+      "description": "Особые ночи и день Арафата"
+    },
+    "daily": "Молитва дня",
+    "intro": "Каждый день новая мольба. Постоянные утренние и вечерние молитвы приведены ниже.",
+    "slots": "Молитвы по времени дня",
+    "slotDesc": "Выберите время или событие.",
+    "prev": "Предыдущий день",
+    "next": "Следующий день",
+    "times": "Напоминания о молитвах",
+    "timeDesc": "Выберите время для сохранения на устройстве.",
+    "save": "Сохранить и включить уведомления",
+    "saved": "Время сохранено на устройстве.",
+    "enabled": "Время сохранено, уведомления браузера включены.",
+    "children": "Короткие молитвы о еде, сне, пробуждении, учёбе и родителях для прослушивания и заучивания.",
+    "guide": "Мольбы для намаза, омовения, похорон, паломничества и поста.",
+    "count": "Молитвы",
+    "saglik-sifa": "Болезнь и здоровье",
+    "rizik-zenginlik": "Дозволенный заработок и благодать",
+    "is-ticaret": "Успех, клиенты и доход",
+    "borc-maddi": "Избавление от долгов",
+    "aile": "Супруги, родители и дети",
+    "evlilik": "Добрый брак и мир в доме",
+    "evlatlar": "Учёба, здоровье и нрав",
+    "tovbe-istigfar": "Прощение грехов",
+    "iman": "Укрепление веры и наставление",
+    "sukur": "Благодарность за дары Аллаха",
+    "huzur-mutluluk": "Душевный покой и облегчение",
+    "korku-endise": "Печаль, стресс и тревога",
+    "korunma": "Сглаз, зависть и зло",
+    "ilim-egitim": "Знания, экзамены и учёба",
+    "yolculuk": "Безопасная и благословенная поездка",
+    "vefat-edenler": "За умерших близких",
+    "ahiret": "Рай, Суд и прощение",
+    "islam-alemi": "Угнетённые, нуждающиеся и мир",
+    "hac-umre-cat": "Мольбы при паломничестве и посещении святынь",
+    "gunluk-hayat": "Выход из дома, еда, сон и пробуждение"
+  },
+  "ur": {
+    "kunut": {
+      "title": "وتر اور فجر کی قنوت",
+      "description": "اپنے فقہی طریقے کے مطابق قنوت منتخب کریں۔ یاد ہونے تک ربنا آتنا یا تین بار اللّٰہم اغفر لی پڑھ سکتے ہیں۔"
+    },
+    "namaz-ici": {
+      "title": "نماز کے دوران",
+      "description": "پہلی تکبیر کے بعد سبحانک یا وجہت پڑھیں۔ قعدے میں تشہد اور آخری قعدے میں اس کے بعد درود ابراہیمی اور قرآن یا حدیث کی دعائیں پڑھیں۔"
+    },
+    "namaz-sonrasi": {
+      "title": "نماز کے بعد",
+      "description": "سلام کے بعد اللّٰہم انت السلام پڑھیں۔ بعد کی سنتیں ہوں تو ادا کر کے آیت الکرسی پڑھیں۔ سبحان اللہ، الحمد للہ اور اللہ اکبر تینتیس تینتیس بار کہیں۔ تہلیل سے سو مکمل کر کے دعا مانگیں۔"
+    },
+    "abdest": {
+      "title": "وضو",
+      "description": "نیت، تعوذ اور بسم اللہ سے شروع کریں۔ آخر میں قبلہ رخ ہو کر کلمہ شہادت پڑھیں اور توبہ کرنے اور پاک رہنے والوں میں شمولیت مانگیں۔ ہر عضو کی الگ دعا ضروری نہیں۔"
+    },
+    "istihare": {
+      "title": "استخارہ",
+      "description": "دو رکعت نفل کے بعد اللہ سے دعا کریں کہ جائز معاملے میں خیر ہو تو آسان کر دے ورنہ دور کر دے۔ خواب آنا شرط نہیں۔ مشورے اور اطمینان کو بھی ملحوظ رکھیں۔"
+    },
+    "cenaze": {
+      "title": "نماز جنازہ",
+      "description": "کھڑے ہو کر چار تکبیریں، رکوع اور سجدہ نہیں۔ پہلی کے بعد ثنا مع وجل ثناؤک یا فاتحہ، دوسری کے بعد درود ابراہیمی، تیسری کے بعد میت کے لیے دعا اور چوتھی کے بعد سلام پھیریں۔"
+    },
+    "hac-umre": {
+      "title": "حج اور عمرہ",
+      "description": "احرام کی نیت کے ساتھ تلبیہ کہیں۔ طواف میں رکن یمانی اور حجر اسود کے درمیان ربنا آتنا پڑھیں۔ عرفات میں تہلیل، استغفار اور امت کے لیے خوب دعا کریں۔"
+    },
+    "ramazan-oruc": {
+      "title": "رمضان اور روزہ",
+      "description": "دل میں روزے کی نیت کافی ہے۔ افطار کے وقت دعا کریں۔ آخری دس راتوں میں عائشہؓ کو سکھائی گئی معافی کی دعا کثرت سے پڑھیں۔"
+    },
+    "dua-adabi": {
+      "title": "دعا کے آداب",
+      "description": "بسم اللہ، حمد اور نبی ﷺ پر درود سے شروع کریں اور درود اور آمین پر ختم کریں۔ ہر حال میں اخلاص سے دعا کریں، صبر اور حلال کمائی کا اہتمام کریں۔ قرآن، حدیث، صحابہ کی دعاؤں اور ذاتی دعا میں فرق رکھیں۔"
+    },
+    "sabah": {
+      "title": "صبح",
+      "description": "صبح کے اذکار اور دن کی برکت"
+    },
+    "ogle": {
+      "title": "دوپہر",
+      "description": "شکر اور برکت کی دعا"
+    },
+    "aksam": {
+      "title": "شام",
+      "description": "شام کے شکر اور حفاظت کے اذکار"
+    },
+    "gece": {
+      "title": "سوتے وقت",
+      "description": "پرسکون نیند کی دعائیں"
+    },
+    "cuma": {
+      "title": "جمعہ",
+      "description": "درود، برکت اور حاجت کی دعائیں"
+    },
+    "ramazan": {
+      "title": "رمضان",
+      "description": "افطار، سحر اور شب قدر"
+    },
+    "seher": {
+      "title": "سحر",
+      "description": "رات کے آخری پہر میں توبہ و استغفار"
+    },
+    "mubarek": {
+      "title": "مبارک راتیں",
+      "description": "خاص راتوں اور یوم عرفہ کی دعائیں"
+    },
+    "daily": "آج کی دعا",
+    "intro": "ہر روز ایک نئی دعا۔ صبح و شام کی مقررہ دعائیں نیچے موجود ہیں۔",
+    "slots": "اوقات کے مطابق دعائیں",
+    "slotDesc": "وقت یا موقع منتخب کریں۔",
+    "prev": "پچھلا دن",
+    "next": "اگلا دن",
+    "times": "میری دعاؤں کی یاد دہانیاں",
+    "timeDesc": "اسی آلے پر محفوظ کرنے کے لیے اوقات چنیں۔",
+    "save": "محفوظ کریں اور اطلاع فعال کریں",
+    "saved": "اوقات آلے پر محفوظ ہو گئے۔",
+    "enabled": "اوقات محفوظ اور براؤزر کی اطلاعات فعال ہیں۔",
+    "children": "کھانے، سونے، جاگنے، پڑھائی اور والدین کے لیے مختصر دعائیں سنیں اور یاد کریں۔",
+    "guide": "نماز، وضو، جنازے، حج اور روزے کی دعائیں۔",
+    "count": "دعائیں",
+    "saglik-sifa": "بیماری اور عافیت",
+    "rizik-zenginlik": "حلال کمائی اور برکت",
+    "is-ticaret": "کامیابی، گاہک اور آمدنی",
+    "borc-maddi": "قرض سے نجات",
+    "aile": "میاں بیوی، والدین اور بچے",
+    "evlilik": "نیک شریک حیات اور گھر کا سکون",
+    "evlatlar": "تعلیم، صحت اور اخلاق",
+    "tovbe-istigfar": "گناہوں کی معافی",
+    "iman": "مضبوط ایمان اور ہدایت",
+    "sukur": "اللہ کی نعمتوں پر شکر",
+    "huzur-mutluluk": "دل کا سکون اور راحت",
+    "korku-endise": "غم، دباؤ اور پریشانی",
+    "korunma": "نظر بد، حسد اور شر",
+    "ilim-egitim": "علم، امتحان اور تعلیم",
+    "yolculuk": "سلامت اور بابرکت سفر",
+    "vefat-edenler": "مرحوم عزیزوں کے لیے",
+    "ahiret": "جنت، حساب اور مغفرت",
+    "islam-alemi": "مظلوم، ضرورت مند اور امن",
+    "hac-umre-cat": "حج اور زیارت کی دعائیں",
+    "gunluk-hayat": "گھر سے نکلنا، کھانا، سونا اور جاگنا"
+  }
+}

@@ -1,3 +1,5 @@
+import { libraryLabel } from '../data/duaLibraryLabels';
+import duaCardLocales from '../data/duaCardLocales.json';
 import { getShareLabels } from '../data/shareMessages';
 import { LanguageCode } from '../data/translations';
 import { initialDuas } from '../data/duaData';
@@ -82,7 +84,10 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
   const seenArabicKeys = new Set<string>();
   const seenTurkishTitles = new Set<string>();
 
+  const locales: Record<string, Partial<Record<LanguageCode, Pick<UnifiedDua, 'title'|'translation'|'note'|'repeatSuggestion'>>>> = duaCardLocales;
   const register = (item: UnifiedDua) => {
+    const localized = locales[item.id]?.[lang];
+    if (localized) item = { ...item, ...localized };
     rawById[item.id] = item;
 
     const arKey = normalizeArabicKey(item.arabicText);
@@ -169,7 +174,7 @@ export function buildUnifiedDeduplicatedCatalog(lang: LanguageCode): {
       arabicText: hs.arabicText,
       transliteration: hs.transliteration,
       translation,
-      source: `Hısnü'l-Müslim • ${hs.category}`,
+      source: lang === 'tr' ? `Hısnü'l-Müslim • ${hs.category}` : libraryLabel(lang, "Hısnü'l-Müslim") + ' • ' + title,
       sourceKind: 'hadith',
       note,
       categories: inferCategories(`${hs.title.tr} ${hs.translation.tr} ${hs.category} ${hs.occasion.tr}`),

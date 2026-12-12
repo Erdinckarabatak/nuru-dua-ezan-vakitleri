@@ -12,7 +12,7 @@ final class WatchSyncManager: NSObject, ObservableObject, WCSessionDelegate {
             self.schedule = stored
             self.isSyncedFromPhone = true
         } else {
-            self.schedule = WatchSchedule.sample()
+            self.schedule = WatchSchedule.waiting()
             self.isSyncedFromPhone = false
         }
         super.init()
@@ -44,8 +44,12 @@ final class WatchSyncManager: NSObject, ObservableObject, WCSessionDelegate {
               let data = payload.data(using: .utf8),
               let decoded = try? JSONDecoder().decode(WatchSchedule.self, from: data),
               !decoded.events.isEmpty else { return }
-        NurWatchStore.save(json: payload)
         DispatchQueue.main.async {
+            guard !decoded.city.isEmpty, TimeZone(identifier: decoded.zone) != nil,
+                  decoded.nextPrayer() != nil,
+                  (decoded.generatedAt ?? 0) >= (self.schedule.generatedAt ?? 0) else { return }
+            if let stamp = decoded.generatedAt, stamp == self.schedule.generatedAt && self.isSyncedFromPhone { return }
+            NurWatchStore.save(json: payload)
             self.schedule = decoded
             self.isSyncedFromPhone = true
         }
@@ -56,8 +60,16 @@ final class WatchSyncManager: NSObject, ObservableObject, WCSessionDelegate {
         requestSync()
     }
 
+    func sessionReachabilityDidChange(_ session: WCSession) {
+        if session.isReachable { requestSync() }
+    }
+
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         apply(dictionary: applicationContext)
+    }
+
+    func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        apply(dictionary: message)
     }
 
     func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
@@ -116,15 +128,37 @@ struct NurWatchApp: App {
 struct NurWatchRootView: View {
     @EnvironmentObject private var sync: WatchSyncManager
     @State private var selectedTab = 0
+    @Environment(\.scenePhase) private var scenePhase
+
+    private var syncButton: some View {
+        Button {
+            sync.requestSync()
+        } label: {
+            Label(sync.schedule.label("sync", sync.schedule.isTurkish ? "iPhone ile Eşitle" : "Sync with iPhone"), systemImage: "arrow.triangle.2.circlepath")
+        }.buttonStyle(.bordered).padding()
+    }
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            WatchPrayersView().tag(0)
+            Group {
+                if sync.isSyncedFromPhone && sync.schedule.nextPrayer() != nil {
+                    WatchPrayersView()
+                } else {
+                    syncButton
+                }
+            }.tag(0)
             WatchZikirmatikView().tag(1)
-            WatchQiblaView().tag(2)
+            Group {
+                if sync.isSyncedFromPhone && sync.schedule.qiblaDeg != nil && sync.schedule.kaabaKm != nil {
+                    WatchQiblaView()
+                } else { syncButton }
+            }.tag(2)
             WatchVerseView().tag(3)
         }
         .tabViewStyle(.page)
+        .onChange(of: scenePhase) { phase in
+            if phase == .active { sync.requestSync() }
+        }
         .onAppear {
             sync.requestSync()
         }
@@ -163,7 +197,7 @@ private struct WatchPrayersView: View {
 
                     if let next = next {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text((s.isTurkish ? "Sıradaki" : "Next") + " · " + next.label)
+                            Text((sync.schedule.label("next", s.isTurkish ? "Sıradaki" : "Next")) + " · " + next.label)
                                 .font(.system(size: 10, weight: .bold))
                                 .foregroundColor(NurWatchPalette.muted)
                             HStack(alignment: .firstTextBaseline, spacing: 5) {
@@ -209,12 +243,12 @@ private struct WatchPrayersView: View {
                         }
                     }
 
-                    if !sync.isSyncedFromPhone {
+                    Group {
                         Button {
                             sync.requestSync()
                         } label: {
                             Label(
-                                s.isTurkish ? "iPhone ile Eşitle" : "Sync with iPhone",
+                                sync.schedule.label("sync", s.isTurkish ? "iPhone ile Eşitle" : "Sync with iPhone"),
                                 systemImage: "arrow.triangle.2.circlepath"
                             )
                             .font(.system(size: 11, weight: .bold))
@@ -242,7 +276,7 @@ private struct WatchZikirmatikView: View {
 
     private var currentPhrase: String {
         let tr = sync.schedule.isTurkish
-        if !tesbihatMode { return tr ? "Serbest Zikir" : "Free Dhikr" }
+        if !tesbihatMode { return sync.schedule.label("free", tr ? "Serbest Zikir" : "Free Dhikr") }
         let idx = (count % 99) / 33
         switch idx {
         case 0: return "Sübhanallah"
@@ -323,7 +357,7 @@ private struct WatchZikirmatikView: View {
                             .font(.system(size: 32, weight: .heavy, design: .rounded))
                             .foregroundColor(NurWatchPalette.cream)
                             .monospacedDigit()
-                        Text(tesbihatMode ? "/ 33  (\(count % 99 == 0 && count > 0 ? 99 : count % 99)/99)" : (tr ? "Dokun" : "Tap"))
+                        Text(tesbihatMode ? "/ 33  (\(count % 99 == 0 && count > 0 ? 99 : count % 99)/99)" : (sync.schedule.label("tap", tr ? "Dokun" : "Tap")))
                             .font(.system(size: 10, weight: .semibold))
                             .foregroundColor(NurWatchPalette.muted)
                     }
@@ -352,7 +386,7 @@ private struct WatchZikirmatikView: View {
             }
 
             HStack {
-                Text("\(tr ? "Toplam" : "Total"): \(totalCount)")
+                Text("\(sync.schedule.label("total", tr ? "Toplam" : "Total")): \(totalCount)")
                     .font(.system(size: 10, weight: .semibold))
                     .foregroundColor(NurWatchPalette.muted)
                 Spacer()
@@ -382,7 +416,7 @@ private struct WatchQiblaView: View {
     @State private var wasAligned = false
 
     private var targetBearing: Double {
-        sync.schedule.qiblaDeg ?? 151.6
+        sync.schedule.qiblaDeg ?? 0
     }
 
     private var relativeAngle: Double {
@@ -399,7 +433,7 @@ private struct WatchQiblaView: View {
         let tr = s.isTurkish
         VStack(spacing: 5) {
             HStack(spacing: 4) {
-                Text(tr ? "Kıble Pusulası" : "Qibla Compass")
+                Text(sync.schedule.label("qibla", tr ? "Kıble Pusulası" : "Qibla Compass"))
                     .font(.system(size: 11.5, weight: .bold))
                     .foregroundColor(isAligned ? NurWatchPalette.emerald : NurWatchPalette.gold)
                 Spacer()
@@ -438,20 +472,20 @@ private struct WatchQiblaView: View {
             }
 
             if isAligned {
-                Text(tr ? "Kıble Bulundu ✓" : "Qibla Aligned ✓")
+                Text(sync.schedule.label("aligned", tr ? "Kıble Bulundu ✓" : "Qibla Aligned ✓"))
                     .font(.system(size: 11.5, weight: .heavy))
                     .foregroundColor(NurWatchPalette.emerald)
             } else if compass.hasHeading {
                 Text(
                     relativeAngle > 0
-                        ? (tr ? "Sağa dön → \(Int(abs(relativeAngle)))°" : "Turn right → \(Int(abs(relativeAngle)))°")
-                        : (tr ? "← Sola dön \(Int(abs(relativeAngle)))°" : "← Turn left \(Int(abs(relativeAngle)))°")
+                        ? (s.label("right", tr ? "Sağa dön" : "Turn right") + " → \(Int(abs(relativeAngle)))°")
+                        : ("← " + s.label("left", tr ? "Sola dön" : "Turn left") + " \(Int(abs(relativeAngle)))°")
                 )
                 .font(.system(size: 11, weight: .bold))
                 .foregroundColor(NurWatchPalette.cream)
                 .monospacedDigit()
             } else {
-                Text("\(s.city) · \(Int((s.kaabaKm ?? 2398).rounded())) km")
+                Text("\(s.city) · \(Int((s.kaabaKm ?? 0).rounded())) km")
                     .font(.system(size: 10.5, weight: .semibold))
                     .foregroundColor(NurWatchPalette.muted)
                     .lineLimit(1)
@@ -483,7 +517,7 @@ private struct WatchVerseView: View {
                     Image(systemName: "sparkles")
                         .font(.caption2)
                         .foregroundColor(NurWatchPalette.gold)
-                    Text(s.isTurkish ? "Gönül Ayeti" : "Daily Verse")
+                    Text(sync.schedule.label("verse", s.isTurkish ? "Gönül Ayeti" : "Daily Verse"))
                         .font(.system(size: 11.5, weight: .bold))
                         .foregroundColor(NurWatchPalette.gold)
                 }
