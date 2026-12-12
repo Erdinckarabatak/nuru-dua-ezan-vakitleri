@@ -271,13 +271,13 @@ export function startNativePrayerSync(){
       const quote=readWidgetQuote(lang,now);
       const qiblaDeg=Math.round(Qibla(new Coordinates(s.city.lat,s.city.lng))*10)/10;
       const kaabaKm=Math.round(distanceToKaabaKm(s.city.lat,s.city.lng));
-      const tracker = ios ? loadIbadetTracker() : null;
+      const tracker = loadIbadetTracker();
       const paused = Boolean(tracker?.excusedMode && tracker.pauseAlertsInExcused);
       const key=JSON.stringify([s,day.toDateString(),lang,hijri,quote,qiblaDeg,paused]);
       if(!force&&key===fingerprint)return;
       const stopPlayback=previousMode!==undefined&&previousMode!==s.cfg.soundMode;
       if(android){
-        const events=createNativePrayerEvents(now,s);
+        const events=paused ? [] : createNativePrayerEvents(now,s,60,lang);
         await NativePrayer.replaceSchedule({events,enabled:s.cfg.bgNotificationsEnabled,stopPlayback});
         await NativePrayer.updateWidget({events:createWidgetEvents(now,s,lang,60,true),city:s.city.name,zone:s.city.timeZone,lang,hijri,quote});
       }else if(ios){
@@ -293,14 +293,14 @@ export function startNativePrayerSync(){
   };
   const changed=()=>{window.clearTimeout(timer);timer=window.setTimeout(()=>refresh(),180);};
   const resume=()=>{if(document.visibilityState==='visible')refresh(true);};
-  if(ios)window.addEventListener(IBADET_TRACKER_EVENT,changed);
+  window.addEventListener(IBADET_TRACKER_EVENT,changed);
   window.addEventListener(CONFIG_CHANGED,changed);
   window.addEventListener(EZAN_SETTINGS_EVENT,changed);
   window.addEventListener('focus',resume);
   document.addEventListener('visibilitychange',resume);
   const interval=window.setInterval(()=>refresh(),60000);
   refresh();
-  return ()=>{active=false;window.clearTimeout(timer);window.clearInterval(interval);if(ios)window.removeEventListener(IBADET_TRACKER_EVENT,changed);window.removeEventListener(CONFIG_CHANGED,changed);window.removeEventListener(EZAN_SETTINGS_EVENT,changed);window.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',resume);};
+  return ()=>{active=false;window.clearTimeout(timer);window.clearInterval(interval);window.removeEventListener(IBADET_TRACKER_EVENT,changed);window.removeEventListener(CONFIG_CHANGED,changed);window.removeEventListener(EZAN_SETTINGS_EVENT,changed);window.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',resume);};
 }
 
 // The mini panel is read-only: it never starts a second alarm scheduler.

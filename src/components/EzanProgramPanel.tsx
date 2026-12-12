@@ -1,3 +1,7 @@
+import { prayerSettings, localizedOptions } from '../data/prayerSettings';
+import adhanTranslations from '../data/duaCardLocales.json';
+import { libraryLabel } from '../data/duaLibraryLabels';
+import { appleText } from '../data/applePrayerText';
 import { prayerHomeText } from '../data/prayerHomeText';
 import './AndroidSettings.css';
 import { getShareLabels } from '../data/shareMessages';
@@ -234,6 +238,9 @@ const HOME_VERSE_PRESETS: HomeVersePreset[] = [
 export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontScale, lang = 'tr', homeResetNonce = 0 }) => {
   const isSerene = theme === 'serene';
   const ui = getUi(lang);
+  const panel = prayerSettings(lang);
+  const options = useMemo(() => localizedOptions(lang), [lang]);
+  const minuteUnit = lang === 'tr' ? 'dk' : panel.min;
   const homeText = useMemo(() => prayerHomeText(lang), [lang]);
   const dateLocale = LOCALE_BY_LANG[lang] || 'tr-TR';
 
@@ -548,6 +555,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   const [gpsStatus, setGpsStatus] = useState<string>('');
   const [onlineCityResults, setOnlineCityResults] = useState<CityLocation[]>([]);
   const [searchingOnline, setSearchingOnline] = useState<boolean>(false);
+  useEffect(() => { setGpsStatus(''); setOnlineCityResults([]); }, [lang]);
 
   // Ezan ses oynatıcısı
   const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
@@ -753,7 +761,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
     if (t >= todayTimes.sunrise.getTime() && t < sunriseEnd) {
       return {
         active: true,
-        label: 'Güneş Doğuşu (İşrak) Kerahet Vakti',
+        label: (lang === 'tr' ? 'Güneş Doğuşu (İşrak) Kerahet Vakti' : panel.rise),
         remainingMin: Math.ceil((sunriseEnd - t) / minMs),
       };
     }
@@ -761,7 +769,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
     if (t >= istivaStart && t < todayTimes.dhuhr.getTime()) {
       return {
         active: true,
-        label: 'Öğle Öncesi (İstivâ / Zevâl) Kerahet Vakti',
+        label: (lang === 'tr' ? 'Öğle Öncesi (İstivâ / Zevâl) Kerahet Vakti' : panel.noon),
         remainingMin: Math.ceil((todayTimes.dhuhr.getTime() - t) / minMs),
       };
     }
@@ -769,12 +777,12 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
     if (t >= sunsetStart && t < todayTimes.maghrib.getTime()) {
       return {
         active: true,
-        label: 'Güneş Batışı Kerahet Vakti (Sadece günün ikindi farzı kılınabilir)',
+        label: (lang === 'tr' ? 'Güneş Batışı Kerahet Vakti (Sadece günün ikindi farzı kılınabilir)' : panel.sunset),
         remainingMin: Math.ceil((todayTimes.maghrib.getTime() - t) / minMs),
       };
     }
-    return { active: false, label: 'Kerahet Vakti Dışında', remainingMin: 0 };
-  }, [now, todayTimes]);
+    return { active: false, label: (lang === 'tr' ? 'Kerahet Vakti Dışında' : ui.kerahetSafe), remainingMin: 0 };
+  }, [now, todayTimes, lang]);
 
   // Ramazan / Oruç Modu: İftara ve Sahura kalan süre + günlük oruç süresi
   const ramadanInfo = useMemo(() => {
@@ -788,21 +796,21 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
     if (t >= fajrMs && t < maghribMs) {
       return {
         phase: 'iftar' as const,
-        title: 'İftara (Akşam Ezanına) Kalan Süre',
+        title: (lang === 'tr' ? 'İftara (Akşam Ezanına) Kalan Süre' : ui.iftarCountdown),
         targetTime: formatTimeInZone(todayTimes.maghrib, city.timeZone),
         remainingMs: maghribMs - t,
-        fastDurationLabel: `${fastH} saat ${fastM} dk`,
+        fastDurationLabel: [fastH,lang==='tr'?'saat':panel.hr,fastM,minuteUnit].join(' '),
       };
     }
     const nextFajr = t < fajrMs ? todayTimes.fajr : tomorrowTimes.fajr;
     return {
       phase: 'sahur' as const,
-      title: 'Sahura (İmsak Vaktine) Kalan Süre',
+      title: (lang === 'tr' ? 'Sahura (İmsak Vaktine) Kalan Süre' : ui.sahurCountdown),
       targetTime: formatTimeInZone(nextFajr, city.timeZone),
       remainingMs: nextFajr.getTime() - t,
-      fastDurationLabel: `${fastH} saat ${fastM} dk`,
+      fastDurationLabel: [fastH,lang==='tr'?'saat':panel.hr,fastM,minuteUnit].join(' '),
     };
-  }, [now, todayTimes, tomorrowTimes, city.timeZone]);
+  }, [now, todayTimes, tomorrowTimes, city.timeZone, lang]);
 
   // Yakındaki Camileri çoklu kaynakla getir (/api/mosques/nearby + mobil doğrudan Nominatim & Photon yedeği)
   const fetchNearbyMosquesClientFallback = async (radiusKm: number, origin: {lat:number; lng:number}): Promise<NearbyMosque[]> => {
@@ -956,16 +964,16 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       setMosques(rows);
       if (rows.length > 0 && usedRadius > radiusKm) {
         setMosqueRadiusNote(
-          `${radiusKm} km içinde kayıt bulunmadığı için arama otomatik olarak ${usedRadius} km çapına genişletildi.`
+          lang==='tr' ? `${radiusKm} km içinde kayıt bulunmadığı için arama otomatik olarak ${usedRadius} km çapına genişletildi.` : panel.wider + ' · ' + radiusKm + ' → ' + usedRadius + ' km'
         );
       }
       if (rows.length === 0) {
         setMosquesError(
-          `${usedRadius} km çapında kayıtlı cami bulunamadı; sağ üstteki Google Haritalar düğmesiyle anında görebilirsiniz.`
+          lang==='tr' ? `${usedRadius} km çapında kayıtlı cami bulunamadı; sağ üstteki Google Haritalar düğmesiyle anında görebilirsiniz.` : panel.noMosque + ' · ' + usedRadius + ' km'
         );
       }
     } catch {
-      if (request === mosqueRequest.current) setMosquesError('Cami listesi şu an alınamadı. Aşağıdaki Haritada Camileri Göster düğmesiyle doğrudan açabilirsiniz.');
+      if (request === mosqueRequest.current) setMosquesError((lang === 'tr' ? 'Cami listesi şu an alınamadı. Aşağıdaki Haritada Camileri Göster düğmesiyle doğrudan açabilirsiniz.' : panel.unavailableList));
     } finally {
       if (request === mosqueRequest.current) setMosquesLoading(false);
     }
@@ -992,7 +1000,6 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       const pTime = todayTimes[k].getTime();
       const diff = now.getTime() - pTime;
       const trigId = `${dayKey}-${k}`;
-      const meta = PRAYER_META.find((m) => m.key === k);
 
       // 1. Vakit öncesi hatırlatma (5 / 10 / 15 / 30 / 45 dk önce)
       if (preAlertMin > 0) {
@@ -1002,8 +1009,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         if (preDiff >= 0 && preDiff < 2500 && lastPreAlertKeyRef.current !== preId) {
           lastPreAlertKeyRef.current = preId;
           if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-            new Notification(`${meta?.label || 'Namaz'} Vaktine ${preAlertMin} Dakika Kaldı — ${city.name}`, {
-              body: 'Abdest ve namaz hazırlığı için vakit yaklaşıyor.',
+            new Notification([prayerLabels[k], homeText.before.replace('#',String(preAlertMin)), options.cityName(city.name)].join(' · '), {
+              body: ui.preAlertLabel,
             });
           }
         }
@@ -1015,13 +1022,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         const assignedTrackId = perPrayerTracks[k] || selectedAdhanId;
         const track = ADHAN_TRACKS.find((tr) => tr.id === assignedTrackId) || ADHAN_TRACKS[0];
         if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification(`${meta?.label || 'Namaz'} Vakti Girdi — ${city.name}`, {
-            body:
-              soundMode === 'adhan'
-                ? `Hayye ale’s-salâh, hayye ale’l-felâh. Ezan: ${track.muezzin}`
-                : soundMode === 'chime'
-                ? 'İş Yeri Alarmı: Namaz vakti girdi.'
-                : 'Sessiz Bildirim: Namaz vakti girdi.',
+          new Notification(prayerLabels[k]+' — '+options.cityName(city.name), {
+            body: soundMode === 'adhan' ? options.track(track).muezzin : soundMode === 'chime' ? homeText.chime : homeText.silent,
           });
         }
         if (soundMode === 'adhan') {
@@ -1045,8 +1047,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       if (lastKerahetAlertKeyRef.current !== kId) {
         lastKerahetAlertKeyRef.current = kId;
         if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification(`⚠️ Kerahet Vakti — ${city.name}`, {
-            body: `${kerahetInfo.label} (${kerahetInfo.remainingMin} dk kaldı).`,
+          new Notification('⚠️ '+homeText.karahat+' — '+options.cityName(city.name), {
+            body: kerahetInfo.label+' ('+kerahetInfo.remainingMin+' '+minuteUnit+')',
           });
         }
         if (soundMode !== 'silent') {
@@ -1085,16 +1087,16 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   // GPS ile otomatik dünya geneli konum bulma
   const handleDetectGps = () => {
     if (!navigator.geolocation) {
-      setGpsStatus('Cihazınızda konum servisi desteklenmiyor; listeden şehrinizi seçebilirsiniz.');
+      setGpsStatus((lang === 'tr' ? 'Cihazınızda konum servisi desteklenmiyor; listeden şehrinizi seçebilirsiniz.' : panel.unavailable));
       return;
     }
-    setGpsStatus('Konumunuz bulunuyor...');
+    setGpsStatus((lang === 'tr' ? 'Konumunuz bulunuyor...' : panel.finding));
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords;
         const localTz = timezoneForCoordinates(latitude, longitude);
-        let detectedName = `Konumum (${latitude.toFixed(2)}, ${longitude.toFixed(2)})`;
-        let detectedCountry = 'Yerel Saat';
+        let detectedName = `${lang==='tr' ? 'Konumum' : panel.me} (${latitude.toFixed(2)}, ${longitude.toFixed(2)})`;
+        let detectedCountry = lang==='tr' ? 'Yerel Saat' : panel.localTime;
         let recMethod: CalcMethodId = localTz.startsWith('America/')
           ? 'NorthAmerica'
           : localTz === 'Europe/Istanbul'
@@ -1103,7 +1105,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
 
         try {
           const res = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=tr`
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=${lang}`
           );
           if (res.ok) {
             const data = await res.json();
@@ -1134,11 +1136,11 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         };
         setCity(newCity);
         setMethod(recMethod);
-        setGpsStatus(`Konum ayarlandı: ${detectedName}, ${detectedCountry} (${localTz})`);
+        setGpsStatus(`${lang==='tr' ? 'Konum ayarlandı' : panel.activeCity} · ${detectedName}, ${detectedCountry} (${localTz})`);
         setShowCityPicker(false);
       },
       () => {
-        setGpsStatus('Konum izni alınamadı. Aşağıdan şehrinizi yazarak hemen seçebilirsiniz.');
+        setGpsStatus((lang === 'tr' ? 'Konum izni alınamadı. Aşağıdan şehrinizi yazarak hemen seçebilirsiniz.' : panel.noGps));
       },
       { timeout: 10000 }
     );
@@ -1149,16 +1151,16 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
     const q = normalizeTurkish(citySearch.trim());
     if (!q) return WORLD_CITIES;
     return WORLD_CITIES.filter((c) =>
-      normalizeTurkish(`${c.name} ${c.country}`).includes(q)
+      normalizeTurkish([c.name, c.country, options.cityLabel(c)].join(' ')).includes(q)
     );
-  }, [citySearch]);
+  }, [citySearch, options]);
 
   const handleGlobalOnlineSearch = async () => {
     if (!citySearch.trim()) return;
     setSearchingOnline(true);
     try {
       const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&accept-language=tr&q=${encodeURIComponent(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&accept-language=${lang}&q=${encodeURIComponent(
           citySearch.trim()
         )}`
       );
@@ -1213,7 +1215,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       });
     }
     return list;
-  }, [coords, params, dayKey, city.timeZone]);
+  }, [coords, params, dayKey, city.timeZone, dateLocale]);
 
   const handleShareTodaysTimes = () => {
     const share = getShareLabels(lang);
@@ -1224,10 +1226,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
       year: 'numeric',
       weekday: 'long',
     });
-    const methodLabel = lang === 'tr' ? CALC_METHODS.find(m => m.id === method)?.name || method : method;
+    const methodLabel = lang === 'tr' ? CALC_METHODS.find(m => m.id === method)?.name || method : options.methods[method];
     const madhhabLabel = madhhab === 'Hanafi' ? share.hanafi : share.shafii;
     const text = [
-      `🕌 *${share.timesHeading} — ${city.name} (${city.country})*`,
+      `🕌 *${share.timesHeading} — ${options.cityName(city.name)} (${options.country(city.country)})*`,
       `📅 ${dateStr}`,
       `⚙️ ${methodLabel} • ${madhhabLabel}`,
       '',
@@ -1263,7 +1265,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
     await requestPrayerNotificationPermission();
   };
 
-  const ezanDuasi = {
+  const turkishAdhanPrayer = {
     id: 'rehber-ezan-1',
     title: 'Ezan Duası (Ezan Okunduktan Sonra)',
     arabicText:
@@ -1273,6 +1275,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
     translation:
       'Ey bu eksiksiz davetin ve kılınacak namazın Rabbi olan Allah’ım! Hz. Muhammed’e vesileyi ve fazileti ver; O’nu kendisine vadettiğin Makâm-ı Mahmûd’a ulaştır.',
     source: 'Buhârî, Ezân, 8; Ebû Dâvûd, Salât, 37',
+  };
+
+  const translatedAdhanPrayer = adhanTranslations['rehber-ezan-1'];
+  const ezanDuasi = lang === 'tr' ? turkishAdhanPrayer : {
+    ...turkishAdhanPrayer,
+    ...(translatedAdhanPrayer[lang as keyof typeof translatedAdhanPrayer] ?? translatedAdhanPrayer.en),
+    source: 'Al-Bukhari, Adhan 8 · Abu Dawud, Salat 37',
   };
 
   return (
@@ -1392,7 +1401,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 className="inline-flex items-center gap-1.5 font-bold text-sm cursor-pointer"
               >
                 <MapPin className="w-3.5 h-3.5" style={{ color: 'var(--nur-menu-gold, #E4C477)' }} />
-                <span>{city.name}, {city.country}</span>
+                <span>{options.cityLabel(city)}</span>
               </button>
               <span className="text-xs opacity-90 font-semibold">
                 {now.toLocaleDateString(dateLocale, { timeZone: city.timeZone, day: 'numeric', month: 'long', weekday: 'long' })}
@@ -1486,7 +1495,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             className="inline-flex items-center gap-1 font-bold text-[11px] t-muted hover:opacity-100 shrink-0 cursor-pointer"
           >
             <MapPin className="w-3 h-3 shrink-0" style={{ color: 'var(--accent)' }} />
-            <span>{city.name}, {city.country}</span>
+            <span>{options.cityLabel(city)}</span>
           </button>
         </div>
       )}
@@ -1543,7 +1552,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                     style={{ color: 'var(--nur-menu-gold, #E4C477)' }}
                   >
                     <BookOpen className="w-3 h-3" />
-                    <span>{lang === 'tr' ? 'Gönül Ayeti / Hadisi' : 'Personal Verse / Hadith'}</span>
+                    <span>{appleText(lang).daily}</span>
                   </span>
                   <button
                     type="button"
@@ -1552,7 +1561,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                     style={{ color: 'var(--nur-menu-gold, #E4C477)', minHeight: '26px' }}
                   >
                     <Edit3 className="w-3 h-3" />
-                    <span>{lang === 'tr' ? 'Ara / Değiştir' : 'Search / Edit'}</span>
+                    <span>{lang === 'tr' ? 'Ara / Değiştir' : panel.editVerse}</span>
                   </button>
                 </div>
 
@@ -1718,7 +1727,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 <div className="flex items-center gap-2">
                   {isNext && (
                     <span className="t-accent-btn px-2 py-0.5 rounded-full text-[10px] font-extrabold">
-                      {lang === 'tr' ? 'Sıradaki' : 'Next'}
+                      {lang === 'tr' ? 'Sıradaki' : ui.nextPrayer}
                     </span>
                   )}
                   <span className="text-base sm:text-lg font-black font-mono">{timeStr}</span>
@@ -1778,7 +1787,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       handleRequestNotifications();
                       setAlerts((prev) => ({ ...prev, [item.key]: !prev[item.key] }));
                     }}
-                    title={alertOn ? 'Vakit Ezan Bildirimi Açık' : 'Vakit Ezan Bildirimi Kapalı'}
+                    title={alertOn ? homeText.alertOn : homeText.alertOff}
                     aria-pressed={alertOn}
                     aria-label={`${prayerLabels[item.key]}: ${alertOn ? (homeText.alertOn) : (homeText.alertOff)}`}
                     className={`nur-prayer-bell absolute right-2 bottom-2 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center cursor-pointer transition-colors shrink-0 ${
@@ -1936,13 +1945,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           }`}
         >
           <div className="opacity-85">
-            Aktif Ölçü: <strong>{CALC_METHODS.find((m) => m.id === method)?.name}</strong> • Mod:{' '}
+            {lang==='tr' ? 'Aktif Ölçü' : panel.method} · <strong>{lang==='tr' ? CALC_METHODS.find((m) => m.id === method)?.name : options.methods[method]}</strong> • {lang==='tr' ? 'Mod' : panel.mode} ·{' '}
             <strong>
               {soundMode === 'adhan'
-                ? '🕌 Tam Ezan'
+                ? (lang === 'tr' ? '🕌 Tam Ezan' : '🕌 ' + homeText.voice)
                 : soundMode === 'chime'
-                ? '🔔 İş Yeri Alarmı (Kısa Zil)'
-                : '🔇 Tamamen Sessiz / Titreşim'}
+                ? (lang === 'tr' ? '🔔 İş Yeri Alarmı (Kısa Zil)' : '🔔 ' + homeText.chime)
+                : (lang === 'tr' ? '🔇 Tamamen Sessiz / Titreşim' : '🔇 ' + homeText.silent)}
             </strong>
           </div>
           <button
@@ -1951,7 +1960,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             data-ezan-voices
             className="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
           >
-            {lang === 'tr' ? 'Ezan sesi ve müezzin seçimi →' : 'Adhan voices and per-prayer selection →'}
+            {lang === 'tr' ? 'Ezan sesi ve müezzin seçimi →' : panel.voices + ' →'}
           </button>
           <button type="button" data-ezan-schedule onClick={() => setSubView('imsakiye')} className="inline-flex items-center gap-1.5 rounded-xl border t-card px-3 py-2 text-xs font-bold cursor-pointer">
             <Calendar className="w-4 h-4 shrink-0"/>{lang === 'tr' ? '30 günlük namaz vakitleri' : ui.tabImsakiye}
@@ -1973,9 +1982,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-bold text-base">📍 Konum (GPS), Şehir Değiştir &amp; Vakitleri Paylaş</h3>
+                <h3 className="font-bold text-base">{lang === 'tr' ? <>📍 Konum (GPS), Şehir Değiştir &amp; Vakitleri Paylaş</> : '📍 ' + panel.location}</h3>
                 <p className="text-xs opacity-75">
-                  Aktif Şehir: <strong>{city.name}, {city.country}</strong> ({city.timeZone})
+                  {lang==='tr' ? 'Aktif Şehir' : panel.activeCity} · <strong>{options.cityLabel(city)}</strong> ({city.timeZone})
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1993,7 +2002,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShowCityPicker((v) => !v)}
+                  data-city-picker onClick={() => setShowCityPicker((v) => !v)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold border flex items-center space-x-1.5 cursor-pointer ${
                     isSerene
                       ? 'bg-white border-[#D4CCB8] text-[#12372A] hover:border-[#C5A059]'
@@ -2020,13 +2029,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             {showCityPicker && (
               <div className="pt-3 border-t border-current/10 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="font-bold text-sm">Dünya Geneli Şehir Seçimi (Türkiye, Kanada, Avrupa, ABD, İslam Dünyası)</h4>
+                  <h4 className="font-bold text-sm">{lang === 'tr' ? <>Dünya Geneli Şehir Seçimi (Türkiye, Kanada, Avrupa, ABD, İslam Dünyası)</> : panel.cityList}</h4>
                   <button
                     type="button"
                     onClick={() => setShowCityPicker(false)}
                     className="text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer"
                   >
-                    Kapat ✕
+                    {lang === 'tr' ? <>Kapat ✕</> : panel.close + ' ✕'}
                   </button>
                 </div>
 
@@ -2040,7 +2049,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') handleGlobalOnlineSearch();
                       }}
-                      placeholder="Şehir veya ülke yazın (Örn: Toronto, İstanbul, Montreal, Berlin, Ankara, Mekke)..."
+                      placeholder={lang==='tr' ? 'Şehir veya ülke yazın (Örn: Toronto, İstanbul, Montreal, Berlin, Ankara, Mekke)...' : panel.cityHint}
                       className={`w-full rounded-2xl pl-10 pr-4 py-2.5 text-sm border focus:outline-none ${
                         isSerene ? 'bg-white border-[#D4CCB8] text-[#12372A]' : 'bg-[#131314] border-[#444746] text-white'
                       }`}
@@ -2055,13 +2064,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                     }`}
                   >
                     {searchingOnline ? <Loader2 className="w-4 h-4 animate-spin" /> : <Globe className="w-4 h-4" />}
-                    <span>Dünyada Ara</span>
+                    <span>{lang === 'tr' ? <>Dünyada Ara</> : panel.world}</span>
                   </button>
                 </div>
 
                 {onlineCityResults.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="text-[11px] font-bold opacity-75">Küresel Arama Sonuçları:</div>
+                    <div className="text-[11px] font-bold opacity-75">{lang === 'tr' ? <>Küresel Arama Sonuçları:</> : panel.worldResults}</div>
                     <div className="flex flex-wrap gap-2">
                       {onlineCityResults.map((c) => (
                         <button
@@ -2079,7 +2088,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                               : 'bg-[#8ab4f8]/15 border-[#8ab4f8]/40 text-[#8ab4f8]'
                           }`}
                         >
-                          {c.name}, {c.country}
+                          {options.cityLabel(c)}
                         </button>
                       ))}
                     </div>
@@ -2107,8 +2116,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                           : 'bg-[#131314] border-[#333538] hover:border-[#8ab4f8]'
                       }`}
                     >
-                      <div className="font-bold truncate">{c.name}</div>
-                      <div className="text-[10px] opacity-70 truncate">{c.country}</div>
+                      <div className="font-bold truncate">{options.cityName(c.name)}</div>
+                      <div className="text-[10px] opacity-70 truncate">{options.country(c.country)}</div>
                     </button>
                   ))}
                 </div>
@@ -2124,9 +2133,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-bold text-base">🌙 Kerahet Vakti &amp; Ramazan Sayacı</h3>
+                <h3 className="font-bold text-base">{lang === 'tr' ? <>🌙 Kerahet Vakti &amp; Ramazan Sayacı</> : '🌙 ' + panel.season}</h3>
                 <p className="text-xs opacity-75">
-                  Anlık kerahet vakti kontrolü ile iftar/sahur geri sayımını buradan takip edebilirsiniz.
+                  {lang === 'tr' ? <>Anlık kerahet vakti kontrolü ile iftar/sahur geri sayımını buradan takip edebilirsiniz.</> : panel.seasonDetail}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -2144,14 +2153,14 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   )}
                   <span>
                     {kerahetInfo.active
-                      ? `${kerahetInfo.label} (${kerahetInfo.remainingMin} dk)`
+                      ? `${kerahetInfo.label} (${kerahetInfo.remainingMin} ${minuteUnit})`
                       : ui.kerahetSafe}
                   </span>
                 </span>
 
                 <button
                   type="button"
-                  onClick={() => setRamadanMode((v) => !v)}
+                  data-ramadan onClick={() => setRamadanMode((v) => !v)}
                   className={`inline-flex items-center space-x-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full border cursor-pointer transition-all ${
                     ramadanMode
                       ? 'bg-amber-400 text-slate-950 border-amber-300'
@@ -2199,9 +2208,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-bold text-base">🕌 Ezan Okuyacak Hoca / Müezzin Seçimi</h3>
+                <h3 className="font-bold text-base">{lang === 'tr' ? <>🕌 Ezan Okuyacak Hoca / Müezzin Seçimi</> : '🕌 ' + panel.muezzin}</h3>
                 <p className="text-xs opacity-75">
-                  Vakit girdiğinde ve ana ekrandaki Ezan Dinle düğmesinde okunacak hocayı buradan seçebilirsiniz.
+                  {lang === 'tr' ? <>Vakit girdiğinde ve ana ekrandaki Ezan Dinle düğmesinde okunacak hocayı buradan seçebilirsiniz.</> : panel.chooseVoice}
                 </p>
               </div>
               <button
@@ -2216,12 +2225,12 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 {playingTrackId === selectedAdhan.id ? (
                   <>
                     <Square className="w-3.5 h-3.5" />
-                    <span>Durdur</span>
+                    <span>{lang === 'tr' ? <>Durdur</> : ui.stop}</span>
                   </>
                 ) : (
                   <>
                     <Play className="w-3.5 h-3.5" />
-                    <span>Seçili Hocayı Dinle</span>
+                    <span>{lang === 'tr' ? <>Seçili Hocayı Dinle</> : panel.listenSelected}</span>
                   </>
                 )}
               </button>
@@ -2235,7 +2244,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             >
               {ADHAN_TRACKS.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.muezzin} — {t.country} ({t.style})
+                  {options.track(t).muezzin} — {options.country(t.country)} ({options.track(t).style})
                 </option>
               ))}
             </select>
@@ -2250,10 +2259,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-bold text-base">
-                  🔔 İş Yeri Alarmı, Sessiz Mod &amp; Kerahet Vakti Uyarısı
+                  {lang === 'tr' ? <>🔔 İş Yeri Alarmı, Sessiz Mod &amp; Kerahet Vakti Uyarısı</> : '🔔 ' + panel.alarmHeading}
                 </h3>
                 <p className="text-xs opacity-75">
-                  İş yerinde veya toplantıda ezan sesi çalmadan nazik kısa alarm ya da tamamen sessiz bildirim kullanabilirsiniz.
+                  {lang === 'tr' ? <>İş yerinde veya toplantıda ezan sesi çalmadan nazik kısa alarm ya da tamamen sessiz bildirim kullanabilirsiniz.</> : panel.workDetail}
                 </p>
               </div>
               <button
@@ -2261,7 +2270,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 onClick={() => playGentleWorkChime(workAlarmTone)}
                 className="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
               >
-                🔔 İş Yeri Alarmını Test Et
+                {lang === 'tr' ? <>🔔 İş Yeri Alarmını Test Et</> : '🔔 ' + panel.testTone}
               </button>
             </div>
 
@@ -2270,18 +2279,18 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 [
                   {
                     id: 'adhan' as EzanSoundMode,
-                    title: '🕌 Tam Ezan Oku',
-                    desc: 'Vakit girince seçili müezzinin ezanını sesli olarak okur.',
+                    title: (lang === 'tr' ? '🕌 Tam Ezan Oku' : '🕌 ' + homeText.voice),
+                    desc: (lang === 'tr' ? 'Vakit girince seçili müezzinin ezanını sesli olarak okur.' : panel.fullAlert),
                   },
                   {
                     id: 'chime' as EzanSoundMode,
-                    title: '🔔 İş Yeri Alarmı (Kısa Nazik Zil)',
-                    desc: 'Ezan sesi çalmaz; ofiste rahatsız etmeyen 2 notalı kısa bir alarm ve bildirim verir.',
+                    title: (lang === 'tr' ? '🔔 İş Yeri Alarmı (Kısa Nazik Zil)' : '🔔 ' + homeText.chime),
+                    desc: (lang === 'tr' ? 'Ezan sesi çalmaz; ofiste rahatsız etmeyen 2 notalı kısa bir alarm ve bildirim verir.' : homeText.chimeDetail),
                   },
                   {
                     id: 'silent' as EzanSoundMode,
-                    title: '🔇 Tamamen Sessiz / Titreşim',
-                    desc: 'Hiç ses çıkarmaz; toplantı ve iş ortamında sadece sessiz bildirim ve kısa titreşim verir.',
+                    title: (lang === 'tr' ? '🔇 Tamamen Sessiz / Titreşim' : '🔇 ' + homeText.silent),
+                    desc: (lang === 'tr' ? 'Hiç ses çıkarmaz; toplantı ve iş ortamında sadece sessiz bildirim ve kısa titreşim verir.' : homeText.silentDetail),
                   },
                 ] as const
               ).map((m) => (
@@ -2318,10 +2327,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-extrabold text-sm">
-                    🎙️ İmam / Müezzin ve Ezan Örnekleri (Türkiye • Mısır)
+                    {lang === 'tr' ? <>🎙️ İmam / Müezzin ve Ezan Örnekleri (Türkiye • Mısır)</> : '🎙️ ' + panel.samples}
                   </h4>
                   <p className="text-[11px] opacity-75 mt-0.5">
-                    İstediğiniz imamın ezan örneğini dinleyin — siz <strong>Durdur</strong> tuşuna basana kadar kesintisiz çalar.
+                    {lang === 'tr' ? <>İstediğiniz imamın ezan örneğini dinleyin — siz <strong>Durdur</strong> tuşuna basana kadar kesintisiz çalar.</> : panel.samplesInfo}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -2332,7 +2341,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer"
                     >
                       <Square className="w-3.5 h-3.5" />
-                      <span>Ezanı Durdur</span>
+                      <span>{lang === 'tr' ? <>Ezanı Durdur</> : ui.stopAdhan}</span>
                     </button>
                   )}
                   <button
@@ -2342,7 +2351,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       isSerene ? 'bg-[#FCFBF7] border-[#C5A059] text-[#12372A]' : 'bg-[#1e1f20] border-[#444746] text-[#8ab4f8]'
                     }`}
                   >
-                    Her Vakte Ayrı Müezzin →
+                    {lang === 'tr' ? <>Her Vakte Ayrı Müezzin →</> : ui.perPrayerMuezzinTitle + ' →'}
                   </button>
                 </div>
               </div>
@@ -2354,7 +2363,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   return (
                     <div key={`inline-${country}`} className="space-y-2">
                       <div className={`text-[11px] font-extrabold uppercase tracking-wider ${isSerene ? 'text-[#8A611C]' : 'text-[#8ab4f8]'}`}>
-                        {flag} {country} ({countryTracks.length} Müezzin)
+                        {flag} {options.country(country)} ({countryTracks.length})
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {countryTracks.map((track) => {
@@ -2375,12 +2384,12 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                  <div className="font-bold text-xs sm:text-sm leading-snug">{track.muezzin}</div>
-                                  <div className="text-[11px] opacity-75 mt-0.5">{track.style}</div>
+                                  <div className="font-bold text-xs sm:text-sm leading-snug">{options.track(track).muezzin}</div>
+                                  <div className="text-[11px] opacity-75 mt-0.5">{options.track(track).style}</div>
                                 </div>
                                 {isSelected && (
                                   <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white shrink-0">
-                                    ✓ Seçili
+                                    {lang === 'tr' ? <>✓ Seçili</> : '✓ ' + ui.selectedBadge}
                                   </span>
                                 )}
                               </div>
@@ -2397,7 +2406,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                                   }`}
                                 >
                                   {isPlaying ? <Square className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                                  <span>{isPlaying ? 'Durdur' : 'Örnek Dinle'}</span>
+                                  <span>{isPlaying ? ui.stop : ui.previewPlay}</span>
                                 </button>
                                 <button
                                   type="button"
@@ -2412,7 +2421,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                                       : 'bg-[#131314] border-[#444746] text-[#8ab4f8]'
                                   }`}
                                 >
-                                  {isSelected && soundMode === 'adhan' ? 'Varsayılan' : 'Bunu Seç'}
+                                  {isSelected && soundMode === 'adhan' ? ui.defaultBadge : (lang==='tr' ? 'Bunu Seç' : panel.select)}
                                 </button>
                               </div>
                             </div>
@@ -2440,10 +2449,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-extrabold text-sm">
-                    🔔 İş Yeri / Ofis Alarm Sesi Örnekleri (Ezan Vakti Girince)
+                    {lang === 'tr' ? <>🔔 İş Yeri / Ofis Alarm Sesi Örnekleri (Ezan Vakti Girince)</> : '🔔 ' + panel.tones}
                   </h4>
                   <p className="text-[11px] opacity-75 mt-0.5">
-                    İş yerinde ezan okunmasını istemeyenler için 6 farklı nazik uyarı sesi — tıklayıp dinleyin, hoşunuza gideni seçin.
+                    {lang === 'tr' ? <>İş yerinde ezan okunmasını istemeyenler için 6 farklı nazik uyarı sesi — tıklayıp dinleyin, hoşunuza gideni seçin.</> : panel.tonesInfo}
                   </p>
                 </div>
                 <button
@@ -2455,7 +2464,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   }}
                   className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
                 >
-                  ▶ Seçili Alarmı Dinle
+                  {lang === 'tr' ? <>▶ Seçili Alarmı Dinle</> : '▶ ' + panel.playTone}
                 </button>
               </div>
 
@@ -2476,8 +2485,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       }`}
                     >
                       <div>
-                        <div className="font-extrabold text-xs">{tone.name}</div>
-                        <div className="text-[11px] opacity-80 mt-0.5">{tone.desc}</div>
+                        <div className="font-extrabold text-xs">{options.tone(tone).name}</div>
+                        <div className="text-[11px] opacity-80 mt-0.5">{options.tone(tone).desc}</div>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -2492,7 +2501,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                           }`}
                         >
                           <Play className="w-3 h-3" />
-                          <span>Dinle</span>
+                          <span>{lang === 'tr' ? <>Dinle</> : ui.previewPlay}</span>
                         </button>
                         <button
                           type="button"
@@ -2510,7 +2519,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                               : 'bg-[#8ab4f8]/25 text-[#8ab4f8]'
                           }`}
                         >
-                          {isPicked ? '✓ Seçili' : 'Seç'}
+                          {isPicked ? '✓ ' + ui.selectedBadge : (lang==='tr' ? 'Seç' : panel.select)}
                         </button>
                       </div>
                     </div>
@@ -2534,9 +2543,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 className="accent-emerald-700 w-4 h-4 mt-0.5 shrink-0"
               />
               <div>
-                <div className="font-bold">🔔 Arka Plan Ezan Bildirimleri (Varsayılan: Açık)</div>
+                <div className="font-bold">{lang === 'tr' ? <>🔔 Arka Plan Ezan Bildirimleri (Varsayılan: Açık)</> : '🔔 ' + homeText.background}</div>
                 <div className="text-[11px] opacity-75 mt-0.5">
-                  Cihazınızda ekran kapalıyken çalışması için bildirim ve zamanlı alarm izinleri gerekir. Kapatmak için bu seçeneği kullanabilirsiniz.
+                  {lang === 'tr' ? <>Cihazınızda ekran kapalıyken çalışması için bildirim ve zamanlı alarm izinleri gerekir. Kapatmak için bu seçeneği kullanabilirsiniz.</> : homeText.check}
                 </div>
               </div>
             </label>
@@ -2557,13 +2566,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   className="accent-emerald-700 w-4 h-4 shrink-0"
                 />
                 <span>
-                  ⚠️ Kerahet Vakti Girince Hatırlat (Güneş doğuşu +45 dk, öğle öncesi 45 dk ve akşam öncesi 45 dk — sessiz modda sadece bildirim verir)
+                  {lang === 'tr' ? <>⚠️ Kerahet Vakti Girince Hatırlat (Güneş doğuşu +45 dk, öğle öncesi 45 dk ve akşam öncesi 45 dk — sessiz modda sadece bildirim verir)</> : '⚠️ ' + panel.karSummary}
                 </span>
               </label>
 
               {kerahetAlert && (
                 <div className="flex flex-wrap items-center gap-2 pt-1 pl-6">
-                  <span className="text-[11px] font-bold opacity-80">Kerahet Uyarı Sesi:</span>
+                  <span className="text-[11px] font-bold opacity-80">{lang === 'tr' ? <>Kerahet Uyarı Sesi:</> : panel.karSound}</span>
                   <select
                     value={kerahetAlarmTone}
                     onChange={(e) => {
@@ -2577,7 +2586,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   >
                     {WORK_ALARM_TONES.map((t) => (
                       <option key={`kerahet-${t.id}`} value={t.id}>
-                        {t.name}
+                        {options.tone(t).name}
                       </option>
                     ))}
                   </select>
@@ -2587,7 +2596,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white cursor-pointer"
                   >
                     <Play className="w-3 h-3" />
-                    <span>Kerahet Sesini Dinle</span>
+                    <span>{lang === 'tr' ? <>Kerahet Sesini Dinle</> : ui.previewPlay+' · '+panel.karSound}</span>
                   </button>
                 </div>
               )}
@@ -2607,9 +2616,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   className="accent-emerald-700 w-4 h-4 mt-0.5 shrink-0"
                 />
                 <div>
-                  <div className="font-bold">🧭 Seyahatte Otomatik Konum (Follow Me)</div>
+                  <div className="font-bold">🧭 {lang==='tr' ? 'Seyahatte Otomatik Konum (Follow Me)' : panel.travel}</div>
                   <div className="text-[11px] opacity-75 mt-0.5">
-                    Farklı bir şehre (&gt;15 km) gittiğinizde GPS ile şehri ve namaz vakitlerini otomatik günceller.
+                    {lang === 'tr' ? <>Farklı bir şehre (&gt;15 km) gittiğinizde GPS ile şehri ve namaz vakitlerini otomatik günceller.</> : panel.travelDetail}
                   </div>
                 </div>
               </label>
@@ -2620,14 +2629,14 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="font-bold">🕌 Namazdayım (Otomatik Sessiz Mod)</div>
+                  <div className="font-bold">{lang === 'tr' ? <>🕌 Namazdayım (Otomatik Sessiz Mod)</> : '🕌 ' + panel.quiet}</div>
                   {quietUntilTs > now.getTime() ? (
                     <button
                       type="button"
                       onClick={() => setQuietUntilTs(0)}
                       className="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600 text-white cursor-pointer"
                     >
-                      Sessizi Kapat ({Math.ceil((quietUntilTs - now.getTime()) / 60000)} dk)
+                      {lang==='tr' ? 'Sessizi Kapat' : panel.unmute} ({Math.ceil((quietUntilTs - now.getTime()) / 60000)} {minuteUnit})
                     </button>
                   ) : (
                     <button
@@ -2639,12 +2648,12 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       }}
                       className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white cursor-pointer"
                     >
-                      Şimdi Başlat
+                      {lang === 'tr' ? <>Şimdi Başlat</> : panel.start}
                     </button>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] opacity-75">Vakit girince sessiz süre:</span>
+                  <span className="text-[11px] opacity-75">{lang === 'tr' ? <>Vakit girince sessiz süre:</> : panel.duration}</span>
                   <select
                     value={prayerQuietModeMin}
                     onChange={(e) => setPrayerQuietModeMin(Number(e.target.value))}
@@ -2652,10 +2661,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       isSerene ? 'bg-[#FCFBF7] border-[#D4CCB8] text-[#12372A]' : 'bg-[#1e1f20] border-[#444746] text-white'
                     }`}
                   >
-                    <option value={0}>Kapalı</option>
-                    <option value={15}>15 dakika</option>
-                    <option value={20}>20 dakika</option>
-                    <option value={30}>30 dakika</option>
+                    <option value={0}>{lang === 'tr' ? <>Kapalı</> : homeText.reminderOff}</option>
+                    <option value={15}>{lang === 'tr' ? <>15 dakika</> : '15 ' + minuteUnit}</option>
+                    <option value={20}>{lang === 'tr' ? <>20 dakika</> : '20 ' + minuteUnit}</option>
+                    <option value={30}>{lang === 'tr' ? <>30 dakika</> : '30 ' + minuteUnit}</option>
                   </select>
                 </div>
               </div>
@@ -2672,7 +2681,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               <div>
                 <h3 className="font-bold text-base">{ui.calcSettingsTitle}</h3>
                 <p className="text-xs opacity-75">
-                  Diyanet, Fazilet Takvimi, IGMG, ISNA ve diğer 14 kurumdan istediğinizi seçip dakika temkini ayarlayın.
+                  {lang === 'tr' ? <>Diyanet, Fazilet Takvimi, IGMG, ISNA ve diğer 14 kurumdan istediğinizi seçip dakika temkini ayarlayın.</> : panel.methodInfo}
                 </p>
               </div>
             </div>
@@ -2697,8 +2706,8 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                           : 'bg-[#131314] border-[#333538]'
                       }`}
                     >
-                      <div className="font-bold">{m.name}</div>
-                      <div className="text-[10px] opacity-80 mt-0.5">{m.detail}</div>
+                      <div className="font-bold">{options.asr(m).name}</div>
+                      <div className="text-[10px] opacity-80 mt-0.5">{options.asr(m).detail}</div>
                     </button>
                   ))}
                 </div>
@@ -2716,12 +2725,12 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 >
                   {CALC_METHODS.map((cm) => (
                     <option key={cm.id} value={cm.id}>
-                      {cm.name} ({cm.region})
+                      {options.method(cm)}
                     </option>
                   ))}
                 </select>
                 <p className="text-[11px] opacity-75">
-                  {CALC_METHODS.find((cm) => cm.id === method)?.note ||
+                  {options.methodNote(method) ||
                     'Türkiye için Diyanet veya Fazilet Takvimi, Avrupa için IGMG, Kanada/ABD için ISNA önerilir.'}
                 </p>
 
@@ -2738,19 +2747,19 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       isSerene ? 'bg-white border-[#D4CCB8] text-[#12372A]' : 'bg-[#131314] border-[#444746] text-white'
                     }`}
                   >
-                    <option value={0}>Kapalı (Sadece vakit girince uyar)</option>
-                    <option value={5}>5 dakika önce hatırlat</option>
-                    <option value={10}>10 dakika önce hatırlat</option>
-                    <option value={15}>15 dakika önce hatırlat</option>
-                    <option value={30}>30 dakika önce hatırlat (Sahur / Hazırlık)</option>
-                    <option value={45}>45 dakika önce hatırlat (Kerahet öncesi)</option>
+                    <option value={0}>{lang === 'tr' ? <>Kapalı (Sadece vakit girince uyar)</> : homeText.reminderOff}</option>
+                    <option value={5}>{lang === 'tr' ? <>5 dakika önce hatırlat</> : homeText.before.replace('#', '5')}</option>
+                    <option value={10}>{lang === 'tr' ? <>10 dakika önce hatırlat</> : homeText.before.replace('#', '10')}</option>
+                    <option value={15}>{lang === 'tr' ? <>15 dakika önce hatırlat</> : homeText.before.replace('#', '15')}</option>
+                    <option value={30}>{lang === 'tr' ? <>30 dakika önce hatırlat (Sahur / Hazırlık)</> : homeText.before.replace('#', '30')}</option>
+                    <option value={45}>{lang === 'tr' ? <>45 dakika önce hatırlat (Kerahet öncesi)</> : homeText.before.replace('#', '45')}</option>
                   </select>
                 </div>
               </div>
 
               {/* Yüksek Enlem */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold block">Yüksek Enlem Kuralı (Kanada / Kuzey Avrupa)</label>
+                <label className="text-xs font-bold block">{lang === 'tr' ? <>Yüksek Enlem Kuralı (Kanada / Kuzey Avrupa)</> : homeText.high}</label>
                 <select
                   value={highLat}
                   onChange={(e) => setHighLat(e.target.value as HighLatRuleId)}
@@ -2760,13 +2769,13 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 >
                   {HIGH_LAT_OPTIONS.map((hl) => (
                     <option key={hl.id} value={hl.id}>
-                      {hl.name}
+                      {options.high(hl)}
                     </option>
                   ))}
                 </select>
                 <p className="text-[11px] opacity-70">
-                  Yaz aylarında gecelerin çok kısaldığı yüksek enlem şehirlerinde imsak ve yatsı vakitlerini
-                  doğru hesaplar.
+                  {lang === 'tr' ? <>Yaz aylarında gecelerin çok kısaldığı yüksek enlem şehirlerinde imsak ve yatsı vakitlerini doğru hesaplar.</> : panel.highInfo}
+
                 </p>
               </div>
             </div>
@@ -2785,7 +2794,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       {ui.manualOffsetTitle}
                     </div>
                     <div className="text-[11px] opacity-70">
-                      Kendi caminizin veya yerel takviminizin saatine göre her vakti 1’er dakika ince ayarlayabilirsiniz.
+                      {lang === 'tr' ? <>Kendi caminizin veya yerel takviminizin saatine göre her vakti 1’er dakika ince ayarlayabilirsiniz.</> : panel.minuteAdjust}
                     </div>
                   </div>
                 </div>
@@ -2794,7 +2803,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   onClick={() => setManualOffsets(DEFAULT_OFFSETS)}
                   className="text-[11px] font-bold underline opacity-75 hover:opacity-100 cursor-pointer"
                 >
-                  Tümünü Sıfırla
+                  {lang === 'tr' ? <>Tümünü Sıfırla</> : panel.reset}
                 </button>
               </div>
 
@@ -2808,7 +2817,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                         isSerene ? 'bg-[#FAF7F0] border-[#E4DCC8]' : 'bg-[#1e1f20] border-[#333538]'
                       }`}
                     >
-                      <div className="text-[11px] font-bold truncate">{pm.label}</div>
+                      <div className="text-[11px] font-bold truncate">{prayerLabels[pm.key]}</div>
                       <div className="flex items-center justify-center space-x-1.5">
                         <button
                           type="button"
@@ -2823,7 +2832,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                           -
                         </button>
                         <span className="text-xs font-mono font-extrabold w-10">
-                          {val > 0 ? `+${val}` : val} dk
+                          {val > 0 ? `+${val}` : val} {minuteUnit}
                         </span>
                         <button
                           type="button"
@@ -2850,10 +2859,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 isSerene ? 'bg-[#F4F1E8] border-[#E0D8C8] text-[#354B41]' : 'bg-[#131314] border-[#333538] text-[#c4c7c5]'
               }`}
             >
-              <strong className={isSerene ? 'text-[#12372A]' : 'text-white'}>Kerahat Vakitleri Notu:</strong>{' '}
-              Güneş doğduktan sonra yaklaşık 45 dakika, öğle namazından önce (istivâ/zeval) yaklaşık 45 dakika ve
-              güneş batmadan önce yaklaşık 45 dakika kerahat vaktidir (ikindi namazının farzı o gün kılınmamışsa
-              güneş batmadan önce kılınabilir).
+              {lang === 'tr' ? <><strong className={isSerene ? 'text-[#12372A]' : 'text-white'}>Kerahat Vakitleri Notu:</strong>{' '} Güneş doğduktan sonra yaklaşık 45 dakika, öğle namazından önce (istivâ/zeval) yaklaşık 45 dakika ve güneş batmadan önce yaklaşık 45 dakika kerahat vaktidir (ikindi namazının farzı o gün kılınmamışsa güneş batmadan önce kılınabilir).</> : <><strong>{homeText.karahat}</strong> {panel.karNote}</>}
+
+
+
             </div>
           </div>
         </div>
@@ -2864,11 +2873,11 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         <div className="space-y-5">
           <div>
             <h3 className={`text-xl font-bold ${isSerene ? 'text-[#12372A]' : 'text-white'}`}>
-              6 Farklı Gerçek Ezan Okunuşu
+              {lang === 'tr' ? <>6 Farklı Gerçek Ezan Okunuşu</> : panel.six}
             </h3>
             <p className="text-xs opacity-75">
-              Türkiye’den 4 (Hafız Muhsin Kara’nın 2 farklı makamı dahil) ve Mısır’dan 2
-              gerçek ezan kaydı — çevrimdışı ve anında çalışır. Dilediğinizi dinleyin, varsayılan yapın veya her vakte ayrı müezzin atayın.
+              {lang === 'tr' ? <>Türkiye’den 4 (Hafız Muhsin Kara’nın 2 farklı makamı dahil) ve Mısır’dan 2 gerçek ezan kaydı — çevrimdışı ve anında çalışır. Dilediğinizi dinleyin, varsayılan yapın veya her vakte ayrı müezzin atayın.</> : panel.sixInfo}
+
             </p>
           </div>
 
@@ -2882,7 +2891,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               <div>
                 <h4 className="font-extrabold text-sm">{ui.perPrayerMuezzinTitle}</h4>
                 <p className="text-[11px] opacity-75">
-                  İsterseniz Sabah, Öğle, İkindi, Akşam ve Yatsı vakitlerinde farklı müezzinlerin ezan okumasını seçebilirsiniz.
+                  {lang === 'tr' ? <>İsterseniz Sabah, Öğle, İkindi, Akşam ve Yatsı vakitlerinde farklı müezzinlerin ezan okumasını seçebilirsiniz.</> : panel.assign}
                 </p>
               </div>
               {Object.keys(perPrayerTracks).length > 0 && (
@@ -2891,7 +2900,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   onClick={() => setPerPrayerTracks({})}
                   className="text-[11px] font-bold underline opacity-75 hover:opacity-100 cursor-pointer"
                 >
-                  Hepsini Varsayılana Döndür
+                  {lang === 'tr' ? <>Hepsini Varsayılana Döndür</> : panel.restore}
                 </button>
               )}
             </div>
@@ -2899,7 +2908,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
               {PRAYER_META.filter((p) => p.hasAdhan).map((pm) => (
                 <label key={`per-${pm.key}`} className="space-y-1 text-[11px] font-bold block">
-                  <span>{pm.label}</span>
+                  <span>{prayerLabels[pm.key]}</span>
                   <select
                     value={perPrayerTracks[pm.key] || ''}
                     onChange={(e) => {
@@ -2915,10 +2924,10 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                       isSerene ? 'bg-white border-[#D4CCB8] text-[#12372A]' : 'bg-[#131314] border-[#444746] text-white'
                     }`}
                   >
-                    <option value="">Varsayılan ({selectedAdhan.muezzin.split('—')[0].trim()})</option>
+                    <option value="">{ui.defaultBadge} ({options.track(selectedAdhan).muezzin.split('—')[0].trim()})</option>
                     {ADHAN_TRACKS.map((tr) => (
                       <option key={tr.id} value={tr.id}>
-                        {tr.muezzin}
+                        {options.track(tr).muezzin}
                       </option>
                     ))}
                   </select>
@@ -2936,7 +2945,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                   isSerene ? 'text-[#8A611C]' : 'text-[#8ab4f8]'
                 }`}
               >
-                {country} Ezanları ({countryTracks.length} Farklı Kayıt)
+                {options.country(country)} · {lang==='tr' ? 'Ezan kayıtları' : homeText.voice} ({countryTracks.length})
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {countryTracks.map((track) => {
@@ -2957,14 +2966,14 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-bold text-base">{track.muezzin}</div>
-                          <div className="text-xs opacity-80">{track.style}</div>
-                          <div className="text-[11px] opacity-65 mt-0.5">{track.location}</div>
+                          <div className="font-bold text-base">{options.track(track).muezzin}</div>
+                          <div className="text-xs opacity-80">{options.track(track).style}</div>
+                          <div className="text-[11px] opacity-65 mt-0.5">{options.track(track).location}</div>
                         </div>
                         {isSelected && (
                           <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-600 text-white flex items-center space-x-1 shrink-0">
                             <Check className="w-3 h-3" />
-                            <span>Seçili</span>
+                            <span>{lang === 'tr' ? <>Seçili</> : ui.selectedBadge}</span>
                           </span>
                         )}
                       </div>
@@ -3019,7 +3028,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-700/15 text-sky-900 border border-sky-700/25 dark:bg-sky-400/20 dark:text-sky-200 dark:border-sky-400/35">
-                  Sahih Hadis • {ezanDuasi.source}
+                  {lang==='tr' ? 'Sahih Hadis' : libraryLabel(lang,'Hadisler')} • {ezanDuasi.source}
                 </span>
                 <h3 className="text-xl font-extrabold mt-2">{ezanDuasi.title}</h3>
               </div>
@@ -3037,12 +3046,12 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
             </div>
 
             <div className="space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-wider opacity-70">Türkçe Okunuşu</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider opacity-70">{lang === 'tr' ? <>Türkçe Okunuşu</> : panel.translit}</div>
               <p className="text-sm italic opacity-90">{ezanDuasi.transliteration}</p>
             </div>
 
             <div className="space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-wider opacity-70">Türkçe Anlamı</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider opacity-70">{lang === 'tr' ? <>Türkçe Anlamı</> : panel.meaning}</div>
               <p className="text-sm leading-relaxed">{ezanDuasi.translation}</p>
             </div>
 
@@ -3073,7 +3082,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 }`}
               >
                 {duaAudioMode === 'ar' ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>{duaAudioMode === 'ar' ? 'Durdur' : 'Arapça Dinle'}</span>
+                <span>{duaAudioMode === 'ar' ? ui.stop : (lang==='tr' ? 'Arapça Dinle' : homeText.arVoice)}</span>
               </button>
 
               <button
@@ -3088,7 +3097,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                     playDuaAudio({
                       duaId: ezanDuasi.id,
                       mode: 'tr',
-                      text: ezanDuasi.translation,
+                      text: turkishAdhanPrayer.translation,
                       onEnd: () => setDuaAudioMode(null),
                     });
                   }
@@ -3102,7 +3111,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 }`}
               >
                 {duaAudioMode === 'tr' ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>{duaAudioMode === 'tr' ? 'Durdur' : 'Türkçe Dinle'}</span>
+                <span>{duaAudioMode === 'tr' ? ui.stop : (lang==='tr' ? 'Türkçe Dinle' : homeText.trVoice)}</span>
               </button>
 
               <button
@@ -3121,9 +3130,9 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
               isSerene ? 'bg-[#F8F4EA] border-[#DFD4BC] text-[#1A2E25]' : 'bg-[#1e1f20] border-[#333538] text-[#e3e3e3]'
             }`}
           >
-            <h4 className="font-bold text-base">Ezanı Dinleme ve İcabet Etme Adabı</h4>
+            <h4 className="font-bold text-base">{lang === 'tr' ? <>Ezanı Dinleme ve İcabet Etme Adabı</> : panel.adab}</h4>
             <ul className="list-disc pl-5 space-y-1.5 text-xs leading-relaxed opacity-90">
-              {EZAN_ADABI_NOTES.map((note, idx) => (
+              {(lang==='tr' ? EZAN_ADABI_NOTES : panel.etiquette).map((note, idx) => (
                 <li key={idx}>{note}</li>
               ))}
             </ul>
@@ -3140,11 +3149,11 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         >
           <div className="mb-4">
             <h3 className="font-bold text-lg">
-              {city.name} — 30 Günlük İmsakiye ve Namaz Vakitleri
+              {options.cityName(city.name)} — {lang==='tr' ? '30 Günlük İmsakiye ve Namaz Vakitleri' : ui.tabImsakiye}
             </h3>
             <p className="text-xs opacity-70">
-              {CALC_METHODS.find((m) => m.id === method)?.name} •{' '}
-              {madhhab === 'Hanafi' ? 'Hanefî' : 'Şâfiî / Cumhur'} • Saat Dilimi: {city.timeZone}
+              {lang==='tr' ? CALC_METHODS.find((m) => m.id === method)?.name : options.methods[method]} •{' '}
+              {madhhab === 'Hanafi' ? getShareLabels(lang).hanafi : getShareLabels(lang).shafii} • {lang==='tr' ? 'Saat Dilimi' : panel.zone} · {city.timeZone}
             </p>
           </div>
           <table className="w-full text-xs text-left border-collapse">
@@ -3199,7 +3208,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 <span>{ui.nearbyMosquesTitle}</span>
               </h3>
               <p className="text-xs opacity-75">
-                Konumunuza en yakın cami ve mescitleri mesafeye göre sıralar ve tek tıkla yol tarifi açar.
+                {lang === 'tr' ? <>Konumunuza en yakın cami ve mescitleri mesafeye göre sıralar ve tek tıkla yol tarifi açar.</> : panel.near}
               </p>
             </div>
 
@@ -3258,7 +3267,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
                 onClick={() => fetchNearbyMosques(mosqueRadiusKm)}
                 className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer"
               >
-                Tekrar Ara
+                {lang==='tr' ? 'Tekrar Ara' : panel.again}
               </button>
             </div>
           ) : (

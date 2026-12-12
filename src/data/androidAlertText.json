@@ -1,0 +1,202 @@
+{
+  "Test scheduled in 15 seconds. You can lock the screen.": {
+    "de": "Der Test startet in 15 Sekunden. Sie können den Bildschirm sperren.",
+    "fr": "Le test débutera dans 15 secondes. Vous pouvez verrouiller l’écran.",
+    "es": "La prueba comenzará en 15 segundos. Puedes bloquear la pantalla.",
+    "ar": "سيبدأ الاختبار بعد ١٥ ثانية. يمكنك قفل الشاشة.",
+    "ru": "Проверка начнётся через 15 секунд. Можно заблокировать экран.",
+    "ur": "آزمائش ۱۵ سیکنڈ بعد شروع ہوگی۔ آپ اسکرین مقفل کر سکتے ہیں۔"
+  },
+  "Test could not be scheduled. Check Android permissions.": {
+    "de": "Test fehlgeschlagen. Prüfen Sie die Android-Berechtigungen.",
+    "fr": "Échec du test. Vérifiez les autorisations Android.",
+    "es": "Error al programar la prueba. Revisa los permisos de Android.",
+    "ar": "تعذرت جدولة الاختبار. تحقق من أذونات أندرويد.",
+    "ru": "Не удалось назначить проверку. Проверьте разрешения Android.",
+    "ur": "آزمائش مقرر نہیں ہو سکی۔ اینڈرائیڈ کی اجازتیں دیکھیں۔"
+  },
+  "Android prayer alerts": {
+    "de": "Gebetshinweise auf Android",
+    "fr": "Alertes de prière Android",
+    "es": "Avisos de oración de Android",
+    "ar": "تنبيهات الصلاة على أندرويد",
+    "ru": "Уведомления о намазе на Android",
+    "ur": "اینڈرائیڈ پر نماز کی اطلاعات"
+  },
+  "Ready": {
+    "de": "Bereit",
+    "fr": "Prêt",
+    "es": "Listo",
+    "ar": "جاهز",
+    "ru": "Готово",
+    "ur": "تیار"
+  },
+  "No prayer scheduled": {
+    "de": "Kein Gebet geplant",
+    "fr": "Aucune prière programmée",
+    "es": "No hay oraciones programadas",
+    "ar": "لا توجد صلاة مجدولة",
+    "ru": "Намазы не запланированы",
+    "ur": "کوئی نماز مقرر نہیں"
+  },
+  "Permission required": {
+    "de": "Berechtigung erforderlich",
+    "fr": "Autorisation requise",
+    "es": "Se requiere permiso",
+    "ar": "يلزم إذن",
+    "ru": "Требуется разрешение",
+    "ur": "اجازت درکار ہے"
+  },
+  "Off": {
+    "de": "Aus",
+    "fr": "Désactivé",
+    "es": "Desactivado",
+    "ar": "متوقف",
+    "ru": "Выключено",
+    "ur": "بند"
+  },
+  "Notification settings": {
+    "de": "Benachrichtigungseinstellungen",
+    "fr": "Réglages des notifications",
+    "es": "Ajustes de notificaciones",
+    "ar": "إعدادات الإشعارات",
+    "ru": "Настройки уведомлений",
+    "ur": "اطلاعات کی ترتیبات"
+  },
+  "Allow notifications": {
+    "de": "Benachrichtigungen erlauben",
+    "fr": "Autoriser les notifications",
+    "es": "Permitir notificaciones",
+    "ar": "السماح بالإشعارات",
+    "ru": "Разрешить уведомления",
+    "ur": "اطلاعات کی اجازت دیں"
+  },
+  "Allow exact alarms": {
+    "de": "Genaue Alarme erlauben",
+    "fr": "Autoriser les alarmes exactes",
+    "es": "Permitir alarmas exactas",
+    "ar": "السماح بالمنبهات الدقيقة",
+    "ru": "Разрешить точные сигналы",
+    "ur": "عین وقت کے الارم کی اجازت دیں"
+  },
+  "Test alert (15s)": {
+    "de": "Alarm testen (15 s)",
+    "fr": "Tester l’alerte (15 s)",
+    "es": "Probar aviso (15 s)",
+    "ar": "اختبار التنبيه (١٥ ثانية)",
+    "ru": "Проверить сигнал (15 с)",
+    "ur": "الارم آزمائیں (۱۵ سیکنڈ)"
+  },
+  "Both permissions are needed for timely alerts while the screen is locked.": {
+    "de": "Für pünktliche Hinweise bei gesperrtem Bildschirm sind beide Berechtigungen erforderlich.",
+    "fr": "Les deux autorisations sont nécessaires pour recevoir les alertes à l’heure lorsque l’écran est verrouillé.",
+    "es": "Se necesitan ambos permisos para recibir avisos puntuales con la pantalla bloqueada.",
+    "ar": "يلزم الإذنان لوصول التنبيهات في وقتها عند قفل الشاشة.",
+    "ru": "Для своевременных сигналов при заблокированном экране нужны оба разрешения.",
+    "ur": "مقفل اسکرین پر بروقت اطلاع کے لیے دونوں اجازتیں درکار ہیں۔"
+  },
+  "60 days scheduled; open the app regularly to refresh. Uses alarm volume; silent mode and Do Not Disturb are respected.": {
+    "de": "Die Gebetszeiten sind für 60 Tage geplant. Öffnen Sie die App regelmäßig. Es gilt die Alarmlautstärke. Lautlos und „Nicht stören“ werden berücksichtigt.",
+    "fr": "Les horaires couvrent 60 jours. Ouvrez régulièrement l’application. Le volume des alarmes est utilisé et les modes silencieux et Ne pas déranger sont respectés.",
+    "es": "Los horarios cubren 60 días. Abre la aplicación periódicamente. Se usa el volumen de las alarmas y se respetan los modos silencio y No molestar.",
+    "ar": "تُجدول المواقيت لمدة ٦٠ يوماً. افتح التطبيق دورياً لتحديثها. يُستخدم مستوى صوت المنبه مع مراعاة الوضع الصامت وعدم الإزعاج.",
+    "ru": "Расписание составлено на 60 дней. Регулярно открывайте приложение для обновления. Используется громкость будильника с учётом беззвучного режима и режима «Не беспокоить».",
+    "ur": "۶۰ دن کے اوقات مقرر ہیں۔ تازہ کرنے کے لیے ایپ باقاعدگی سے کھولیں۔ الارم کی آواز استعمال ہوتی ہے اور خاموش اور خلل نہ ڈالیں کے طریقوں کا لحاظ رکھا جاتا ہے۔"
+  },
+  "Confirm the prayer widget request.": {
+    "de": "Bestätigen Sie das Gebetszeiten-Widget.",
+    "fr": "Confirmez l’ajout du widget des horaires.",
+    "es": "Confirma el widget de horarios.",
+    "ar": "أكد إضافة أداة مواقيت الصلاة.",
+    "ru": "Подтвердите добавление виджета намаза.",
+    "ur": "نماز کے اوقات کا ویجٹ شامل کرنے کی تصدیق کریں۔"
+  },
+  "Long press the home screen, open Widgets and choose Nur-u Dua.": {
+    "de": "Halten Sie den Startbildschirm gedrückt und wählen Sie unter Widgets Nur-u Dua.",
+    "fr": "Appuyez longuement sur l’écran d’accueil et choisissez Nur-u Dua dans les widgets.",
+    "es": "Mantén pulsada la pantalla de inicio y selecciona Nur-u Dua en Widgets.",
+    "ar": "اضغط مطولاً على الشاشة الرئيسية واختر نور الدعاء من الأدوات.",
+    "ru": "Нажмите и удерживайте главный экран и выберите Nur-u Dua в меню виджетов.",
+    "ur": "ہوم اسکرین کو دبا کر رکھیں اور ویجٹس میں نور دعا منتخب کریں۔"
+  },
+  "Add Nur-u Dua from the Widgets menu.": {
+    "de": "Fügen Sie Nur-u Dua im Widget-Menü hinzu.",
+    "fr": "Ajoutez Nur-u Dua depuis les widgets.",
+    "es": "Añade Nur-u Dua desde el menú de widgets.",
+    "ar": "أضف نور الدعاء من قائمة الأدوات.",
+    "ru": "Добавьте Nur-u Dua из меню виджетов.",
+    "ur": "ویجٹس کی فہرست سے نور دعا شامل کریں۔"
+  },
+  "Add prayer widget": {
+    "de": "Gebetszeiten-Widget hinzufügen",
+    "fr": "Ajouter le widget des horaires",
+    "es": "Añadir widget de horarios",
+    "ar": "إضافة أداة المواقيت",
+    "ru": "Добавить виджет намаза",
+    "ur": "نماز کے اوقات کا ویجٹ شامل کریں"
+  },
+  "Confirm the verse widget request.": {
+    "de": "Bestätigen Sie das Vers-Widget.",
+    "fr": "Confirmez l’ajout du widget du verset.",
+    "es": "Confirma el widget de la aleya.",
+    "ar": "أكد إضافة أداة الآية.",
+    "ru": "Подтвердите добавление виджета аята.",
+    "ur": "آیت کا ویجٹ شامل کرنے کی تصدیق کریں۔"
+  },
+  "Long press the home screen and choose Nur-u Dua — Daily Verse.": {
+    "de": "Halten Sie den Startbildschirm gedrückt und wählen Sie unter Nur-u Dua den Tagesvers.",
+    "fr": "Appuyez longuement sur l’accueil et choisissez le verset du jour de Nur-u Dua.",
+    "es": "Mantén pulsada la pantalla de inicio y selecciona la aleya del día de Nur-u Dua.",
+    "ar": "اضغط مطولاً على الشاشة الرئيسية واختر آية اليوم من أدوات نور الدعاء.",
+    "ru": "Нажмите и удерживайте главный экран и выберите аят дня в виджетах Nur-u Dua.",
+    "ur": "ہوم اسکرین کو دبا کر رکھیں اور نور دعا کی آج کی آیت منتخب کریں۔"
+  },
+  "Add the Daily Verse widget from the Widgets menu.": {
+    "de": "Fügen Sie den Tagesvers im Widget-Menü hinzu.",
+    "fr": "Ajoutez le verset du jour depuis les widgets.",
+    "es": "Añade la aleya del día desde Widgets.",
+    "ar": "أضف آية اليوم من قائمة الأدوات.",
+    "ru": "Добавьте аят дня из меню виджетов.",
+    "ur": "ویجٹس کی فہرست سے آج کی آیت شامل کریں۔"
+  },
+  "Add daily verse widget": {
+    "de": "Tagesvers-Widget hinzufügen",
+    "fr": "Ajouter le widget du verset",
+    "es": "Añadir widget de la aleya",
+    "ar": "إضافة أداة آية اليوم",
+    "ru": "Добавить виджет аята",
+    "ur": "آج کی آیت کا ویجٹ شامل کریں"
+  },
+  "Last test notification": {
+    "de": "Letzte Testbenachrichtigung",
+    "fr": "Dernière notification de test",
+    "es": "Último aviso de prueba",
+    "ar": "آخر إشعار تجريبي",
+    "ru": "Последнее пробное уведомление",
+    "ur": "آخری آزمائشی اطلاع"
+  },
+  "Audio started": {
+    "de": "Ton gestartet",
+    "fr": "Lecture démarrée",
+    "es": "Sonido iniciado",
+    "ar": "بدأ تشغيل الصوت",
+    "ru": "Звук включён",
+    "ur": "آواز چلنے لگی"
+  },
+  "Notification only": {
+    "de": "Nur Benachrichtigung",
+    "fr": "Notification seule",
+    "es": "Solo notificación",
+    "ar": "إشعار فقط",
+    "ru": "Только уведомление",
+    "ur": "صرف اطلاع"
+  },
+  "Check audio status": {
+    "de": "Ton prüfen",
+    "fr": "Vérifier le son",
+    "es": "Comprobar sonido",
+    "ar": "تحقق من الصوت",
+    "ru": "Проверить звук",
+    "ur": "آواز چیک کریں"
+  }
+}

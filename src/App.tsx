@@ -1,3 +1,4 @@
+import { prayerSettings, localizedOptions } from './data/prayerSettings';
 import { prayerHomeText } from './data/prayerHomeText';
 import { libraryLabel } from './data/duaLibraryLabels';
 import { getShareLabels } from './data/shareMessages';
@@ -202,6 +203,8 @@ const TASBIH_PRESETS = [
 export default function App() {
   const [lang, setLang] = useState<LanguageCode>(readAppLanguage);
   const ui = getUi(lang);
+  const help = prayerSettings(lang);
+  const localOptions = useMemo(() => localizedOptions(lang), [lang]);
   const copy = useMemo(() => prayerHomeText(lang), [lang]);
   const iosApp = Capacitor.getPlatform() === 'ios';
   const shareLabels = getShareLabels(lang);
@@ -987,7 +990,7 @@ export default function App() {
 
         {/* Sidebar Bottom: Language & Zero-Ad Trust Note */}
         <div className="t-sidebar-deep p-3.5 border-t space-y-2.5 shrink-0">
-          <button type="button" onClick={toggleSimpleMode} className="w-full rounded-xl border border-current/30 px-3 py-3 text-sm font-bold">{simpleMode?(lang==='tr'?'Tüm menüleri göster':'Show all menus'):(lang==='tr'?'Sade kullanım':'Simple mode')}</button>
+          <button type="button" onClick={toggleSimpleMode} className="w-full rounded-xl border border-current/30 px-3 py-3 text-sm font-bold">{simpleMode?(lang==='tr'?'Tüm menüleri göster':help.allMenus):(lang==='tr'?'Sade kullanım':help.simple)}</button>
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs opacity-85 flex items-center space-x-1.5">
               <Globe className={`w-4 h-4 ${isSerene ? 'text-[#D8B467]' : 'text-[#8ab4f8]'}`} />
@@ -1068,7 +1071,7 @@ export default function App() {
         </div>
       </aside>
 
-      {sidebarOpen && <button type="button" aria-label={lang === 'tr' ? 'Menüyü kapat' : 'Close menu'} className="nur-sidebar-backdrop" onClick={() => setSidebarOpen(false)} />}
+      {sidebarOpen && <button type="button" aria-label={lang === 'tr' ? 'Menüyü kapat' : help.close} className="nur-sidebar-backdrop" onClick={() => setSidebarOpen(false)} />}
       {/* MAIN CONTENT AREA */}
       <main className="nur-app-main t-app flex-grow flex flex-col relative overflow-hidden h-full min-w-0 min-h-0">
         {/* Top Header */}
@@ -1078,8 +1081,8 @@ export default function App() {
               type="button"
               onClick={() => setSidebarOpen((o) => !o)}
               className="p-2 rounded-xl hover:bg-current/10 transition-colors cursor-pointer shrink-0"
-              title={lang === 'tr' ? 'Menüyü Aç/Kapat' : 'Toggle Menu'}
-              aria-label={lang === 'tr' ? 'Menüyü Aç/Kapat' : 'Toggle Menu'}
+              title={lang === 'tr' ? 'Menüyü Aç/Kapat' : help.menuTitle}
+              aria-label={lang === 'tr' ? 'Menüyü Aç/Kapat' : help.menuTitle}
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -1091,8 +1094,8 @@ export default function App() {
                   ? 'bg-current/10 hover:bg-current/15'
                   : 'hover:bg-current/10'
               }`}
-              title={lang === 'tr' ? 'Ana Sayfa' : 'Home'}
-              aria-label={lang === 'tr' ? 'Ana Sayfa' : 'Home'}
+              title={copy.home}
+              aria-label={copy.home}
             >
               <Home className="w-5 h-5" />
             </button>
@@ -1107,12 +1110,12 @@ export default function App() {
                 }
               }}
               className="flex items-center space-x-2 min-w-0 text-left cursor-pointer hover:opacity-90 transition-opacity"
-              title={lang === 'tr' ? 'Ana Sayfaya Dön' : 'Back to Home'}
+              title={copy.home}
             >
               <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" className="nur-brand-icon shrink-0 object-contain"/>
               <span className="nur-brand-title font-semibold min-w-0" title={ui.appTitle}>{lang === 'tr' ? 'Nur-u Dua & Ezan Programı' : ui.appTitle}</span>
               <span className="hidden 2xl:inline-block whitespace-nowrap text-[10px] font-bold px-2.5 py-0.5 rounded-full border t-accent-soft border-current/15">
-                {activeThemeDef.name}
+                {lang==='tr' ? activeThemeDef.name : help.themes[APP_THEMES.findIndex(t => t.id === activeThemeDef.id)]}
               </span>
             </div>
           </div>
@@ -1154,7 +1157,7 @@ export default function App() {
               className={`simple-hide hidden sm:flex items-center rounded-xl border px-1 py-0.5 whitespace-nowrap ${
                 isSerene ? 'bg-[#F4F1E8] border-[#DFD8C8]' : 'bg-[#282a2c] border-[#444746]'
               }`}
-              title={`Yazı Boyutu: ${FONT_SCALE_LABELS[fontScale]}`}
+              title={ui.fontSizeLabel+' · '+(lang==='tr' ? FONT_SCALE_LABELS[fontScale] : help.sizes[FONT_SCALES.indexOf(fontScale)])}
             >
               <button
                 type="button"
@@ -1178,7 +1181,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowHelpModal(true)}
-              title="Kaynaklarımız ve İlkelerimiz"
+              data-app-sources title={lang==='tr' ? 'Kaynaklarımız ve İlkelerimiz' : help.help}
               className={`hidden sm:inline-flex p-2 rounded-xl transition-colors cursor-pointer ${
                 isSerene ? 'hover:bg-[#EFECE3]' : 'hover:bg-[#2d2f31]'
               }`}
@@ -1189,7 +1192,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowSettingsModal(true)}
-              title="Ayarlar"
+              data-general-settings title={copy.settings}
               className={`p-1.5 sm:p-2 rounded-xl transition-colors cursor-pointer ${
                 isSerene ? 'hover:bg-[#EFECE3]' : 'hover:bg-[#2d2f31]'
               }`}
@@ -2613,7 +2616,7 @@ export default function App() {
             }`}
           >
             <div className="flex items-center justify-between border-b border-current/10 pb-3">
-              <h3 className="text-lg font-extrabold">Kaynaklarımız, İlkelerimiz ve Şeffaflık</h3>
+              <h3 className="text-lg font-extrabold">{lang==='tr' ? 'Kaynaklarımız, İlkelerimiz ve Şeffaflık' : help.heading}</h3>
               <button
                 type="button"
                 onClick={() => setShowHelpModal(false)}
@@ -2625,27 +2628,27 @@ export default function App() {
 
             <div className="space-y-4 text-xs leading-relaxed">
               <div>
-                <h4 className="font-bold text-sm mb-1.5">Temel Dini Kaynaklarımız</h4>
+                <h4 className="font-bold text-sm mb-1.5">{lang==='tr' ? 'Temel Dini Kaynaklarımız' : help.sources}</h4>
                 <ul className="list-disc pl-5 space-y-1 opacity-90">
-                  {APP_ETHICS_PRINCIPLES.sources.map((s, i) => (
+                  {(lang==='tr' ? APP_ETHICS_PRINCIPLES.sources : help.references).map((s, i) => (
                     <li key={i}>{s}</li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h4 className="font-bold text-sm mb-1.5">Yapay Zekâ Kırmızı Çizgilerimiz</h4>
+                <h4 className="font-bold text-sm mb-1.5">{lang==='tr' ? 'Yapay Zekâ Kırmızı Çizgilerimiz' : help.rules}</h4>
                 <ul className="list-disc pl-5 space-y-1 opacity-90">
-                  {APP_ETHICS_PRINCIPLES.aiRules.map((r, i) => (
+                  {(lang==='tr' ? APP_ETHICS_PRINCIPLES.aiRules : help.principles).map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h4 className="font-bold text-sm mb-1.5">Kesinlikle Yapmadıklarımız</h4>
+                <h4 className="font-bold text-sm mb-1.5">{lang==='tr' ? 'Kesinlikle Yapmadıklarımız' : help.never}</h4>
                 <ul className="list-disc pl-5 space-y-1 opacity-90">
-                  {APP_ETHICS_PRINCIPLES.neverDo.map((n, i) => (
+                  {(lang==='tr' ? APP_ETHICS_PRINCIPLES.neverDo : help.avoid).map((n, i) => (
                     <li key={i}>{n}</li>
                   ))}
                 </ul>
@@ -2656,9 +2659,9 @@ export default function App() {
                   isSerene ? 'bg-[#F4F1E8] border-[#DFD8C8]' : 'bg-[#131314] border-[#333538]'
                 }`}
               >
-                <strong>İlmî Hassasiyet Notu:</strong> Tüm Kur’an duaları, hadis duaları, sahabe duaları,
+                <strong>{lang==='tr' ? 'İlmî Hassasiyet Notu:' : help.note}</strong> {lang==='tr' ? <>Tüm Kur’an duaları, hadis duaları, sahabe duaları,
                 ibadet ve ilmihal duaları ile özgün Türkçe yakarışlar ayrı rozetlerle işaretlenmiştir.
-                Bütün dini metinler Diyanet İşleri Başkanlığı ve sahih hadis kaynakları esas alınarak hazırlanmıştır.
+                Bütün dini metinler Diyanet İşleri Başkanlığı ve sahih hadis kaynakları esas alınarak hazırlanmıştır.</> : help.about}
               </div>
 
               <div
@@ -2667,7 +2670,7 @@ export default function App() {
                 }`}
               >
                 <h4 className="font-bold text-sm">
-                  {lang === 'tr' ? 'Hakkında & Resmi İletişim' : 'About & Official Contact'}
+                  {lang === 'tr' ? 'Hakkında & Resmi İletişim' : help.contact}
                 </h4>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-semibold">
                   <a
@@ -2687,7 +2690,7 @@ export default function App() {
                   </a>
                 </div>
                 <p className="text-[11px] opacity-75">
-                  Nur-u Dua &amp; Ezan Programı • v{APP_VERSION} (#{APP_BUILD_NUMBER})
+                  {lang==='tr' ? 'Nur-u Dua & Ezan Programı' : 'Nur-u Dua'} • v{APP_VERSION} (#{APP_BUILD_NUMBER})
                 </p>
               </div>
             </div>
@@ -2716,7 +2719,7 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setShowSettingsModal(false)}
+                data-general-close onClick={() => setShowSettingsModal(false)}
                 className="p-1.5 rounded-xl hover:bg-current/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -2741,7 +2744,7 @@ export default function App() {
                     onClick={() => playGentleWorkChime()}
                     className="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
                   >
-                    🔔 Alarm Sesini Test Et
+                    🔔 {lang === 'tr' ? 'Alarm Sesini Test Et' : help.testTone}
                   </button>
                 </div>
 
@@ -2753,18 +2756,18 @@ export default function App() {
                       [
                         {
                           id: 'adhan' as EzanSoundMode,
-                          title: iosApp ? '🕌 ' + copy.voice : '🕌 Tam Ezan Oku',
-                          desc: iosApp ? copy.voiceDetail : 'Seçili müezzinle sesli ezan okur',
+                          title: '🕌 ' + copy.voice,
+                          desc: iosApp ? copy.voiceDetail : lang !== 'tr' ? help.fullAlert : 'Seçili müezzinle sesli ezan okur',
                         },
                         {
                           id: 'chime' as EzanSoundMode,
-                          title: iosApp ? '🔔 ' + copy.chime : '🔔 İş Yeri Alarmı',
-                          desc: iosApp ? copy.chimeDetail : 'Ezan çalmaz, kibar kısa zil çalar',
+                          title: '🔔 ' + copy.chime,
+                          desc: copy.chimeDetail,
                         },
                         {
                           id: 'silent' as EzanSoundMode,
-                          title: iosApp ? '🔇 ' + copy.silent : '🔇 Tamamen Sessiz',
-                          desc: iosApp ? copy.silentDetail : 'Sıfır ses • sadece bildirim / titreşim',
+                          title: '🔇 ' + copy.silent,
+                          desc: copy.silentDetail,
                         },
                       ] as const
                     ).map((m) => (
@@ -2828,7 +2831,7 @@ export default function App() {
                     >
                       {CALC_METHODS.map((cm) => (
                         <option key={cm.id} value={cm.id}>
-                          {cm.name} ({cm.region})
+                          {localOptions.method(cm)}
                         </option>
                       ))}
                     </select>
@@ -2843,7 +2846,7 @@ export default function App() {
                     >
                       {MADHHAB_OPTIONS.map((m) => (
                         <option key={m.id} value={m.id}>
-                          {m.name}
+                          {localOptions.asr(m).name}
                         </option>
                       ))}
                     </select>
@@ -2874,7 +2877,7 @@ export default function App() {
                     >
                       {HIGH_LAT_OPTIONS.map((hl) => (
                         <option key={hl.id} value={hl.id}>
-                          {hl.name}
+                          {localOptions.high(hl)}
                         </option>
                       ))}
                     </select>
@@ -2888,7 +2891,7 @@ export default function App() {
                   {lang==='tr' ? <>Renk Temaları (12 Ücretsiz Seçenek) — Seçili: {activeThemeDef.name}</> : ui.themesLabel}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {APP_THEMES.map((th) => {
+                  {APP_THEMES.map((th, themeIndex) => {
                     const active = themeId === th.id;
                     return (
                       <button
@@ -2911,8 +2914,8 @@ export default function App() {
                           ))}
                           {active && <Check className="w-3.5 h-3.5 text-emerald-500 ml-auto" />}
                         </div>
-                        <div className="text-xs font-bold leading-tight">{th.name}</div>
-                        <div className="text-[10px] t-muted mt-0.5 line-clamp-1">{th.subtitle}</div>
+                        <div className="text-xs font-bold leading-tight">{lang==='tr' ? th.name : help.themes[themeIndex]}</div>
+                        <div className="text-[10px] t-muted mt-0.5 line-clamp-1">{lang==='tr' ? th.subtitle : help.subtitles[themeIndex]}</div>
                       </button>
                     );
                   })}
@@ -2936,10 +2939,10 @@ export default function App() {
                       }`}
                     >
                       <div className="text-xs font-bold flex items-center justify-between">
-                        <span>{f.name}</span>
+                        <span>{lang==='tr' ? f.name : f === UI_FONTS[0] ? help.fontDefault : f.name.split('(')[1]?.replace(')', '') || f.name}</span>
                         {uiFont === f.id && <Check className="w-3.5 h-3.5 text-emerald-500" />}
                       </div>
-                      <div className="text-xs opacity-80 mt-0.5">{f.preview}</div>
+                      <div className="text-xs opacity-80 mt-0.5">{lang==='tr' ? f.preview : help.preview}</div>
                     </button>
                   ))}
                 </div>
@@ -2960,7 +2963,7 @@ export default function App() {
                           : 'border-current/15'
                       }`}
                     >
-                      <div className="text-[11px] font-bold">{af.name}</div>
+                      <div className="text-[11px] font-bold">{lang==='tr' ? af.name : af.name.split('(')[1]?.replace(')', '') || af.name}</div>
                       <div
                         dir="rtl"
                         style={{ fontFamily: af.stack }}
@@ -2975,7 +2978,7 @@ export default function App() {
 
               <div className="rounded-2xl border t-card p-4">
                 <label className="flex items-center justify-between gap-4 cursor-pointer">
-                  <span><span className="block font-bold text-sm">{lang==='tr'?'Sade kullanım modu':'Simple mode'}</span><span className="block text-xs opacity-80 mt-1">{lang==='tr'?'Büyük yazılar, büyük düğmeler ve temel ibadet menüleri.':'Larger text, buttons and essential menus.'}</span></span>
+                  <span><span className="block font-bold text-sm">{lang==='tr'?'Sade kullanım modu':help.simple}</span><span className="block text-xs opacity-80 mt-1">{lang==='tr'?'Büyük yazılar, büyük düğmeler ve temel ibadet menüleri.':help.simpleIntro}</span></span>
                   <input type="checkbox" checked={simpleMode} onChange={toggleSimpleMode} className="accent-emerald-700 w-6 h-6 shrink-0" />
                 </label>
               </div>
@@ -2995,7 +2998,7 @@ export default function App() {
                         fontScale === sc ? 't-accent-btn border-transparent' : 'border-current/20 opacity-80'
                       }`}
                     >
-                      {FONT_SCALE_LABELS[sc]}
+                      {lang==='tr' ? FONT_SCALE_LABELS[sc] : help.sizes[FONT_SCALES.indexOf(sc)]}
                     </button>
                   ))}
                 </div>
@@ -3020,9 +3023,9 @@ export default function App() {
                       onChange={(e) => setTurkishVoice(e.target.value as TurkishVoiceId)}
                       className="t-subtle w-full rounded-xl px-2.5 py-2 text-xs font-bold border"
                     >
-                      {TURKISH_VOICES.map((v) => (
+                      {TURKISH_VOICES.map((v, voiceIndex) => (
                         <option key={v.id} value={v.id}>
-                          {v.name}
+                          {lang==='tr' ? v.name : help.voicesTr[voiceIndex]}
                         </option>
                       ))}
                     </select>
@@ -3035,9 +3038,9 @@ export default function App() {
                       onChange={(e) => setArabicDuaVoice(e.target.value as ArabicDuaVoiceId)}
                       className="t-subtle w-full rounded-xl px-2.5 py-2 text-xs font-bold border"
                     >
-                      {ARABIC_DUA_VOICES.map((v) => (
+                      {ARABIC_DUA_VOICES.map((v, voiceIndex) => (
                         <option key={v.id} value={v.id}>
-                          {v.name}
+                          {lang==='tr' ? v.name : help.voicesAr[voiceIndex]}
                         </option>
                       ))}
                     </select>
@@ -3141,23 +3144,23 @@ export default function App() {
 
               {/* Tek Tıkla Veri Yedekle / Geri Yükle (JSON) */}
               <div className="t-subtle rounded-2xl p-3.5 border space-y-2">
-                <div className="text-xs font-extrabold">💾 Veri Yedekle &amp; Geri Yükle (Cihaz Değişikliği İçin)</div>
+                <div className="text-xs font-extrabold">{lang==='tr' ? <>💾 Veri Yedekle &amp; Geri Yükle (Cihaz Değişikliği İçin)</> : help.backups}</div>
                 <p className="text-[11px] opacity-75">
-                  Kaza namazları, günlük takip, 30 cüz hatim, zikirler, favori dualar ve tüm ezan ayarlarınızı tek dosyada yedekleyin veya geri yükleyin.
+                  {lang==='tr' ? <>Kaza namazları, günlük takip, 30 cüz hatim, zikirler, favori dualar ve tüm ezan ayarlarınızı tek dosyada yedekleyin veya geri yükleyin.</> : help.backupInfo}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       const count = downloadUserBackupFile();
-                      alert(`Yedek dosyası indirildi (${count} ayar/kayıt grubu).`);
+                      alert((lang==='tr' ? 'Yedek dosyası indirildi' : help.saved)+' · '+count);
                     }}
                     className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
                   >
-                    ⬇ Yedeği İndir (JSON)
+                    {lang==='tr' ? <>⬇ Yedeği İndir (JSON)</> : help.download}
                   </button>
                   <label className="px-3 py-1.5 rounded-xl text-xs font-bold border t-card cursor-pointer hover:border-emerald-500">
-                    ⬆ Yedekten Geri Yükle
+                    {lang==='tr' ? <>⬆ Yedekten Geri Yükle</> : help.restoreBackup}
                     <input
                       type="file"
                       accept="application/json,.json"
@@ -3169,10 +3172,10 @@ export default function App() {
                         reader.onload = () => {
                           try {
                             const count = restoreUserBackupFromJson(String(reader.result || ''));
-                            alert(`${count} kayıt başarıyla geri yüklendi. Sayfa yenileniyor...`);
+                            alert(count+' · '+(lang==='tr' ? 'Kayıt geri yüklendi. Yenileniyor…' : help.restored));
                             window.location.reload();
                           } catch (err: any) {
-                            alert(err?.message || 'Yedek dosyası okunamadı.');
+                            alert(lang==='tr' ? err?.message || 'Yedek dosyası okunamadı.' : help.readError);
                           }
                         };
                         reader.readAsText(file);
@@ -3188,7 +3191,7 @@ export default function App() {
                 <div className="text-xs font-extrabold">
                   {lang === 'tr'
                     ? '⚖️ Yasal Uyarı, Gizlilik ve Sorumluluk Reddi'
-                    : '⚖️ Legal Notice, Privacy & Disclaimer'}
+                    : '⚖️ ' + help.legal}
                 </div>
                 {lang === 'tr' ? (
                   <ul className="text-[11px] leading-relaxed opacity-85 space-y-1.5 list-disc pl-4">
@@ -3196,7 +3199,7 @@ export default function App() {
                       <strong>Bağımsız ve Ücretsiz Uygulama:</strong> Nur-u Dua &amp; Ezan Programı tamamen ücretsiz, reklamsız ve kâr amacı gütmeyen bağımsız bir ibadet yardımcısıdır; Diyanet İşleri Başkanlığı veya herhangi bir resmî kurumu temsil etmez.
                     </li>
                     <li>
-                      <strong>Gizlilik ve Veri Güvenliği:</strong> Konum, kaza namazı, zikir, hatim, günlük takip ve tüm uygulama ayarları yalnızca kendi cihazınızda saklanır; hiçbir kişisel veri üçüncü taraflarla paylaşılmaz veya satılmaz.
+                      <strong>Gizlilik ve Veri Güvenliği:</strong> Namaz kayıtları, zikir, hatim takibi ve ayarlar bu cihazda saklanır. Çevrim içi şehir araması, konum belirleme ve yakındaki camileri bulma sırasında arama sözcükleri veya koordinatlar harita hizmetlerine gönderilebilir.
                     </li>
                     <li>
                       <strong>Namaz Vakitleri ve Temkin:</strong> Vakitler uluslararası astronomik formüllerle (Diyanet, Fazilet, IGMG, ISNA vb.) hesaplanır. Bulunduğunuz yerin resmî takvimiyle 1–2 dakika fark olursa Ayarlar bölümündeki dakika temkinini kullanabilirsiniz.
@@ -3207,18 +3210,10 @@ export default function App() {
                   </ul>
                 ) : (
                   <ul className="text-[11px] leading-relaxed opacity-85 space-y-1.5 list-disc pl-4">
-                    <li>
-                      <strong>Independent &amp; Free App:</strong> Nur-u Dua is a 100% free, ad-free, non-profit personal worship companion and is not affiliated with any official religious or government body.
-                    </li>
-                    <li>
-                      <strong>Privacy First:</strong> Location, prayer logs, hatim progress, zikir counts, and preferences stay locally on your device. No personal data is sold or shared with third parties.
-                    </li>
-                    <li>
-                      <strong>Prayer Time Accuracy:</strong> Times are computed using standard astronomical methods; minor 1–2 minute differences with local mosques can be adjusted via manual minute offsets.
-                    </li>
-                    <li>
-                      <strong>Informational Purpose:</strong> Religious texts and guides are provided for educational and devotional reference only and do not constitute formal legal, medical, or jurisprudential (fatwa) rulings.
-                    </li>
+                    <li>{help.free}</li>
+                    <li>{help.locationInfo}</li>
+                    <li>{help.precision}</li>
+                    <li>{help.guidance}</li>
                   </ul>
                 )}
               </div>

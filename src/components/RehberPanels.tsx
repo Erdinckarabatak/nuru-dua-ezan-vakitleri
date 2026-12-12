@@ -1,3 +1,4 @@
+import { prayerSettings } from '../data/prayerSettings';
 import panelStrings from '../data/prayerPanels.json';
 import { LanguageContext } from '../data/languageContext';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -1543,7 +1544,7 @@ export const HanefiGuidePanel: React.FC<SharedPanelProps> = ({
       <div className="flex flex-wrap gap-2">
         {HANEFI_GUIDE_SECTIONS.map((sec) => (
           <button
-            key={sec.id}
+            key={sec.id} data-guide-id={sec.id}
             type="button"
             onClick={() => setSelectedId(sec.id)}
             className={`px-3.5 py-2 rounded-2xl text-xs font-bold border transition-all cursor-pointer ${
@@ -1573,11 +1574,11 @@ export const HanefiGuidePanel: React.FC<SharedPanelProps> = ({
           {lang==='tr' ? section.title : guideText(lang,section.id).title}
         </h3>
         <p className="text-sm font-medium">{lang==='tr' ? section.summary : guideText(lang,section.id).description}</p>
-        {lang==='tr' && <ul className="space-y-1.5 text-xs list-disc pl-5 opacity-90">
-          {section.details.map((d, idx) => (
+        <ul data-guide-details={section.id} className="space-y-1.5 text-xs list-disc ps-5 opacity-90">
+          {(lang === 'tr' ? section.details : prayerSettings(lang).sections[section.id as keyof ReturnType<typeof prayerSettings>['sections']]).map((d, idx) => (
             <li key={idx}>{d}</li>
           ))}
-        </ul>}
+        </ul>
       </div>
 
       {/* İlgili Dualar */}

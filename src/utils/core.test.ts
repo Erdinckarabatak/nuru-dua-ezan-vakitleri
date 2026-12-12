@@ -351,3 +351,57 @@ test('iOS keeps a week of main alerts, merges overlapping reminders and respects
     assert.ok(!applePrayerEvents(now,{...s,cfg:{...cfg,bgNotificationsEnabled:false}},code).length);
   }
 });
+
+import { HANEFI_GUIDE_SECTIONS, APP_ETHICS_PRINCIPLES } from '../data/rehberDuasData';
+import { CALC_METHODS, HIGH_LAT_OPTIONS, MADHHAB_OPTIONS, EZAN_ADABI_NOTES } from '../data/adhanData';
+import { APP_THEMES } from '../data/themesData';
+import { prayerSettings, localizedOptions } from '../data/prayerSettings';
+
+test('every guide step, source, rule and adhan etiquette entry has its own translation', () => {
+  for (const {code} of appLanguages) {
+    if (code === 'tr') continue;
+    const p = prayerSettings(code);
+    for (const [source,translated] of [
+      [APP_ETHICS_PRINCIPLES.sources,p.references], [APP_ETHICS_PRINCIPLES.aiRules,p.principles],
+      [APP_ETHICS_PRINCIPLES.neverDo,p.avoid], [EZAN_ADABI_NOTES,p.etiquette],
+      ...HANEFI_GUIDE_SECTIONS.map(g => [g.details,p.sections[g.id as keyof typeof p.sections]])
+    ]) {
+      assert.equal(translated.length, source.length, code);
+      translated.forEach((value,i) => {
+        assert.ok(value.trim().length > 0);
+        assert.notEqual(value,source[i]);
+        if (code==='ar' || code==='ur') assert.match(value,/\p{Script=Arabic}/u);
+        if (code==='ru') assert.match(value,/\p{Script=Cyrillic}/u);
+      });
+    }
+    assert.equal(Object.values(p.sections).flat().length,30);
+  }
+});
+
+test('localized selectors preserve the identities of all recordings, tones and calculation methods', () => {
+  for (const {code} of appLanguages) {
+    const p = prayerSettings(code);
+    const o = localizedOptions(code);
+    assert.equal(p.themes.length, APP_THEMES.length);
+    assert.equal(p.subtitles.length, APP_THEMES.length);
+    assert.equal(p.toneNames.length,WORK_ALARM_TONES.length);
+    assert.equal(p.styles.length,ADHAN_TRACKS.length);
+    for (const t of ADHAN_TRACKS) {
+      const a=o.track(t);
+      assert.equal(a.id,t.id);
+      assert.equal(a.url,t.url);
+      assert.ok(a.muezzin && a.style && a.location);
+      if (code!=='tr') assert.notEqual(a.style,t.style);
+    }
+    for (const t of WORK_ALARM_TONES) {
+      const a=o.tone(t);
+      assert.equal(a.id,t.id);
+      assert.ok(a.name && a.desc);
+      if (code!=='tr') assert.notEqual(a.desc,t.desc);
+    }
+    for (const m of CALC_METHODS) assert.ok(o.method(m) && o.methodNote(m.id));
+    for (const m of MADHHAB_OPTIONS) assert.ok(o.asr(m).detail);
+    for (const m of HIGH_LAT_OPTIONS) assert.ok(o.high(m));
+    for (const city of WORLD_CITIES) assert.ok(o.cityLabel(city) && !o.cityLabel(city).includes('undefined'));
+  }
+});

@@ -8,13 +8,13 @@
   "githubRepo": "https://github.com/Erdinckarabatak/nuru-dua-ezan-vakitleri",
   "packages": [],
   "android": {
-    "buildNumber": 55,
+    "buildNumber": 56,
     "version": "1.3.24",
-    "releaseTag": "android-v1.3.24-b55",
-    "asset": "Nur-u-Dua-v1.3.24-b55.apk"
+    "releaseTag": "android-v1.3.24-b56",
+    "asset": "Nur-u-Dua-v1.3.24-b56.apk"
   },
   "ios": {
-    "buildNumber": 54,
+    "buildNumber": 55,
     "version": "1.3.24"
   }
 }
