@@ -26,9 +26,9 @@ export function NativeEzanControls({lang,enabled}:{lang:LanguageCode;enabled:boo
       setMessage(tr?'Test başlatılamadı. Android izinlerini kontrol edin.':'Test could not be scheduled. Check Android permissions.');
     }finally{setBusy(false);void refresh();}
   };
-  if(!status)return null;
+  if(!status)return <div aria-busy="true" className="t-card min-h-24 rounded-xl border" />;
   const ready=status.notifications&&status.exact;
-  return <div className="rounded-xl border t-card px-3 py-2 text-[11px] space-y-2">
+  return <div data-prayer-status className="rounded-xl border t-card px-3 py-2 text-[11px] space-y-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <span className="font-bold">{tr?'Android ezan bildirimleri':'Android prayer alerts'}: {enabled?(ready?(status.nextAt ? (tr?'Hazır':'Ready') : (tr?'Vakit planlanmadı':'No prayer scheduled')):(tr?'İzin gerekli':'Permission required')):(tr?'Kapalı':'Off')}</span>
       {!status.notifications?<button type="button" className="rounded-lg border px-2.5 py-1.5 font-bold cursor-pointer" onClick={async()=>{if(asked)await NativePrayer.openNotificationSettings();else {setAsked(true);setStatus(await NativePrayer.requestNotifications());}}}>{tr?(asked?'Bildirim ayarları':'Bildirim izni ver'):(asked?'Notification settings':'Allow notifications')}</button>:

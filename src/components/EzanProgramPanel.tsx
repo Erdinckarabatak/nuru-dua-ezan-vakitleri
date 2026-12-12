@@ -1,3 +1,4 @@
+import './AndroidSettings.css';
 import { getShareLabels } from '../data/shareMessages';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -1273,7 +1274,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
   };
 
   return (
-    <div ref={panelRef} data-view={subView} className={`nur-ezan-panel max-w-5xl mx-auto ${subView === "today" ? "nur-ezan-today" : "space-y-3.5 sm:space-y-4 pb-12 animate-fadeIn"}`}>
+    <div ref={panelRef} data-view={subView} className={`nur-ezan-panel max-w-5xl mx-auto ${subView === "today" ? "nur-ezan-today" : subView === 'ayarlar' && isNativePrayerAlarm() ? "space-y-3.5 sm:space-y-4 pb-12" : "space-y-3.5 sm:space-y-4 pb-12 animate-fadeIn"}`}>
       {subView !== 'today' && <div className="flex flex-wrap items-center gap-2">
         <button type="button" data-ezan-home onClick={() => setSubView('today')} className="inline-flex items-center gap-2 rounded-xl border t-card px-3 py-2 text-xs font-bold cursor-pointer"><Home className="w-4 h-4"/>{lang === 'tr' ? 'Ana ekran' : 'Home'}</button>
         {subView === 'ezanlar' && <button type="button" onClick={() => setSubView('ayarlar')} className="inline-flex items-center gap-2 rounded-xl border t-card px-3 py-2 text-xs font-bold cursor-pointer"><SlidersHorizontal className="w-4 h-4"/>{lang === 'tr' ? 'Ayarlara dön' : 'Back to settings'}</button>}
