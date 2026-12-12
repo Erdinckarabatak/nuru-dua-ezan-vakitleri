@@ -129,6 +129,7 @@ import { QuranStoriesPanel } from './components/QuranStoriesPanel';
 import { EsmaRecipesPanel } from './components/EsmaRecipesPanel';
 import { HadithHubPanel } from './components/HadithHubPanel';
 import { APP_BUILD_NUMBER, APP_VERSION } from './version';
+import { AndroidUpdate } from './components/AndroidUpdate';
 import { IbadetToolsPanel, IbadetToolsTab } from './components/IbadetToolsPanel';
 import { downloadUserBackupFile, restoreUserBackupFromJson } from './utils/backupRestore';
 import {
@@ -2713,6 +2714,7 @@ export default function App() {
             </div>
 
             <div className="space-y-5">
+              <AndroidUpdate lang={lang} />
               {/* 1. NAMAZ VAKTİ ÖLÇÜSÜ, İŞ YERİ ALARMI, SESSİZ MOD & KERAHET UYARISI */}
               <div className="t-subtle rounded-2xl p-4 border space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">

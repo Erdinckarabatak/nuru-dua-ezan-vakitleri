@@ -56,6 +56,7 @@ import {
 } from '../data/adhanData';
 import { buildAdhanParams, DEFAULT_OFFSETS, type PrayerKey, type PrayerOffsets } from '../utils/prayerParams';
 import { isIOSPrayerAlarm, isNativePrayerAlarm, requestPrayerNotificationPermission, notifyPrayerConfigChanged, stopNativePrayerPlayback } from '../utils/nativePrayerAlarm';
+import { AndroidUpdate } from './AndroidUpdate';
 import { NativeEzanControls, usePrayerSetup, IOSAlertTest } from './NativeEzanControls';
 import { LiveQibla } from './LiveQibla';
 import { HomeVersePickerModal, type HomeVerseEntry, type HomeVersePreset } from './HomeVersePickerModal';
@@ -1905,6 +1906,7 @@ export const EzanProgramPanel: React.FC<EzanProgramPanelProps> = ({ theme, fontS
         setup ? <button type="button" className="t-accent-btn rounded-lg px-3 py-2 text-xs font-bold" onClick={setupAction}>{setup.label}</button>
           : <IOSAlertTest lang={lang} silent={soundMode === 'silent'} />
       )}
+      {subView === 'ayarlar' && <AndroidUpdate lang={lang} />}
       {subView === 'ayarlar' && isNativePrayerAlarm() && <NativeEzanControls lang={lang} enabled={bgNotificationsEnabled} />}
       {subView === 'ayarlar' && (
         <div className="flex flex-wrap items-center gap-2">

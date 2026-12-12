@@ -14,7 +14,7 @@ android {
         applicationId "com.nurudua.ezanvakitleri"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 53
+        versionCode 54
         versionName "1.3.24"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -35,6 +35,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // Keep the existing tester signing identity, disable debugging in the distributed APK.
+            if (project.hasProperty('nurGithubPreview')) {
+                debuggable false
+            }
+        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

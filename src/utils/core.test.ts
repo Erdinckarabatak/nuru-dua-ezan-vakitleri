@@ -225,3 +225,34 @@ test('Library finds alternate titles and preserves different endings without dup
     assert.ok(['qd-47', 'qd-50'].every(id => quran.some(m => m.id === id)));
   }
 });
+
+import { androidUpdate, latestAndroidRelease, RELEASES_PAGE } from './androidUpdate';
+
+function androidRelease(build: number) {
+  const tag = 'android-v1.3.24-b' + build;
+  const name = 'Nur-u-Dua-v1.3.24-b' + build + '.apk';
+  return { draft: false, tag_name: tag, assets: [{
+    state: 'uploaded', size: 177000000, name,
+    browser_download_url: RELEASES_PAGE + '/download/' + tag + '/' + name,
+  }] };
+}
+
+test('Android settings select the newest published build even if the version name is unchanged', () => {
+  const data = [androidRelease(51), androidRelease(54), androidRelease(52)];
+  assert.equal(androidUpdate(data, 53)?.build, 54);
+  assert.equal(androidUpdate(data, 54), null);
+  assert.equal(androidUpdate(data, 55), null);
+  assert.equal(androidUpdate(data, 53)?.url, data[1].assets[0].browser_download_url);
+});
+
+test('Missing releases, drafts, non-Android tags and untrusted URLs are never updates', () => {
+  const draft = {...androidRelease(55), draft: true};
+  const wrong = androidRelease(55);
+  wrong.assets[0].browser_download_url = 'https://example.org/file.apk';
+  const partial = androidRelease(56);
+  partial.assets[0].state = 'starter';
+  const other = {...androidRelease(99), tag_name: 'ios-v1.3.24-b99'};
+  assert.equal(latestAndroidRelease([wrong, draft, partial, other]), null);
+  assert.throws(() => androidUpdate([], 53));
+  assert.throws(() => androidUpdate({message: 'error'}, 53));
+});
