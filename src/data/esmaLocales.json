@@ -1,0 +1,1784 @@
+{
+  "1": {
+    "meaning": {
+      "ar": "الإله الحق وحده",
+      "de": "Der einzig wahre Gott",
+      "fr": "Le seul vrai Dieu",
+      "es": "El único Dios verdadero",
+      "ru": "Единственный истинный Бог",
+      "ur": "واحد معبودِ برحق"
+    },
+    "intention": {
+      "ar": "نور القلب",
+      "de": "Licht im Herzen",
+      "fr": "Lumière du cœur",
+      "es": "Luz en el corazón",
+      "ru": "Свет в сердце",
+      "ur": "دل کا نور"
+    }
+  },
+  "2": {
+    "meaning": {
+      "ar": "الذي وسعت رحمته كل خلقه",
+      "de": "Der Allerbarmer",
+      "fr": "Le Tout Miséricordieux",
+      "es": "El Compasivo con toda la creación",
+      "ru": "Милостивый ко всем творениям",
+      "ur": "تمام مخلوق پر رحم فرمانے والا"
+    },
+    "intention": {
+      "ar": "طمأنينة القلب",
+      "de": "Innerer Friede",
+      "fr": "Sérénité",
+      "es": "Paz interior",
+      "ru": "Душевный покой",
+      "ur": "دل کا سکون"
+    }
+  },
+  "3": {
+    "meaning": {
+      "ar": "الرحيم بالمؤمنين في الآخرة",
+      "de": "Der besonders Barmherzige",
+      "fr": "Le Très Miséricordieux",
+      "es": "El Misericordioso con los creyentes",
+      "ru": "Особо милосердный к верующим",
+      "ur": "آخرت میں اہل ایمان پر خصوصی رحم فرمانے والا"
+    },
+    "intention": {
+      "ar": "سعة الرزق",
+      "de": "Reiche Versorgung",
+      "fr": "Subsistance abondante",
+      "es": "Sustento abundante",
+      "ru": "Обильный удел",
+      "ur": "کشادگیٔ رزق"
+    }
+  },
+  "4": {
+    "meaning": {
+      "ar": "مالك الكون كله",
+      "de": "Der Herrscher des Alls",
+      "fr": "Le Souverain de l’univers",
+      "es": "El Soberano del universo",
+      "ru": "Владыка вселенной",
+      "ur": "کائنات کا بادشاہ"
+    },
+    "intention": {
+      "ar": "العزة وسعة العيش",
+      "de": "Würde und Auskommen",
+      "fr": "Dignité et aisance",
+      "es": "Dignidad y bienestar",
+      "ru": "Достоинство и достаток",
+      "ur": "عزت اور خوش حالی"
+    }
+  },
+  "5": {
+    "meaning": {
+      "ar": "المنزه عن كل نقص",
+      "de": "Der Heilige, frei von jedem Mangel",
+      "fr": "Le Saint, exempt de toute imperfection",
+      "es": "El Santo, libre de todo defecto",
+      "ru": "Пречистый, свободный от недостатков",
+      "ur": "ہر عیب سے پاک"
+    },
+    "intention": {
+      "ar": "طهارة النفس ويقظة القلب",
+      "de": "Reinheit und Wachsamkeit",
+      "fr": "Pureté et éveil du cœur",
+      "es": "Pureza y despertar del corazón",
+      "ru": "Чистота души и бдительность",
+      "ur": "پاکیزگی اور دل کی بیداری"
+    }
+  },
+  "6": {
+    "meaning": {
+      "ar": "واهب السلام والأمان",
+      "de": "Der Geber von Frieden und Sicherheit",
+      "fr": "La source de paix et de sécurité",
+      "es": "La fuente de paz y seguridad",
+      "ru": "Дарующий мир и безопасность",
+      "ur": "امن و سلامتی دینے والا"
+    },
+    "intention": {
+      "ar": "الشفاء والسلامة",
+      "de": "Genesung und Schutz",
+      "fr": "Guérison et protection",
+      "es": "Salud y protección",
+      "ru": "Исцеление и защита",
+      "ur": "شفا اور سلامتی"
+    }
+  },
+  "7": {
+    "meaning": {
+      "ar": "مانح الأمان وحافظ المؤمنين",
+      "de": "Der Sicherheit Schenkende",
+      "fr": "Celui qui rassure et protège",
+      "es": "Quien otorga seguridad",
+      "ru": "Дарующий безопасность",
+      "ur": "امن بخشنے والا"
+    },
+    "intention": {
+      "ar": "الأمن من الخوف والخطر",
+      "de": "Schutz vor Angst und Gefahr",
+      "fr": "Protection contre la peur et le danger",
+      "es": "Protección ante el miedo y el peligro",
+      "ru": "Защита от страха и опасности",
+      "ur": "خوف اور خطرے سے حفاظت"
+    }
+  },
+  "8": {
+    "meaning": {
+      "ar": "الرقيب الحافظ لكل شيء",
+      "de": "Der Wächter über alles",
+      "fr": "Le Protecteur qui veille sur tout",
+      "es": "El Guardián de todo",
+      "ru": "Оберегающий всё сущее",
+      "ur": "ہر چیز کا نگہبان"
+    },
+    "intention": {
+      "ar": "البصيرة والحفظ",
+      "de": "Einsicht und Schutz",
+      "fr": "Clairvoyance et protection",
+      "es": "Discernimiento y protección",
+      "ru": "Проницательность и защита",
+      "ur": "بصیرت اور حفاظت"
+    }
+  },
+  "9": {
+    "meaning": {
+      "ar": "القوي الذي لا يُغلب",
+      "de": "Der Unbesiegbare",
+      "fr": "Le Tout-Puissant, l’Invincible",
+      "es": "El Poderoso, el Invencible",
+      "ru": "Могущественный, Непобедимый",
+      "ur": "سب پر غالب"
+    },
+    "intention": {
+      "ar": "العزة والاستغناء عن الناس",
+      "de": "Würde und Unabhängigkeit",
+      "fr": "Dignité et indépendance",
+      "es": "Dignidad e independencia",
+      "ru": "Достоинство и независимость",
+      "ur": "عزت اور بے نیازی"
+    }
+  },
+  "10": {
+    "meaning": {
+      "ar": "النافذ أمره وجابر القلوب",
+      "de": "Der seinen Willen durchsetzt und Gebrochenes heilt",
+      "fr": "Celui qui impose Sa volonté et console les cœurs",
+      "es": "Quien impone Su voluntad y consuela los corazones",
+      "ru": "Властный, утешающий сокрушённые сердца",
+      "ur": "اپنا حکم نافذ کرنے اور ٹوٹے دل جوڑنے والا"
+    },
+    "intention": {
+      "ar": "رفع الظلم وجبر الكسر",
+      "de": "Schutz vor Unrecht und Trost",
+      "fr": "Justice et réconfort",
+      "es": "Justicia y consuelo",
+      "ru": "Защита от несправедливости и утешение",
+      "ur": "ظلم سے حفاظت اور دل جوئی"
+    }
+  },
+  "11": {
+    "meaning": {
+      "ar": "صاحب العظمة والكبرياء",
+      "de": "Der Erhabene, dem alle Größe gebührt",
+      "fr": "Le Magnifique, le Suprême",
+      "es": "El Majestuoso, el Supremo",
+      "ru": "Обладатель величия",
+      "ur": "بڑائی اور عظمت والا"
+    },
+    "intention": {
+      "ar": "دفع الظلم ورفعة القدر",
+      "de": "Schutz vor Unterdrückung und Ansehen",
+      "fr": "Protection contre l’oppression et dignité",
+      "es": "Protección de la opresión y dignidad",
+      "ru": "Защита от притеснений и почёт",
+      "ur": "ظلم سے بچاؤ اور بلندی"
+    }
+  },
+  "12": {
+    "meaning": {
+      "ar": "موجد الخلق",
+      "de": "Der Schöpfer",
+      "fr": "Le Créateur",
+      "es": "El Creador",
+      "ru": "Творец",
+      "ur": "پیدا کرنے والا"
+    },
+    "intention": {
+      "ar": "صفاء الذهن وتيسير الأمور",
+      "de": "Klarheit und Erleichterung",
+      "fr": "Clarté d’esprit et facilité",
+      "es": "Claridad mental y facilidad",
+      "ru": "Ясность ума и облегчение дел",
+      "ur": "ذہنی یکسوئی اور آسانی"
+    }
+  },
+  "13": {
+    "meaning": {
+      "ar": "الذي أوجد الخلق بإتقان",
+      "de": "Der alles ins Dasein bringt",
+      "fr": "Celui qui donne existence aux créatures",
+      "es": "Quien da existencia a la creación",
+      "ru": "Создающий творения в совершенстве",
+      "ur": "بے مثال پیدا کرنے والا"
+    },
+    "intention": {
+      "ar": "الشفاء والتوفيق",
+      "de": "Genesung und Harmonie",
+      "fr": "Guérison et harmonie",
+      "es": "Salud y armonía",
+      "ru": "Исцеление и согласие в делах",
+      "ur": "شفا اور کاموں میں ہم آہنگی"
+    }
+  },
+  "14": {
+    "meaning": {
+      "ar": "الذي يصور خلقه كيف يشاء",
+      "de": "Der Gestalter",
+      "fr": "Celui qui façonne toute chose",
+      "es": "Quien da forma a todo",
+      "ru": "Придающий облик",
+      "ur": "صورت بنانے والا"
+    },
+    "intention": {
+      "ar": "الإلهام والذرية الصالحة",
+      "de": "Inspiration und rechtschaffene Kinder",
+      "fr": "Inspiration et enfants vertueux",
+      "es": "Inspiración e hijos rectos",
+      "ru": "Вдохновение и праведное потомство",
+      "ur": "الہام اور نیک اولاد"
+    }
+  },
+  "15": {
+    "meaning": {
+      "ar": "كثير المغفرة",
+      "de": "Der stets Vergebende",
+      "fr": "Celui qui pardonne sans cesse",
+      "es": "Quien perdona una y otra vez",
+      "ru": "Многократно Прощающий",
+      "ur": "بار بار بخشنے والا"
+    },
+    "intention": {
+      "ar": "مغفرة الذنوب",
+      "de": "Vergebung",
+      "fr": "Pardon divin",
+      "es": "Perdón divino",
+      "ru": "Прощение грехов",
+      "ur": "مغفرت"
+    }
+  },
+  "16": {
+    "meaning": {
+      "ar": "الذي قهر كل شيء",
+      "de": "Der alles Bezwingende",
+      "fr": "Le Dominateur suprême",
+      "es": "El Dominador absoluto",
+      "ru": "Всепокоряющий",
+      "ur": "سب کو زیر کرنے والا"
+    },
+    "intention": {
+      "ar": "غلبة الهوى والعدو",
+      "de": "Überwindung des Egos und der Feinde",
+      "fr": "Maîtrise des passions et victoire sur l’adversité",
+      "es": "Dominio de las pasiones y victoria ante la adversidad",
+      "ru": "Победа над страстями и врагами",
+      "ur": "نفس اور دشمن پر قابو"
+    }
+  },
+  "17": {
+    "meaning": {
+      "ar": "كثير العطاء بلا مقابل",
+      "de": "Der freigebige Schenker",
+      "fr": "Le Grand Donateur",
+      "es": "El Dador generoso",
+      "ru": "Щедро Одаряющий",
+      "ur": "بے حساب عطا کرنے والا"
+    },
+    "intention": {
+      "ar": "العطايا المادية والروحية",
+      "de": "Materielle und geistige Gaben",
+      "fr": "Dons matériels et spirituels",
+      "es": "Dones materiales y espirituales",
+      "ru": "Духовные и земные дары",
+      "ur": "مادی و روحانی نعمتیں"
+    }
+  },
+  "18": {
+    "meaning": {
+      "ar": "الذي يرزق جميع خلقه",
+      "de": "Der Versorger aller Geschöpfe",
+      "fr": "Celui qui pourvoit à toute subsistance",
+      "es": "El Sustentador de toda criatura",
+      "ru": "Наделяющий уделом",
+      "ur": "سب کو رزق دینے والا"
+    },
+    "intention": {
+      "ar": "البركة في الرزق",
+      "de": "Segen im Lebensunterhalt",
+      "fr": "Bénédiction dans les ressources",
+      "es": "Bendición en el sustento",
+      "ru": "Благословение в пропитании",
+      "ur": "رزق میں برکت"
+    }
+  },
+  "19": {
+    "meaning": {
+      "ar": "الذي يفتح أبواب الخير",
+      "de": "Der die Türen zum Guten öffnet",
+      "fr": "Celui qui ouvre les portes du bien",
+      "es": "Quien abre las puertas del bien",
+      "ru": "Открывающий врата блага",
+      "ur": "بھلائی کے دروازے کھولنے والا"
+    },
+    "intention": {
+      "ar": "تيسير الصعاب والامتحانات",
+      "de": "Erleichterung bei Hürden und Prüfungen",
+      "fr": "Facilité dans les difficultés et les examens",
+      "es": "Facilidad en dificultades y exámenes",
+      "ru": "Облегчение трудностей и экзаменов",
+      "ur": "مشکلات اور امتحانات میں آسانی"
+    }
+  },
+  "20": {
+    "meaning": {
+      "ar": "الذي يعلم كل شيء",
+      "de": "Der Allwissende",
+      "fr": "L’Omniscient",
+      "es": "El Omnisciente",
+      "ru": "Всезнающий",
+      "ur": "سب کچھ جاننے والا"
+    },
+    "intention": {
+      "ar": "العلم والحكمة وقوة الحفظ",
+      "de": "Wissen, Weisheit und Gedächtnis",
+      "fr": "Savoir, sagesse et mémoire",
+      "es": "Conocimiento, sabiduría y memoria",
+      "ru": "Знание, мудрость и память",
+      "ur": "علم، حکمت اور یادداشت"
+    }
+  },
+  "21": {
+    "meaning": {
+      "ar": "الذي يقبض بحكمته",
+      "de": "Der nach Weisheit zurückhält",
+      "fr": "Celui qui retient selon Sa sagesse",
+      "es": "Quien restringe con sabiduría",
+      "ru": "Удерживающий по Своей мудрости",
+      "ur": "حکمت سے روکنے والا"
+    },
+    "intention": {
+      "ar": "الحماية من الظالمين",
+      "de": "Schutz vor Unterdrückern",
+      "fr": "Protection contre les oppresseurs",
+      "es": "Protección ante la opresión",
+      "ru": "Защита от притеснителей",
+      "ur": "ظالموں سے حفاظت"
+    }
+  },
+  "22": {
+    "meaning": {
+      "ar": "الذي يبسط الرزق",
+      "de": "Der Weite Schenkende",
+      "fr": "Celui qui accorde l’abondance",
+      "es": "Quien otorga abundancia",
+      "ru": "Дарующий простор",
+      "ur": "کشادگی دینے والا"
+    },
+    "intention": {
+      "ar": "السعة والفرح",
+      "de": "Auskommen und Freude",
+      "fr": "Aisance et joie",
+      "es": "Sustento y alegría",
+      "ru": "Достаток и радость",
+      "ur": "رزق اور خوشی"
+    }
+  },
+  "23": {
+    "meaning": {
+      "ar": "الذي يخفض من يشاء",
+      "de": "Der die Stellung senkt",
+      "fr": "Celui qui abaisse",
+      "es": "Quien rebaja",
+      "ru": "Принижающий",
+      "ur": "پست کرنے والا"
+    },
+    "intention": {
+      "ar": "دفع أذى الناس",
+      "de": "Schutz vor schädlichen Menschen",
+      "fr": "Protection contre la malveillance",
+      "es": "Protección de personas dañinas",
+      "ru": "Защита от чужого зла",
+      "ur": "لوگوں کے شر سے حفاظت"
+    }
+  },
+  "24": {
+    "meaning": {
+      "ar": "الذي يرفع من يشاء",
+      "de": "Der Emporhebende",
+      "fr": "Celui qui élève",
+      "es": "Quien eleva",
+      "ru": "Возвышающий",
+      "ur": "بلند کرنے والا"
+    },
+    "intention": {
+      "ar": "رفعة المنزلة",
+      "de": "Geistiger Aufstieg",
+      "fr": "Élévation spirituelle",
+      "es": "Elevación espiritual",
+      "ru": "Духовное возвышение",
+      "ur": "بلندیٔ مرتبہ"
+    }
+  },
+  "25": {
+    "meaning": {
+      "ar": "واهب العزة",
+      "de": "Der Ehre Schenkende",
+      "fr": "Celui qui honore",
+      "es": "Quien concede honor",
+      "ru": "Дарующий честь",
+      "ur": "عزت دینے والا"
+    },
+    "intention": {
+      "ar": "العزة والاحترام",
+      "de": "Ehre und Achtung",
+      "fr": "Honneur et respect",
+      "es": "Honor y respeto",
+      "ru": "Честь и уважение",
+      "ur": "عزت و احترام"
+    }
+  },
+  "26": {
+    "meaning": {
+      "ar": "الذي يذل من يشاء",
+      "de": "Der Erniedrigende",
+      "fr": "Celui qui humilie",
+      "es": "Quien humilla",
+      "ru": "Унижающий",
+      "ur": "ذلت دینے والا"
+    },
+    "intention": {
+      "ar": "إبطال كيد الأعداء",
+      "de": "Schutz vor feindlichen Plänen",
+      "fr": "Protection contre les complots",
+      "es": "Protección ante las intrigas",
+      "ru": "Защита от вражеских козней",
+      "ur": "دشمن کی چال سے حفاظت"
+    }
+  },
+  "27": {
+    "meaning": {
+      "ar": "الذي يسمع كل شيء",
+      "de": "Der Allhörende",
+      "fr": "Celui qui entend tout",
+      "es": "Quien todo lo oye",
+      "ru": "Всеслышащий",
+      "ur": "سب کچھ سننے والا"
+    },
+    "intention": {
+      "ar": "إجابة الدعاء",
+      "de": "Erhörung der Gebete",
+      "fr": "Exaucement des prières",
+      "es": "Respuesta a las súplicas",
+      "ru": "Принятие мольб",
+      "ur": "قبولیتِ دعا"
+    }
+  },
+  "28": {
+    "meaning": {
+      "ar": "الذي يرى كل شيء",
+      "de": "Der Allsehende",
+      "fr": "Celui qui voit tout",
+      "es": "Quien todo lo ve",
+      "ru": "Всевидящий",
+      "ur": "سب کچھ دیکھنے والا"
+    },
+    "intention": {
+      "ar": "البصيرة والوضوح",
+      "de": "Einsicht und Klarheit",
+      "fr": "Clairvoyance et lucidité",
+      "es": "Visión interior y claridad",
+      "ru": "Проницательность и ясность",
+      "ur": "بصیرت اور وضاحت"
+    }
+  },
+  "29": {
+    "meaning": {
+      "ar": "الذي يحكم بين عباده",
+      "de": "Der Richter",
+      "fr": "Le Juge suprême",
+      "es": "El Juez supremo",
+      "ru": "Верховный Судья",
+      "ur": "فیصلہ کرنے والا"
+    },
+    "intention": {
+      "ar": "الحكم بالعدل",
+      "de": "Gerechtes Urteil",
+      "fr": "Jugement équitable",
+      "es": "Juicio justo",
+      "ru": "Справедливый суд",
+      "ur": "انصاف پر مبنی فیصلہ"
+    }
+  },
+  "30": {
+    "meaning": {
+      "ar": "الكامل في عدله",
+      "de": "Der vollkommen Gerechte",
+      "fr": "Le Parfaitement Juste",
+      "es": "El Justo por excelencia",
+      "ru": "Абсолютно Справедливый",
+      "ur": "سراپا عدل"
+    },
+    "intention": {
+      "ar": "الإنصاف ورفع الظلم",
+      "de": "Gerechtigkeit und Ende des Unrechts",
+      "fr": "Équité et fin de l’injustice",
+      "es": "Equidad y fin de la injusticia",
+      "ru": "Справедливость и избавление от гнёта",
+      "ur": "انصاف اور ظلم کا خاتمہ"
+    }
+  },
+  "31": {
+    "meaning": {
+      "ar": "الرفيق بعباده العالم بالدقائق",
+      "de": "Der Feinfühlige und Gütige",
+      "fr": "Le Subtil, le Bienveillant",
+      "es": "El Sutil, el Bondadoso",
+      "ru": "Добрый, Ведающий тонкости",
+      "ur": "باریک بین اور مہربان"
+    },
+    "intention": {
+      "ar": "اللطف والفرج",
+      "de": "Gnade und Erleichterung",
+      "fr": "Grâce et soulagement",
+      "es": "Gracia y alivio",
+      "ru": "Милость и облегчение",
+      "ur": "لطف و آسانی"
+    }
+  },
+  "32": {
+    "meaning": {
+      "ar": "العالم بخفايا الأمور",
+      "de": "Der über alles unterrichtet ist",
+      "fr": "Celui qui connaît les secrets",
+      "es": "Quien conoce lo oculto",
+      "ru": "Всеведущий",
+      "ur": "ہر بات سے باخبر"
+    },
+    "intention": {
+      "ar": "معرفة الحقائق",
+      "de": "Erkenntnis verborgener Wahrheiten",
+      "fr": "Compréhension des réalités cachées",
+      "es": "Comprensión de la verdad",
+      "ru": "Понимание скрытой истины",
+      "ur": "حقائق کی پہچان"
+    }
+  },
+  "33": {
+    "meaning": {
+      "ar": "الذي لا يعجل بالعقوبة",
+      "de": "Der Nachsichtige",
+      "fr": "Le Très Clément",
+      "es": "El Indulgente",
+      "ru": "Сдержанный, Снисходительный",
+      "ur": "بڑا بردبار"
+    },
+    "intention": {
+      "ar": "كظم الغيظ والسكينة",
+      "de": "Beherrschung des Zorns und Ruhe",
+      "fr": "Maîtrise de la colère et sérénité",
+      "es": "Control de la ira y calma",
+      "ru": "Сдерживание гнева и спокойствие",
+      "ur": "غصے پر قابو اور سکون"
+    }
+  },
+  "34": {
+    "meaning": {
+      "ar": "صاحب العظمة المطلقة",
+      "de": "Der Gewaltige",
+      "fr": "L’Immense",
+      "es": "El Magnífico",
+      "ru": "Великий",
+      "ur": "عظمت والا"
+    },
+    "intention": {
+      "ar": "رفعة الخلق والاحترام",
+      "de": "Edler Charakter und Achtung",
+      "fr": "Noblesse de caractère et respect",
+      "es": "Nobleza de carácter y respeto",
+      "ru": "Благородство и уважение",
+      "ur": "بلند کردار اور احترام"
+    }
+  },
+  "35": {
+    "meaning": {
+      "ar": "واسع المغفرة",
+      "de": "Der Allvergebende",
+      "fr": "Le Grand Pardonneur",
+      "es": "El Perdonador",
+      "ru": "Всепрощающий",
+      "ur": "بہت بخشنے والا"
+    },
+    "intention": {
+      "ar": "العفو والسكينة",
+      "de": "Vergebung und Seelenfrieden",
+      "fr": "Pardon et paix intérieure",
+      "es": "Perdón y paz interior",
+      "ru": "Прощение и душевный мир",
+      "ur": "بخشش اور سکون"
+    }
+  },
+  "36": {
+    "meaning": {
+      "ar": "الذي يجزي على القليل كثيرا",
+      "de": "Der reichlich Vergeltende",
+      "fr": "Celui qui récompense généreusement",
+      "es": "Quien recompensa generosamente",
+      "ru": "Щедро Вознаграждающий",
+      "ur": "بڑھ کر قدر فرمانے والا"
+    },
+    "intention": {
+      "ar": "زيادة النعم والشكر",
+      "de": "Mehr Segen und Dankbarkeit",
+      "fr": "Bienfaits et gratitude",
+      "es": "Bendiciones y gratitud",
+      "ru": "Блага и благодарность",
+      "ur": "نعمتیں اور شکر"
+    }
+  },
+  "37": {
+    "meaning": {
+      "ar": "المتعالي فوق كل شيء",
+      "de": "Der Allerhöchste",
+      "fr": "Le Très-Haut",
+      "es": "El Altísimo",
+      "ru": "Всевышний",
+      "ur": "سب سے بلند"
+    },
+    "intention": {
+      "ar": "الرفعة والتوفيق",
+      "de": "Erhebung und Erfolg",
+      "fr": "Élévation et réussite",
+      "es": "Elevación y éxito",
+      "ru": "Возвышение и успех",
+      "ur": "بلندی اور کامیابی"
+    }
+  },
+  "38": {
+    "meaning": {
+      "ar": "الذي لا أكبر منه",
+      "de": "Der Allergrößte",
+      "fr": "Le Très Grand",
+      "es": "El Más Grande",
+      "ru": "Величайший",
+      "ur": "سب سے بڑا"
+    },
+    "intention": {
+      "ar": "العزة والتقدير",
+      "de": "Ehre und Wertschätzung",
+      "fr": "Honneur et estime",
+      "es": "Honor y estima",
+      "ru": "Почёт и уважение",
+      "ur": "عزت اور وقار"
+    }
+  },
+  "39": {
+    "meaning": {
+      "ar": "الحافظ لكل شيء",
+      "de": "Der Bewahrer",
+      "fr": "Le Préservateur",
+      "es": "El Protector",
+      "ru": "Хранитель",
+      "ur": "نگہبانی کرنے والا"
+    },
+    "intention": {
+      "ar": "الحفظ من الأخطار والمصائب",
+      "de": "Schutz vor Gefahr und Unglück",
+      "fr": "Protection contre les dangers et les malheurs",
+      "es": "Protección ante peligros y desgracias",
+      "ru": "Защита от опасностей и бед",
+      "ur": "خطرات اور آفات سے حفاظت"
+    }
+  },
+  "40": {
+    "meaning": {
+      "ar": "الذي يوصل القوت إلى خلقه",
+      "de": "Der Ernährer",
+      "fr": "Celui qui nourrit Ses créatures",
+      "es": "Quien alimenta a Sus criaturas",
+      "ru": "Питающий творения",
+      "ur": "روزی پہنچانے والا"
+    },
+    "intention": {
+      "ar": "الصحة وقضاء الحاجات",
+      "de": "Gesundheit und das Nötigste",
+      "fr": "Santé et besoins essentiels",
+      "es": "Salud y necesidades básicas",
+      "ru": "Здоровье и всё необходимое",
+      "ur": "صحت اور ضروریات کی تکمیل"
+    }
+  },
+  "41": {
+    "meaning": {
+      "ar": "الكافي والمحاسب",
+      "de": "Der Abrechnende, der genügt",
+      "fr": "Celui qui tient les comptes et suffit",
+      "es": "Quien pide cuentas y basta",
+      "ru": "Ведущий счёт, Достаточный",
+      "ur": "حساب لینے والا، کفایت کرنے والا"
+    },
+    "intention": {
+      "ar": "الكفاية والطمأنينة",
+      "de": "Genügsamkeit und Ruhe",
+      "fr": "Suffisance et sérénité",
+      "es": "Suficiencia y calma",
+      "ru": "Достаток и покой",
+      "ur": "کفایت اور سکون"
+    }
+  },
+  "42": {
+    "meaning": {
+      "ar": "صاحب الجلال",
+      "de": "Der Majestätische",
+      "fr": "Le Majestueux",
+      "es": "El Majestuoso",
+      "ru": "Величественный",
+      "ur": "جلال والا"
+    },
+    "intention": {
+      "ar": "الهيبة والكرامة",
+      "de": "Würde und Ansehen",
+      "fr": "Dignité et prestige",
+      "es": "Dignidad y respeto",
+      "ru": "Величие и достоинство",
+      "ur": "وقار اور عزت"
+    }
+  },
+  "43": {
+    "meaning": {
+      "ar": "كثير الجود والعطاء",
+      "de": "Der Großzügige",
+      "fr": "Le Très Généreux",
+      "es": "El Generoso",
+      "ru": "Щедрый",
+      "ur": "بڑا کریم"
+    },
+    "intention": {
+      "ar": "الكرم والوفرة",
+      "de": "Großmut und Fülle",
+      "fr": "Générosité et abondance",
+      "es": "Generosidad y abundancia",
+      "ru": "Щедрость и изобилие",
+      "ur": "سخاوت اور فراوانی"
+    }
+  },
+  "44": {
+    "meaning": {
+      "ar": "المطلع على كل شيء",
+      "de": "Der Wachende",
+      "fr": "Celui qui veille sur tout",
+      "es": "Quien todo lo vigila",
+      "ru": "Наблюдающий",
+      "ur": "ہر چیز پر نظر رکھنے والا"
+    },
+    "intention": {
+      "ar": "الوقاية من الغفلة والخطر",
+      "de": "Schutz vor Nachlässigkeit und Gefahr",
+      "fr": "Vigilance et protection",
+      "es": "Atención y protección",
+      "ru": "Защита от беспечности и опасности",
+      "ur": "غفلت اور خطرے سے بچاؤ"
+    }
+  },
+  "45": {
+    "meaning": {
+      "ar": "الذي يجيب الدعاء",
+      "de": "Der Gebete Erhörende",
+      "fr": "Celui qui exauce",
+      "es": "Quien responde a las súplicas",
+      "ru": "Отвечающий на мольбы",
+      "ur": "دعا قبول کرنے والا"
+    },
+    "intention": {
+      "ar": "قبول الدعاء",
+      "de": "Erhörung der Bitten",
+      "fr": "Exaucement des invocations",
+      "es": "Aceptación de las súplicas",
+      "ru": "Принятие молитв",
+      "ur": "قبولیتِ دعا"
+    }
+  },
+  "46": {
+    "meaning": {
+      "ar": "المحيط بكل شيء",
+      "de": "Der Allumfassende",
+      "fr": "Celui qui embrasse toute chose",
+      "es": "Quien todo lo abarca",
+      "ru": "Всеобъемлющий",
+      "ur": "ہر چیز کو محیط"
+    },
+    "intention": {
+      "ar": "السعة والصحة والرزق",
+      "de": "Weite, Gesundheit und Versorgung",
+      "fr": "Ouverture, santé et subsistance",
+      "es": "Amplitud, salud y sustento",
+      "ru": "Возможности, здоровье и достаток",
+      "ur": "کشادگی، صحت اور رزق"
+    }
+  },
+  "47": {
+    "meaning": {
+      "ar": "الكامل الحكمة",
+      "de": "Der Allweise",
+      "fr": "Le Sage par excellence",
+      "es": "El Sabio por excelencia",
+      "ru": "Премудрый",
+      "ur": "کامل حکمت والا"
+    },
+    "intention": {
+      "ar": "الحكمة وسداد الرأي",
+      "de": "Weisheit und gutes Urteil",
+      "fr": "Sagesse et discernement",
+      "es": "Sabiduría y buen juicio",
+      "ru": "Мудрость и верное суждение",
+      "ur": "حکمت اور درست رائے"
+    }
+  },
+  "48": {
+    "meaning": {
+      "ar": "المحب لعباده",
+      "de": "Der Liebevolle",
+      "fr": "Le Très Aimant",
+      "es": "El Amoroso",
+      "ru": "Любящий",
+      "ur": "محبت فرمانے والا"
+    },
+    "intention": {
+      "ar": "المحبة والوئام",
+      "de": "Liebe und Eintracht",
+      "fr": "Amour et harmonie",
+      "es": "Amor y armonía",
+      "ru": "Любовь и согласие",
+      "ur": "محبت اور اتفاق"
+    }
+  },
+  "49": {
+    "meaning": {
+      "ar": "صاحب المجد والشرف",
+      "de": "Der Ruhmreiche",
+      "fr": "Le Très Glorieux",
+      "es": "El Glorioso",
+      "ru": "Преславный",
+      "ur": "بزرگی والا"
+    },
+    "intention": {
+      "ar": "الشرف والكرامة",
+      "de": "Ehre und Würde",
+      "fr": "Honneur et dignité",
+      "es": "Honor y dignidad",
+      "ru": "Честь и достоинство",
+      "ur": "عزت و شرف"
+    }
+  },
+  "50": {
+    "meaning": {
+      "ar": "الذي يبعث الموتى",
+      "de": "Der Auferweckende",
+      "fr": "Celui qui ressuscite",
+      "es": "Quien resucita a los muertos",
+      "ru": "Воскрешающий",
+      "ur": "دوبارہ اٹھانے والا"
+    },
+    "intention": {
+      "ar": "تجديد العزيمة والهمة",
+      "de": "Neue Entschlossenheit und Tatkraft",
+      "fr": "Renouveau de la volonté et de l’élan spirituel",
+      "es": "Renovación de la voluntad y el ánimo",
+      "ru": "Обновление решимости и духовных сил",
+      "ur": "عزم اور ہمت کی تجدید"
+    }
+  },
+  "51": {
+    "meaning": {
+      "ar": "الشاهد على كل شيء",
+      "de": "Der Zeuge über alles",
+      "fr": "Le Témoin de toute chose",
+      "es": "El Testigo de todo",
+      "ru": "Свидетель всего",
+      "ur": "ہر چیز پر گواہ"
+    },
+    "intention": {
+      "ar": "الشهادة بالحق والهداية",
+      "de": "Wahres Zeugnis und Führung",
+      "fr": "Témoignage véridique et guidance",
+      "es": "Testimonio veraz y guía",
+      "ru": "Правдивое свидетельство и наставление",
+      "ur": "سچی گواہی اور ہدایت"
+    }
+  },
+  "52": {
+    "meaning": {
+      "ar": "الثابت الذي لا شك فيه",
+      "de": "Die absolute Wahrheit",
+      "fr": "La Vérité absolue",
+      "es": "La Verdad absoluta",
+      "ru": "Истинный",
+      "ur": "برحق ہستی"
+    },
+    "intention": {
+      "ar": "الثبات على الحق",
+      "de": "Standhaftigkeit in der Wahrheit",
+      "fr": "Constance dans la vérité",
+      "es": "Firmeza en la verdad",
+      "ru": "Стойкость в истине",
+      "ur": "حق پر ثابت قدمی"
+    }
+  },
+  "53": {
+    "meaning": {
+      "ar": "الذي توكل إليه الأمور",
+      "de": "Der Sachwalter",
+      "fr": "Celui à qui l’on confie ses affaires",
+      "es": "Aquel a quien se confían los asuntos",
+      "ru": "Попечитель",
+      "ur": "جس پر بھروسا کیا جائے"
+    },
+    "intention": {
+      "ar": "التوكل على الله",
+      "de": "Vertrauen auf Allah",
+      "fr": "Confiance en Allah",
+      "es": "Confianza en Alá",
+      "ru": "Упование на Аллаха",
+      "ur": "اللہ پر توکل"
+    }
+  },
+  "54": {
+    "meaning": {
+      "ar": "صاحب القوة التامة",
+      "de": "Der Starke",
+      "fr": "Le Très Fort",
+      "es": "El Fuerte",
+      "ru": "Всесильный",
+      "ur": "کامل قوت والا"
+    },
+    "intention": {
+      "ar": "قوة البدن والروح",
+      "de": "Körperliche und geistige Kraft",
+      "fr": "Force physique et spirituelle",
+      "es": "Fuerza física y espiritual",
+      "ru": "Телесная и духовная сила",
+      "ur": "جسمانی و روحانی قوت"
+    }
+  },
+  "55": {
+    "meaning": {
+      "ar": "شديد القوة لا يضعف",
+      "de": "Der Unerschütterliche",
+      "fr": "L’Inébranlable",
+      "es": "El Firme",
+      "ru": "Несокрушимый",
+      "ur": "انتہائی مضبوط"
+    },
+    "intention": {
+      "ar": "الثبات وقوة الإرادة",
+      "de": "Ausdauer und Willenskraft",
+      "fr": "Persévérance et volonté",
+      "es": "Perseverancia y voluntad",
+      "ru": "Стойкость и сила воли",
+      "ur": "استقامت اور قوتِ ارادی"
+    }
+  },
+  "56": {
+    "meaning": {
+      "ar": "الناصر والحافظ لأوليائه",
+      "de": "Der schützende Freund",
+      "fr": "L’Ami protecteur",
+      "es": "El Amigo protector",
+      "ru": "Покровитель",
+      "ur": "حامی و مددگار"
+    },
+    "intention": {
+      "ar": "الولاية والنصرة",
+      "de": "Göttliche Nähe und Hilfe",
+      "fr": "Proximité et aide divines",
+      "es": "Cercanía y ayuda divinas",
+      "ru": "Близость и помощь Аллаха",
+      "ur": "اللہ کی دوستی اور مدد"
+    }
+  },
+  "57": {
+    "meaning": {
+      "ar": "المستحق لكل حمد",
+      "de": "Der Lobenswerte",
+      "fr": "Le Digne de louange",
+      "es": "El Digno de alabanza",
+      "ru": "Достохвальный",
+      "ur": "ہر تعریف کے لائق"
+    },
+    "intention": {
+      "ar": "الشكر وحسن الثناء",
+      "de": "Dank und Lobpreis",
+      "fr": "Gratitude et louange",
+      "es": "Gratitud y alabanza",
+      "ru": "Благодарность и хвала",
+      "ur": "شکر اور حمد"
+    }
+  },
+  "58": {
+    "meaning": {
+      "ar": "الذي أحصى كل شيء",
+      "de": "Der alles erfasst und zählt",
+      "fr": "Celui qui dénombre toute chose",
+      "es": "Quien lleva la cuenta de todo",
+      "ru": "Всё Исчисляющий",
+      "ur": "ہر چیز کا شمار رکھنے والا"
+    },
+    "intention": {
+      "ar": "التركيز واليقظة",
+      "de": "Konzentration und Achtsamkeit",
+      "fr": "Concentration et attention",
+      "es": "Concentración y atención",
+      "ru": "Сосредоточенность и внимание",
+      "ur": "توجہ اور بیداری"
+    }
+  },
+  "59": {
+    "meaning": {
+      "ar": "الذي يبدأ الخلق",
+      "de": "Der die Schöpfung beginnt",
+      "fr": "Celui qui crée à l’origine",
+      "es": "Quien origina la creación",
+      "ru": "Начинающий творение",
+      "ur": "پہلی بار پیدا کرنے والا"
+    },
+    "intention": {
+      "ar": "البركة في البدايات",
+      "de": "Segen für neue Vorhaben",
+      "fr": "Bénédiction des nouveaux départs",
+      "es": "Bendición de nuevos comienzos",
+      "ru": "Благословение начинаний",
+      "ur": "نئے کام میں برکت"
+    }
+  },
+  "60": {
+    "meaning": {
+      "ar": "الذي يعيد الخلق",
+      "de": "Der die Schöpfung erneuert",
+      "fr": "Celui qui redonne existence",
+      "es": "Quien vuelve a crear",
+      "ru": "Воссоздающий",
+      "ur": "دوبارہ پیدا کرنے والا"
+    },
+    "intention": {
+      "ar": "عودة المفقود والغائب",
+      "de": "Rückkehr des Verlorenen",
+      "fr": "Retour de ce qui est perdu",
+      "es": "Retorno de lo perdido",
+      "ru": "Возвращение утраченного",
+      "ur": "گم شدہ چیز کی واپسی"
+    }
+  },
+  "61": {
+    "meaning": {
+      "ar": "واهب الحياة",
+      "de": "Der Lebensspender",
+      "fr": "Celui qui donne la vie",
+      "es": "Quien da la vida",
+      "ru": "Дарующий жизнь",
+      "ur": "زندگی دینے والا"
+    },
+    "intention": {
+      "ar": "حياة القلب والروح",
+      "de": "Belebung von Herz und Geist",
+      "fr": "Vitalité du cœur et de l’âme",
+      "es": "Vitalidad del corazón y el alma",
+      "ru": "Оживление сердца и души",
+      "ur": "دل اور روح کی تازگی"
+    }
+  },
+  "62": {
+    "meaning": {
+      "ar": "الذي يقدر الموت",
+      "de": "Der den Tod bestimmt",
+      "fr": "Celui qui donne la mort",
+      "es": "Quien decreta la muerte",
+      "ru": "Умерщвляющий",
+      "ur": "موت دینے والا"
+    },
+    "intention": {
+      "ar": "تهذيب النفس والشهوات",
+      "de": "Beherrschung schädlicher Wünsche",
+      "fr": "Maîtrise des désirs nuisibles",
+      "es": "Dominio de deseos dañinos",
+      "ru": "Обуздание страстей",
+      "ur": "نفس اور خواہشات پر قابو"
+    }
+  },
+  "63": {
+    "meaning": {
+      "ar": "الحي الذي لا يموت",
+      "de": "Der Ewiglebende",
+      "fr": "Le Vivant éternel",
+      "es": "El Siempre Vivo",
+      "ru": "Вечно Живой",
+      "ur": "ہمیشہ زندہ"
+    },
+    "intention": {
+      "ar": "طول العمر والصحة",
+      "de": "Langes Leben und Gesundheit",
+      "fr": "Longévité et santé",
+      "es": "Larga vida y salud",
+      "ru": "Долголетие и здоровье",
+      "ur": "لمبی عمر اور صحت"
+    }
+  },
+  "64": {
+    "meaning": {
+      "ar": "القائم بنفسه المقيم لغيره",
+      "de": "Der aus sich besteht und alles erhält",
+      "fr": "Celui qui subsiste par Lui-même et soutient tout",
+      "es": "Quien subsiste por Sí mismo y sostiene todo",
+      "ru": "Самосущий, поддерживающий всё",
+      "ur": "خود قائم اور سب کو قائم رکھنے والا"
+    },
+    "intention": {
+      "ar": "الاستقرار وصلاح الأمور",
+      "de": "Halt und Beständigkeit",
+      "fr": "Stabilité et soutien",
+      "es": "Estabilidad y apoyo",
+      "ru": "Устойчивость и поддержка",
+      "ur": "استحکام اور بہتری"
+    }
+  },
+  "65": {
+    "meaning": {
+      "ar": "الذي لا يفوته شيء",
+      "de": "Der alles findet",
+      "fr": "Celui à qui rien n’échappe",
+      "es": "Aquel a quien nada escapa",
+      "ru": "Находящий всё",
+      "ur": "جس سے کچھ اوجھل نہیں"
+    },
+    "intention": {
+      "ar": "العثور على المفقود والغنى",
+      "de": "Wiederfinden und Fülle",
+      "fr": "Retrouvailles et richesse",
+      "es": "Recuperar lo perdido y hallar abundancia",
+      "ru": "Обретение потерянного и достаток",
+      "ur": "گم شدہ چیز کا ملنا اور فراخی"
+    }
+  },
+  "66": {
+    "meaning": {
+      "ar": "ذو الشرف والمجد",
+      "de": "Der Edle",
+      "fr": "Le Noble",
+      "es": "El Noble",
+      "ru": "Благородный",
+      "ur": "شرف و عظمت والا"
+    },
+    "intention": {
+      "ar": "مكارم الأخلاق والعزة",
+      "de": "Edler Charakter und Ehre",
+      "fr": "Noblesse de caractère et honneur",
+      "es": "Nobleza de carácter y honor",
+      "ru": "Высокая нравственность и честь",
+      "ur": "حسن اخلاق اور عزت"
+    }
+  },
+  "67": {
+    "meaning": {
+      "ar": "الواحد بلا شريك",
+      "de": "Der Eine ohne Teilhaber",
+      "fr": "L’Unique, sans associé",
+      "es": "El Único, sin asociado",
+      "ru": "Единственный, без сотоварищей",
+      "ur": "یکتا اور بے شریک"
+    },
+    "intention": {
+      "ar": "الإيمان والوحدة والإخلاص",
+      "de": "Glaube, Einheit und Aufrichtigkeit",
+      "fr": "Foi, unité et sincérité",
+      "es": "Fe, unidad y sinceridad",
+      "ru": "Вера, единство и искренность",
+      "ur": "ایمان، اتحاد اور اخلاص"
+    }
+  },
+  "68": {
+    "meaning": {
+      "ar": "الغني الذي يفتقر إليه الجميع",
+      "de": "Der Unabhängige, den alle brauchen",
+      "fr": "Celui dont tous dépendent",
+      "es": "Aquel de quien todos dependen",
+      "ru": "Самодостаточный, в Ком нуждаются все",
+      "ur": "بے نیاز جس کے سب محتاج ہیں"
+    },
+    "intention": {
+      "ar": "الاستغناء بالله",
+      "de": "Genüge in Allah",
+      "fr": "Se suffire d’Allah",
+      "es": "Depender solo de Alá",
+      "ru": "Нуждаться лишь в Аллахе",
+      "ur": "اللہ کے سوا سب سے بے نیازی"
+    }
+  },
+  "69": {
+    "meaning": {
+      "ar": "القادر على كل شيء",
+      "de": "Der Allmächtige",
+      "fr": "Le Tout-Puissant",
+      "es": "El Todopoderoso",
+      "ru": "Всемогущий",
+      "ur": "ہر چیز پر قادر"
+    },
+    "intention": {
+      "ar": "القدرة على الصعاب",
+      "de": "Kraft für schwierige Aufgaben",
+      "fr": "Force face aux difficultés",
+      "es": "Fuerza ante las dificultades",
+      "ru": "Силы для трудных дел",
+      "ur": "مشکل کام کی ہمت"
+    }
+  },
+  "70": {
+    "meaning": {
+      "ar": "صاحب القدرة النافذة",
+      "de": "Der über alles Macht besitzt",
+      "fr": "Le Détenteur de toute puissance",
+      "es": "Quien tiene pleno poder",
+      "ru": "Всевластный",
+      "ur": "کامل اقتدار والا"
+    },
+    "intention": {
+      "ar": "حسن التدبير والنجاح",
+      "de": "Geschick und Erfolg",
+      "fr": "Maîtrise et réussite",
+      "es": "Dominio y éxito",
+      "ru": "Умение вести дела и успех",
+      "ur": "معاملات میں مہارت اور کامیابی"
+    }
+  },
+  "71": {
+    "meaning": {
+      "ar": "الذي يقدم من يشاء",
+      "de": "Der voranbringt",
+      "fr": "Celui qui fait avancer",
+      "es": "Quien hace avanzar",
+      "ru": "Выдвигающий вперёд",
+      "ur": "آگے بڑھانے والا"
+    },
+    "intention": {
+      "ar": "السبق في الخير",
+      "de": "Fortschritt im Guten",
+      "fr": "Progrès dans le bien",
+      "es": "Progreso en el bien",
+      "ru": "Преуспевание в добре",
+      "ur": "نیکی میں سبقت"
+    }
+  },
+  "72": {
+    "meaning": {
+      "ar": "الذي يؤخر ما يشاء",
+      "de": "Der aufschiebt",
+      "fr": "Celui qui diffère",
+      "es": "Quien posterga",
+      "ru": "Отсрочивающий",
+      "ur": "پیچھے رکھنے والا"
+    },
+    "intention": {
+      "ar": "دفع الشر وتأخير الضرر",
+      "de": "Schutz vor Unheil",
+      "fr": "Protection contre le mal",
+      "es": "Protección contra el mal",
+      "ru": "Защита от зла",
+      "ur": "شر سے حفاظت"
+    }
+  },
+  "73": {
+    "meaning": {
+      "ar": "الأول بلا بداية",
+      "de": "Der Erste ohne Anfang",
+      "fr": "Le Premier sans commencement",
+      "es": "El Primero sin principio",
+      "ru": "Первый, без начала",
+      "ur": "بے ابتدا اوّل"
+    },
+    "intention": {
+      "ar": "بركة البدايات",
+      "de": "Segen für den Anfang",
+      "fr": "Bénédiction des débuts",
+      "es": "Bendición al comenzar",
+      "ru": "Благословение в начале дел",
+      "ur": "آغاز میں برکت"
+    }
+  },
+  "74": {
+    "meaning": {
+      "ar": "الآخر بلا نهاية",
+      "de": "Der Letzte ohne Ende",
+      "fr": "Le Dernier sans fin",
+      "es": "El Último sin fin",
+      "ru": "Последний, без конца",
+      "ur": "بے انتہا آخر"
+    },
+    "intention": {
+      "ar": "حسن الخاتمة",
+      "de": "Ein gesegnetes Lebensende",
+      "fr": "Une fin de vie bénie",
+      "es": "Un buen final de la vida",
+      "ru": "Благой исход жизни",
+      "ur": "حسنِ خاتمہ"
+    }
+  },
+  "75": {
+    "meaning": {
+      "ar": "الظاهر بآياته",
+      "de": "Der Offenbare",
+      "fr": "Le Manifeste",
+      "es": "El Manifiesto",
+      "ru": "Явный",
+      "ur": "اپنی نشانیوں سے ظاہر"
+    },
+    "intention": {
+      "ar": "ظهور الحق والوضوح",
+      "de": "Wahrheit und Klarheit",
+      "fr": "Vérité et clarté",
+      "es": "Verdad y claridad",
+      "ru": "Истина и ясность",
+      "ur": "حق کی وضاحت"
+    }
+  },
+  "76": {
+    "meaning": {
+      "ar": "المحتجب عن الأبصار",
+      "de": "Der Verborgene",
+      "fr": "Le Caché",
+      "es": "El Oculto",
+      "ru": "Сокровенный",
+      "ur": "نگاہوں سے پوشیدہ"
+    },
+    "intention": {
+      "ar": "صفاء الباطن والسلام",
+      "de": "Innere Reinheit und Frieden",
+      "fr": "Pureté intérieure et paix",
+      "es": "Pureza interior y paz",
+      "ru": "Чистота души и мир",
+      "ur": "باطنی پاکیزگی اور سکون"
+    }
+  },
+  "77": {
+    "meaning": {
+      "ar": "مدبر شؤون الخلق",
+      "de": "Der alles lenkt",
+      "fr": "Celui qui gouverne tout",
+      "es": "Quien gobierna todo",
+      "ru": "Правящий всем",
+      "ur": "سب کا انتظام فرمانے والا"
+    },
+    "intention": {
+      "ar": "الحكمة في القيادة",
+      "de": "Weise Führung",
+      "fr": "Sagesse dans la direction",
+      "es": "Sabiduría al dirigir",
+      "ru": "Мудрое руководство",
+      "ur": "دانش مندانہ قیادت"
+    }
+  },
+  "78": {
+    "meaning": {
+      "ar": "المتعالي عن كل نقص",
+      "de": "Der Hocherhabene",
+      "fr": "Le Très Exalté",
+      "es": "El Excelso",
+      "ru": "Превознесённый",
+      "ur": "نہایت بلند و برتر"
+    },
+    "intention": {
+      "ar": "علو المنزلة الروحية",
+      "de": "Geistige Erhebung",
+      "fr": "Élévation spirituelle",
+      "es": "Elevación espiritual",
+      "ru": "Духовное возвышение",
+      "ur": "روحانی بلندی"
+    }
+  },
+  "79": {
+    "meaning": {
+      "ar": "الواسع الإحسان",
+      "de": "Der unendlich Gütige",
+      "fr": "La Source de bonté",
+      "es": "La Fuente de bondad",
+      "ru": "Благостный",
+      "ur": "بہت احسان کرنے والا"
+    },
+    "intention": {
+      "ar": "الخير والحماية",
+      "de": "Güte und Schutz",
+      "fr": "Bonté et protection",
+      "es": "Bondad y protección",
+      "ru": "Добро и защита",
+      "ur": "بھلائی اور حفاظت"
+    }
+  },
+  "80": {
+    "meaning": {
+      "ar": "الذي يقبل التوبة مرارا",
+      "de": "Der Reue annimmt",
+      "fr": "Celui qui accueille le repentir",
+      "es": "Quien acepta el arrepentimiento",
+      "ru": "Принимающий покаяние",
+      "ur": "توبہ قبول کرنے والا"
+    },
+    "intention": {
+      "ar": "قبول التوبة الصادقة",
+      "de": "Annahme aufrichtiger Reue",
+      "fr": "Acceptation du repentir sincère",
+      "es": "Aceptación del arrepentimiento sincero",
+      "ru": "Принятие искреннего покаяния",
+      "ur": "سچی توبہ کی قبولیت"
+    }
+  },
+  "81": {
+    "meaning": {
+      "ar": "الذي يجازي الظالمين بالعدل",
+      "de": "Der Unrecht gerecht vergilt",
+      "fr": "Celui qui rétribue les injustes",
+      "es": "Quien retribuye la injusticia",
+      "ru": "Справедливо Воздающий за зло",
+      "ur": "ظالموں کو سزا دینے والا"
+    },
+    "intention": {
+      "ar": "الإنصاف من الظلم",
+      "de": "Gerechtigkeit bei Unterdrückung",
+      "fr": "Justice face à l’oppression",
+      "es": "Justicia ante la opresión",
+      "ru": "Справедливость при притеснении",
+      "ur": "ظلم کے مقابلے میں انصاف"
+    }
+  },
+  "82": {
+    "meaning": {
+      "ar": "الذي يمحو الذنوب",
+      "de": "Der Sünden tilgt",
+      "fr": "Celui qui efface les péchés",
+      "es": "Quien borra los pecados",
+      "ru": "Стирающий грехи",
+      "ur": "گناہ مٹانے والا"
+    },
+    "intention": {
+      "ar": "العفو ونقاء القلب",
+      "de": "Vergebung und Reinheit des Herzens",
+      "fr": "Pardon et pureté du cœur",
+      "es": "Perdón y pureza de corazón",
+      "ru": "Прощение и чистота сердца",
+      "ur": "معافی اور دل کی پاکی"
+    }
+  },
+  "83": {
+    "meaning": {
+      "ar": "الشديد الرأفة بعباده",
+      "de": "Der Mitfühlende",
+      "fr": "Le Très Compatissant",
+      "es": "El Compasivo",
+      "ru": "Сострадательный",
+      "ur": "نہایت شفیق"
+    },
+    "intention": {
+      "ar": "الرأفة والرحمة",
+      "de": "Güte und Erbarmen",
+      "fr": "Tendresse et miséricorde",
+      "es": "Ternura y misericordia",
+      "ru": "Сострадание и милость",
+      "ur": "شفقت اور رحمت"
+    }
+  },
+  "84": {
+    "meaning": {
+      "ar": "مالك السلطان كله",
+      "de": "Der Eigentümer aller Herrschaft",
+      "fr": "Le Maître de toute souveraineté",
+      "es": "El Dueño de toda soberanía",
+      "ru": "Владыка всей власти",
+      "ur": "تمام بادشاہی کا مالک"
+    },
+    "intention": {
+      "ar": "الاستقرار ودوام الرزق",
+      "de": "Beständigkeit und Versorgung",
+      "fr": "Stabilité et subsistance durable",
+      "es": "Estabilidad y sustento duradero",
+      "ru": "Устойчивость и постоянный удел",
+      "ur": "استحکام اور مستقل رزق"
+    }
+  },
+  "85": {
+    "meaning": {
+      "ar": "صاحب العظمة والكرم",
+      "de": "Der Herr der Majestät und Freigebigkeit",
+      "fr": "Le Seigneur de majesté et de générosité",
+      "es": "El Señor de majestad y generosidad",
+      "ru": "Обладатель величия и щедрости",
+      "ur": "جلال اور کرم والا"
+    },
+    "intention": {
+      "ar": "فيض الكرم الإلهي",
+      "de": "Göttliche Großzügigkeit",
+      "fr": "Générosité divine",
+      "es": "Generosidad divina",
+      "ru": "Божественная щедрость",
+      "ur": "اللہ کا فضل و کرم"
+    }
+  },
+  "86": {
+    "meaning": {
+      "ar": "الذي يقيم العدل",
+      "de": "Der Gerechtigkeit schafft",
+      "fr": "Celui qui établit la justice",
+      "es": "Quien establece la justicia",
+      "ru": "Устанавливающий справедливость",
+      "ur": "عدل قائم کرنے والا"
+    },
+    "intention": {
+      "ar": "الإنصاف والتوازن والوئام",
+      "de": "Fairness, Ausgleich und Eintracht",
+      "fr": "Équité, équilibre et harmonie",
+      "es": "Equidad, equilibrio y armonía",
+      "ru": "Согласие и равновесие",
+      "ur": "انصاف، توازن اور اتفاق"
+    }
+  },
+  "87": {
+    "meaning": {
+      "ar": "الذي يجمع الخلائق",
+      "de": "Der Versammelnde",
+      "fr": "Celui qui rassemble",
+      "es": "Quien reúne a las criaturas",
+      "ru": "Собирающий",
+      "ur": "جمع کرنے والا"
+    },
+    "intention": {
+      "ar": "ائتلاف القلوب وجمع الشمل",
+      "de": "Einheit der Herzen und Wiedervereinigung",
+      "fr": "Union des cœurs et retrouvailles",
+      "es": "Unión de corazones y reencuentro",
+      "ru": "Единство сердец и воссоединение",
+      "ur": "دلوں کا ملاپ اور یکجائی"
+    }
+  },
+  "88": {
+    "meaning": {
+      "ar": "المستغني عن كل شيء",
+      "de": "Der Unabhängige",
+      "fr": "Celui qui se suffit à Lui-même",
+      "es": "El Autosuficiente",
+      "ru": "Ни в чём не нуждающийся",
+      "ur": "سب سے بے نیاز"
+    },
+    "intention": {
+      "ar": "غنى النفس والكفاية",
+      "de": "Innerer Reichtum und Genügsamkeit",
+      "fr": "Richesse intérieure et contentement",
+      "es": "Riqueza interior y satisfacción",
+      "ru": "Богатство души и довольство",
+      "ur": "دل کی دولت اور قناعت"
+    }
+  },
+  "89": {
+    "meaning": {
+      "ar": "الذي يغني من يشاء",
+      "de": "Der reich macht",
+      "fr": "Celui qui enrichit",
+      "es": "Quien enriquece",
+      "ru": "Обогащающий",
+      "ur": "مال دار کرنے والا"
+    },
+    "intention": {
+      "ar": "رفع الفقر والغنى",
+      "de": "Befreiung von Armut und Fülle",
+      "fr": "Soulagement de la pauvreté et abondance",
+      "es": "Alivio de la pobreza y abundancia",
+      "ru": "Избавление от бедности и достаток",
+      "ur": "غربت سے نجات اور فراخی"
+    }
+  },
+  "90": {
+    "meaning": {
+      "ar": "الذي يمنع بحكمته",
+      "de": "Der abwehrt und bewahrt",
+      "fr": "Celui qui empêche et protège",
+      "es": "Quien impide y protege",
+      "ru": "Удерживающий и Оберегающий",
+      "ur": "روکنے اور بچانے والا"
+    },
+    "intention": {
+      "ar": "الحفظ من الضر والشدة",
+      "de": "Schutz vor Schaden und Not",
+      "fr": "Protection contre le mal et l’adversité",
+      "es": "Protección ante daños y adversidades",
+      "ru": "Защита от вреда и бедствий",
+      "ur": "تکلیف اور مصیبت سے حفاظت"
+    }
+  },
+  "91": {
+    "meaning": {
+      "ar": "الذي يقدر الضر بحكمته",
+      "de": "Der in Seiner Weisheit Leid zulässt",
+      "fr": "Celui qui décrète l’épreuve dans Sa sagesse",
+      "es": "Quien decreta la adversidad con sabiduría",
+      "ru": "Определяющий испытания по Своей мудрости",
+      "ur": "حکمت سے تکلیف کا فیصلہ کرنے والا"
+    },
+    "intention": {
+      "ar": "دفع الأذى والبلاء",
+      "de": "Schutz vor Schaden und Leid",
+      "fr": "Protection contre le mal et les épreuves",
+      "es": "Protección del daño y la aflicción",
+      "ru": "Защита от зла и бед",
+      "ur": "شر اور بلا سے حفاظت"
+    }
+  },
+  "92": {
+    "meaning": {
+      "ar": "الذي يوصل النفع",
+      "de": "Der Nutzen Schenkende",
+      "fr": "Celui qui accorde le bien",
+      "es": "Quien otorga beneficio",
+      "ru": "Приносящий пользу",
+      "ur": "نفع دینے والا"
+    },
+    "intention": {
+      "ar": "النفع والتوفيق",
+      "de": "Gutes Gelingen und Nutzen",
+      "fr": "Bienfaits et réussite",
+      "es": "Beneficio y éxito",
+      "ru": "Благо и успех",
+      "ur": "فائدہ اور کامیابی"
+    }
+  },
+  "93": {
+    "meaning": {
+      "ar": "نور السماوات والأرض",
+      "de": "Das Licht der Himmel und der Erde",
+      "fr": "La Lumière des cieux et de la terre",
+      "es": "La Luz de los cielos y la tierra",
+      "ru": "Свет небес и земли",
+      "ur": "آسمانوں اور زمین کا نور"
+    },
+    "intention": {
+      "ar": "نور القلب والوجه والروح",
+      "de": "Licht für Herz, Gesicht und Seele",
+      "fr": "Lumière du cœur, du visage et de l’âme",
+      "es": "Luz del corazón, rostro y alma",
+      "ru": "Свет сердца, лица и души",
+      "ur": "دل، چہرے اور روح کا نور"
+    }
+  },
+  "94": {
+    "meaning": {
+      "ar": "المرشد إلى الحق",
+      "de": "Der Rechtleitende",
+      "fr": "Le Guide",
+      "es": "El Guía",
+      "ru": "Ведущий к истине",
+      "ur": "راہ دکھانے والا"
+    },
+    "intention": {
+      "ar": "الهداية إلى الصراط المستقيم",
+      "de": "Führung auf dem geraden Weg",
+      "fr": "Guidance sur le droit chemin",
+      "es": "Guía por el camino recto",
+      "ru": "Наставление на прямой путь",
+      "ur": "سیدھے راستے کی ہدایت"
+    }
+  },
+  "95": {
+    "meaning": {
+      "ar": "المبدع بلا مثال سابق",
+      "de": "Der ohne Vorbild erschafft",
+      "fr": "Celui qui crée sans modèle",
+      "es": "Quien crea sin modelo previo",
+      "ru": "Творящий без образца",
+      "ur": "بغیر نمونے کے پیدا کرنے والا"
+    },
+    "intention": {
+      "ar": "الجمال والإبداع",
+      "de": "Schönheit und schöpferische Ideen",
+      "fr": "Beauté et créativité",
+      "es": "Belleza y creatividad",
+      "ru": "Красота и творчество",
+      "ur": "حسن اور تخلیقی صلاحیت"
+    }
+  },
+  "96": {
+    "meaning": {
+      "ar": "الدائم الذي لا يفنى",
+      "de": "Der ewig Bleibende",
+      "fr": "L’Éternel",
+      "es": "El Eterno",
+      "ru": "Вечный",
+      "ur": "ہمیشہ باقی رہنے والا"
+    },
+    "intention": {
+      "ar": "دوام العمل الصالح",
+      "de": "Bleibende gute Werke",
+      "fr": "Bonnes œuvres durables",
+      "es": "Buenas obras duraderas",
+      "ru": "Непреходящие добрые дела",
+      "ur": "دائمی نیکیاں"
+    }
+  },
+  "97": {
+    "meaning": {
+      "ar": "الذي يبقى بعد فناء الخلق",
+      "de": "Der Erbe aller Dinge",
+      "fr": "L’Héritier de toute chose",
+      "es": "El Heredero de todo",
+      "ru": "Наследующий всё",
+      "ur": "سب کا وارث"
+    },
+    "intention": {
+      "ar": "حفظ الأثر الطيب والبركة",
+      "de": "Bewahrung von gutem Erbe und Segen",
+      "fr": "Préservation du bien transmis et des bénédictions",
+      "es": "Preservación del buen legado y las bendiciones",
+      "ru": "Сохранение доброго наследия и благодати",
+      "ur": "اچھے ورثے اور برکت کی حفاظت"
+    }
+  },
+  "98": {
+    "meaning": {
+      "ar": "الهادي إلى الرشد",
+      "de": "Der zur rechten Einsicht führt",
+      "fr": "Celui qui guide vers la droiture",
+      "es": "Quien guía a la rectitud",
+      "ru": "Направляющий к благоразумию",
+      "ur": "درست راہ دکھانے والا"
+    },
+    "intention": {
+      "ar": "النضج وسداد القرار",
+      "de": "Reife und richtige Entscheidungen",
+      "fr": "Maturité et décisions justes",
+      "es": "Madurez y decisiones acertadas",
+      "ru": "Зрелость и верные решения",
+      "ur": "سمجھ اور درست فیصلے"
+    }
+  },
+  "99": {
+    "meaning": {
+      "ar": "الذي لا يعجل بالعقوبة",
+      "de": "Der Geduldige",
+      "fr": "Le Très Patient",
+      "es": "El Paciente",
+      "ru": "Терпеливый",
+      "ur": "بہت صبر والا"
+    },
+    "intention": {
+      "ar": "الصبر على البلاء",
+      "de": "Geduld in Prüfungen",
+      "fr": "Patience dans les épreuves",
+      "es": "Paciencia en las pruebas",
+      "ru": "Терпение в испытаниях",
+      "ur": "آزمائشوں میں صبر"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+/* Android WebView may reuse the previous tile when the native alarm status arrives.
+   Keep the changing controls and their neighboring cards on separate paint layers. */
+[data-platform="android"] .nur-ezan-panel[data-view="ayarlar"] {
+  isolation: isolate;
+  background-color: var(--bg-app);
+}
+[data-platform="android"] .nur-ezan-panel[data-view="ayarlar"] > :is(
+  [data-android-update], [data-prayer-status], [data-prayer-status] + div, [data-prayer-status] + div + div
+) {
+  isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: paint;
+}
+[data-platform="android"] .nur-ezan-panel[data-view="ayarlar"] > [data-prayer-status] + div {
+  background-color: var(--bg-app);
+}

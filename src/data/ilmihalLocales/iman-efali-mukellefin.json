@@ -1,0 +1,100 @@
+{
+  "en": {
+    "title": "How Islamic law classifies actions: fard, wajib, sunnah and haram",
+    "summary": "A Muslim who has reached puberty and is of sound mind is legally accountable (mukallaf) and is responsible for knowing the religious rulings on their actions.",
+    "points": [
+      "Fard: a duty commanded by Allah on clear, definitive evidence, such as the five daily prayers or fasting. Performing it earns reward, omitting it without excuse is a grave sin, and denying the obligation is disbelief. Fard ʿayn binds each person individually, as with prayer. Fard kifaya is discharged for the community when some fulfil it, as with the funeral prayer.",
+      "Wajib: in Hanafi terminology, a binding duty established by strong evidence short of the certainty required for fard. Examples include witr, the Eid prayers, the ritual sacrifice and zakat al-fitr. Performing it earns reward and omitting it is sinful.",
+      "Sunnah: the Prophet’s practices of worship and good conduct beyond fard and wajib. An emphasised sunnah is one he regularly observed, such as the sunnah prayers of Fajr, Dhuhr and Maghrib and congregational prayer. A non-emphasised sunnah is one he sometimes omitted, such as the sunnah before Asr and before Isha.",
+      "Mustahabb (mandub): recommended actions that earn reward and whose omission incurs no sin, such as the forenoon prayer or voluntary charity.",
+      "Mubah: permissible matters left to a person’s choice, such as eating lawful food, sleeping or going for a walk.",
+      "Makruh: disliked actions that should be avoided. Makruh tahrimi is close to the prohibited, whereas makruh tanzihi is closer to the permissible.",
+      "Haram: what Allah has forbidden on definitive evidence, such as intoxicants, gambling, usury, illicit sexual relations, backbiting, violating others’ rights and theft. Refraining earns reward and committing such acts is a grave sin.",
+      "Mufsid: something that invalidates an act of worship already begun, such as speaking during prayer or deliberately eating while fasting."
+    ]
+  },
+  "ar": {
+    "title": "أحكام أفعال المكلّفين: ما الفرض والواجب والسنة والحرام؟",
+    "summary": "كل مسلم بالغ عاقل مكلّف بمعرفة الحكم الشرعي لما يفعله.",
+    "points": [
+      "الفرض: ما أمر الله به بدليل قطعي واضح، كالصلوات الخمس والصيام. يثاب فاعله، وتركه بلا عذر كبيرة، وإنكار فرضيته كفر. وهو فرض عين يلزم كل فرد كالصلاة، وفرض كفاية يسقط عن الباقين إذا قام به بعض المسلمين كصلاة الجنازة.",
+      "الواجب في اصطلاح الحنفية: ما طُلب بدليل قوي دون درجة الدليل القطعي على الفرض، كالوتر وصلاة العيدين والأضحية وصدقة الفطر. يثاب فاعله ويأثم تاركه.",
+      "السنة: ما فعله النبي صلى الله عليه وسلم من العبادات ومحاسن الأعمال سوى الفرض والواجب. فالمؤكدة ما واظب عليه كسنن الفجر والظهر والمغرب وصلاة الجماعة، وغير المؤكدة ما تركه أحيانًا كالسنة قبل العصر وقبل العشاء.",
+      "المستحب أو المندوب: ما استُحسن فعله وأُثيب فاعله ولا إثم في تركه، كصلاة الضحى وصدقة التطوع.",
+      "المباح: ما خُيّر المكلّف بين فعله وتركه، كأكل الحلال والنوم والتنزه.",
+      "المكروه: ما لا يستحسن فعله وينبغي اجتنابه. فالمكروه تحريمًا قريب من الحرام، والمكروه تنزيهًا أقرب إلى المباح.",
+      "الحرام: ما نهى الله عنه بدليل قطعي، كشرب المسكر والقمار والربا والزنا والغيبة والاعتداء على حقوق العباد والسرقة. يثاب تاركه وارتكابه كبيرة.",
+      "المفسد: ما يبطل العبادة بعد الشروع فيها، كالكلام في الصلاة والأكل عمدًا أثناء الصيام."
+    ]
+  },
+  "de": {
+    "title": "Die religiöse Einordnung von Handlungen: Fard, Wadschib, Sunna und Haram",
+    "summary": "Ein zurechnungsfähiger Muslim, der die Geschlechtsreife erreicht hat, ist religiös verantwortlich (mukallaf) und soll die Bestimmungen für sein Handeln kennen.",
+    "points": [
+      "Fard: eine von Allah durch eindeutige, zweifelsfreie Belege auferlegte Pflicht, etwa die fünf täglichen Gebete oder das Fasten. Ihre Erfüllung wird belohnt. Sie ohne Entschuldigung zu unterlassen ist eine schwere Sünde, ihre Verbindlichkeit zu leugnen gilt als Unglaube. Fard ʿAin gilt für jeden Einzelnen, etwa das Gebet. Fard Kifaya ist eine Gemeinschaftspflicht, die entfällt, sobald einige sie erfüllen, etwa das Totengebet.",
+      "Wadschib: im hanafitischen Sprachgebrauch eine Pflicht, die auf starken, aber nicht ebenso zweifelsfreien Belegen wie Fard beruht. Beispiele sind das Witr-Gebet, die Festgebete, das Opfer und die Abgabe zum Fastenbrechen. Die Erfüllung wird belohnt, das Unterlassen ist sündhaft.",
+      "Sunna: gottesdienstliche Handlungen und gute Verhaltensweisen des Propheten über Fard und Wadschib hinaus. Die nachdrückliche Sunna pflegte er regelmäßig, etwa die Sunna-Gebete zu Fadschr, Zuhr und Maghrib sowie das Gemeinschaftsgebet. Die weniger nachdrückliche Sunna ließ er bisweilen aus, etwa die Sunna vor Asr und vor Ischa.",
+      "Mustahabb (Mandub): empfohlene Handlungen wie das Vormittagsgebet oder freiwillige Almosen. Ihre Ausführung wird belohnt, die Unterlassung ist keine Sünde.",
+      "Mubah: erlaubte Handlungen, die der freien Wahl überlassen sind, etwa erlaubte Speisen essen, schlafen oder spazieren gehen.",
+      "Makruh: missbilligte Handlungen, die man meiden sollte. Makruh tahrimi steht dem Verbotenen nahe, Makruh tanzihi dem Erlaubten.",
+      "Haram: was Allah durch zweifelsfreie Belege verboten hat, etwa berauschende Getränke, Glücksspiel, Zinsnahme, unerlaubte sexuelle Beziehungen, üble Nachrede, Verletzung fremder Rechte und Diebstahl. Der Verzicht wird belohnt, die Tat ist eine schwere Sünde.",
+      "Mufsid: etwas, das einen bereits begonnenen Gottesdienst ungültig macht, etwa Sprechen während des Gebets oder bewusstes Essen beim Fasten."
+    ]
+  },
+  "fr": {
+    "title": "Les jugements sur les actes : fard, wajib, sunna et haram",
+    "summary": "Tout musulman sain d’esprit ayant atteint la puberté est responsable de ses actes (mukallaf) et doit en connaître le statut religieux.",
+    "points": [
+      "Fard : obligation prescrite par Allah sur la base d’une preuve claire et certaine, comme les cinq prières ou le jeûne. S’en acquitter est récompensé. La négliger sans excuse est un péché grave et en nier le caractère obligatoire relève de la mécréance. Le fard ‘ayn incombe à chacun, comme la prière. Le fard kifâya est une obligation collective dont tous sont dégagés si certains l’accomplissent, comme la prière funéraire.",
+      "Wajib : dans la terminologie hanafite, obligation établie par une preuve forte sans atteindre le degré de certitude du fard. C’est le cas du witr, des prières des fêtes, du sacrifice rituel et de l’aumône de rupture du jeûne. Son accomplissement est récompensé et son omission est un péché.",
+      "Sunna : actes de culte et bonnes pratiques du Prophète en dehors du fard et du wajib. La sunna confirmée comprend ce qu’il pratiquait assidûment, comme les prières surérogatoires du fajr, du dhuhr et du maghrib ainsi que la prière en groupe. La sunna non confirmée comprend ce qu’il omettait parfois, comme les prières surérogatoires avant le ‘asr et le ‘icha.",
+      "Mustahabb (mandub) : acte recommandé et récompensé dont l’omission n’est pas un péché, comme la prière du milieu de la matinée ou l’aumône volontaire.",
+      "Mubah : acte licite laissé au choix de chacun, comme manger des aliments permis, dormir ou se promener.",
+      "Makruh : acte réprouvé qu’il convient d’éviter. Le makruh tahrimi est proche de l’interdit, le makruh tanzihi du permis.",
+      "Haram : acte qu’Allah a interdit par une preuve certaine, comme la consommation de boissons enivrantes, les jeux d’argent, l’intérêt usuraire, les relations sexuelles illicites, la médisance, la violation des droits d’autrui et le vol. S’en abstenir est récompensé et le commettre constitue un péché grave.",
+      "Mufsid : ce qui invalide un acte de culte déjà commencé, comme parler pendant la prière ou manger délibérément durant le jeûne."
+    ]
+  },
+  "es": {
+    "title": "La clasificación de los actos: fard, wáyib, sunna y haram",
+    "summary": "Todo musulmán en pleno uso de sus facultades que haya alcanzado la pubertad es responsable de sus actos (mukálaf) y debe conocer el juicio religioso que les corresponde.",
+    "points": [
+      "Fard: deber que Alá ha ordenado con una prueba clara y concluyente, como las cinco oraciones diarias o el ayuno. Cumplirlo merece recompensa, omitirlo sin excusa es un pecado grave y negar su obligatoriedad se considera incredulidad. El fard ‘ayn obliga a cada persona, como la oración. El fard kifaya obliga a la comunidad y queda satisfecho si lo cumple una parte de ella, como la oración fúnebre.",
+      "Wáyib: en la terminología hanafí, un deber establecido con una prueba sólida que no alcanza el grado de certeza del fard. Son ejemplos el witr, las oraciones de las dos fiestas, el sacrificio ritual y la limosna del fin del ayuno. Se recompensa su cumplimiento y es pecado omitirlo.",
+      "Sunna: actos de culto y buenas prácticas del Profeta aparte de lo fard y lo wáyib. La sunna confirmada incluye prácticas habituales, como las oraciones voluntarias de fayr, duhr y magrib y la oración en congregación. La no confirmada incluye las que a veces omitía, como las oraciones voluntarias antes del asr y del isha.",
+      "Mustahab (mandub): actos recomendados y recompensados cuya omisión no es pecado, como la oración de media mañana o la caridad voluntaria.",
+      "Mubah: actos lícitos que la persona puede elegir libremente, como comer alimentos permitidos, dormir o pasear.",
+      "Makruh: actos reprobados que conviene evitar. El makruh tahrimi se acerca a lo prohibido y el makruh tanzihi a lo permitido.",
+      "Haram: lo que Alá ha prohibido con prueba concluyente, como las bebidas embriagantes, los juegos de azar, la usura, las relaciones sexuales ilícitas, la maledicencia, vulnerar derechos ajenos y robar. Abstenerse merece recompensa y cometer tales actos es un pecado grave.",
+      "Mufsid: lo que invalida un acto de culto ya iniciado, como hablar durante la oración o comer deliberadamente mientras se ayuna."
+    ]
+  },
+  "ru": {
+    "title": "Религиозная оценка поступков: фард, ваджиб, сунна и харам",
+    "summary": "Каждый дееспособный мусульманин, достигший половой зрелости, несёт религиозную ответственность (мукалляф) и должен знать предписания, касающиеся его поступков.",
+    "points": [
+      "Фард — обязанность, установленная Аллахом ясным и неоспоримым доказательством, например пять ежедневных намазов и пост. За исполнение полагается награда, оставление без уважительной причины — тяжкий грех, а отрицание обязательности считается неверием. Фард айн возложен на каждого лично, как намаз. Фард кифая снимается с остальных, когда его исполнит часть общины, как погребальный намаз.",
+      "Ваджиб в ханафитском понимании — обязанность, установленная весомым доказательством, не достигающим степени достоверности фарда. Примеры — витр, праздничные намазы, жертвоприношение и закят аль-фитр. Исполнение вознаграждается, оставление греховно.",
+      "Сунна — поклонение и добрые обычаи Пророка помимо фарда и ваджиба. К особо подчёркнутой сунне относится то, что он делал постоянно, например сунна-намазы фаджра, зухра и магриба, а также коллективная молитва. К менее подчёркнутой — то, что он иногда пропускал, например сунна-намазы перед асром и иша.",
+      "Мустахаб (мандуб) — желательные действия, за которые полагается награда, а за оставление нет греха. Примеры — утренний намаз духа и добровольная милостыня.",
+      "Мубах — дозволенные действия, оставленные на выбор человека: есть разрешённую пищу, спать, гулять.",
+      "Макрух — порицаемые действия, которых следует избегать. Макрух тахрими близок к запретному, а макрух танзихи — к дозволенному.",
+      "Харам — то, что Аллах запретил на основании неоспоримого доказательства: опьяняющие напитки, азартные игры, ростовщичество, незаконные половые связи, злословие, нарушение чужих прав и воровство. Воздержание вознаграждается, совершение — тяжкий грех.",
+      "Муфсид — то, что нарушает уже начатое поклонение, например разговор во время намаза или намеренное принятие пищи во время поста."
+    ]
+  },
+  "ur": {
+    "title": "افعالِ مکلفین: فرض، واجب، سنت اور حرام کا مطلب",
+    "summary": "ہر عاقل اور بالغ مسلمان مکلف ہے اور اپنے اعمال کے شرعی احکام جاننے کا ذمہ دار ہے۔",
+    "points": [
+      "فرض: وہ حکم جو اللہ نے واضح قطعی دلیل سے لازم فرمایا ہو، جیسے پانچ وقت کی نماز اور روزہ۔ ادا کرنے پر ثواب، بلاعذر چھوڑنے پر بڑا گناہ اور فرضیت کا انکار کفر ہے۔ فرضِ عین ہر فرد پر ہے، جیسے نماز۔ فرضِ کفایہ کچھ مسلمان ادا کر دیں تو باقیوں کے ذمے سے ساقط ہو جاتا ہے، جیسے نمازِ جنازہ۔",
+      "واجب: فقہِ حنفی میں وہ لازمی حکم جو مضبوط دلیل سے ثابت ہو مگر اس کی دلیل قطعیت میں فرض کے درجے کی نہ ہو۔ مثالیں وتر، عیدین کی نماز، قربانی اور صدقۂ فطر ہیں۔ ادا کرنے پر ثواب اور چھوڑنے پر گناہ ہے۔",
+      "سنت: نبی کریم ﷺ کی وہ عبادات اور اچھے اعمال جو فرض و واجب کے علاوہ ہیں۔ سنتِ مؤکدہ وہ ہے جس کی آپ نے پابندی فرمائی، جیسے فجر، ظہر اور مغرب کی سنتیں اور جماعت۔ سنتِ غیر مؤکدہ وہ ہے جسے کبھی چھوڑ بھی دیا، جیسے عصر اور عشا سے پہلے کی سنتیں۔",
+      "مستحب یا مندوب: ایسے پسندیدہ کام جن کے کرنے میں ثواب اور چھوڑنے میں گناہ نہیں، جیسے چاشت کی نماز اور نفلی صدقہ۔",
+      "مباح: جائز کام جن کا کرنا یا نہ کرنا مکلف کی مرضی پر ہے، جیسے حلال کھانا، سونا اور سیر کرنا۔",
+      "مکروہ: ناپسندیدہ کام جن سے بچنا چاہیے۔ مکروہِ تحریمی حرام کے قریب ہے اور مکروہِ تنزیہی حلال کے قریب۔",
+      "حرام: جسے اللہ نے قطعی دلیل سے منع فرمایا ہو، جیسے نشہ آور مشروب، جوا، سود، زنا، غیبت، کسی کا حق مارنا اور چوری۔ اس سے بچنے پر ثواب اور کرنے پر بڑا گناہ ہے۔",
+      "مفسد: وہ چیز جو شروع کی ہوئی عبادت کو فاسد کر دے، جیسے نماز میں بات کرنا یا روزے میں جان بوجھ کر کھانا۔"
+    ]
+  }
+}
